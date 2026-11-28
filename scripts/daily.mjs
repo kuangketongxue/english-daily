@@ -113,33 +113,39 @@ async function gather() {
 // 注意：搜索引擎抓不到 X 原帖正文（实测 8 条里 7 条是二手报道、1 条 reddit 转述），
 // 故真正能选中并精读的是大佬本人署名的一手长文（个人站/官方 newsroom/本人 Substack）。
 const DOMAIN_BOOST = [
-  // 大佬本人署名的一手长文：最高优先级
-  [/(darioamodei\.com|samaltman\.com|anthropic\.com|openai\.com|x\.ai|tesla\.com|spacex\.com|nvidia\.com|blogs\.nvidia\.com)$/i, 78],
-  // 其他公司官方 newsroom
-  [/(nvidianews\.nvidia\.com|blog\.google|apple\.com|microsoft\.com|about\.fb\.com|meta\.com|amazon\.com|stripe\.com|shopify\.com)$/i, 70],
-  // 主流媒体：降权，不再压过大佬一手长文
-  [/(nytimes|bloomberg|wsj\.com|ft\.com|reuters|apnews|theverge|techcrunch|wired|economist|newyorker|theatlantic|axios|cnbc|fortune|businessinsider|economictimes|livemint|scmp|nikkei|theinformation)/i, 12],
-  // X/推特帖子：2026-11-27 用户确认二手讨论帖也可接受，site:x.com 搜到的原帖/转述给正分，
-  // 让它能进候选池（但仍低于大佬本人一手长文 78）。其余 UGC 保持轻降权。
-  [/(x\.com|twitter\.com)/i, 20],
-  [/(medium\.com|substack\.com|linkedin\.com|reddit\.com|quora|facebook\.com|youtube\.com)/i, -5],
-  // 二手聚合/转载站：标题里常有 "Read full letter"、正文是别人的稿子，2026-11-24 用户明确要求只收一手
-  [/(techdogs|gasgoo|futunn|autonews|indiatimes|livemint|firstpost|news18|zeenews|sohu|163\.com|sina|toutiao|36kr|jiemian|thepaper)/i, -60],
+  // 李笑来 articles：用户点名要看，最高优先
+  [/lixiaolai\.com$/i, 90],
+  // 主流一线媒体：纽约时报 / 彭博社 / 美联社等，高权重（最新最前沿优先）
+  [/(^|\.)(nytimes\.com|bloomberg\.com|apnews\.com|reuters\.com|wsj\.com|ft\.com)$/i, 60],
+  [/(^|\.)(cnbc\.com|theverge\.com|wired\.com|techcrunch\.com|economist\.com|arstechnica\.com|bbc\.com|theguardian\.com)$/i, 50],
+  [/(^|\.)(nikkei\.com|scmp\.com|newyorker\.com|theatlantic\.com|technologyreview\.com|npr\.org)$/i, 40],
+  // 二手聚合/转载站：负分兜底（白名单总闸已拦，这里是双保险）
+  [/(techdogs|gasgoo|futunn|firstpost|news18|zeenews|sohu|163\.com|sina\.|toutiao|36kr|jiemian|thepaper|ifeng|qq\.com)/i, -60],
 ];
 const SECONDHAND = /(techdogs|gasgoo|futunn|autonews|indiatimes|livemint|firstpost|news18|zeenews|sohu|163\.com|sina\.|toutiao|36kr|jiemian|thepaper|qq\.com|ifeng)/i;
 const LISTICLE = /\b(examples?|templates?|sample letters?|how to write|best \d+|top \d+|a guide to writing|tips for)\b/i;
 function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
 
+/* ── 来源硬白名单（2026-11-29 用户定版）──
+   只允许：李笑来 articles + 主流一线媒体。所有取数路径（RSS / 搜索 / 栏目页）统一走 isAllowed 总闸，
+   白名单外的域名一律不进候选（不管权重多高）。推翻 11-24/11-27 的「大佬一手长文 / CEO 公开信优先」。 */
+const ALLOW_HOST = [
+  /lixiaolai\.com$/i,                                                  // 李笑来 articles
+  /(^|\.)(nytimes\.com|bloomberg\.com|apnews\.com|reuters\.com|wsj\.com|ft\.com|economist\.com)$/i,
+  /(^|\.)(cnbc\.com|theverge\.com|wired\.com|techcrunch\.com|arstechnica\.com|theinformation\.com)$/i,
+  /(^|\.)(bbc\.com|bbc\.co\.uk|theguardian\.com|npr\.org|pbs\.org|aljazeera\.com)$/i,
+  /(^|\.)(nikkei\.com|scmp\.com|economictimes\.indiatimes\.com|japantimes\.co\.jp)$/i,
+  /(^|\.)(newyorker\.com|theatlantic\.com|technologyreview\.com|aeon\.co|quantamagazine\.org)$/i,
+];
+function isAllowed(host) { return ALLOW_HOST.some(re => re.test(host || '')); }
+
+
 const HOT = [
-  [/\b(resign|resignation|steps down|ousted)\b/i, 26],
-  // 2026-11-27 用户要求：黄仁勋道歉信这类「CEO 公开信/致员工信/声明」是真正有用的文章，
-  // 优先级压过大佬域名长文（78）。这类是不可替代的一手事件文本，不是普通杂志散文。
-  [/\b(apolog|apology|apologizes|sorry|open letter|letter to (staff|employees)|memo to|statement from)\b/i, 90],
-  [/\b(dario amodei|dario|sam altman|elon musk|jensen huang|demis hassabis|mustafa suleyman)\b/i, 34],
-  [/\b(nvidia|jensen huang|openai|anthropic|sam altman|apple|tim cook|tesla|musk)\b/i, 22],
-  [/\b(layoff|layoffs|shut down|bankrupt|crisis|collapse)\b/i, 16],
-  [/\b(ai|artificial intelligence|model|chip|gpu|agent)\b/i, 12],
-  [/\b(ceo|founder|board|shareholder|investor)\b/i, 10],
+  // 一线 / 最新 / 前沿：时效性词直接加权，保证「最新最前沿」
+  [/\b(latest|breaking|exclusive|just in|new|update|announces|announced|launches|unveils)\b/i, 14],
+  [/\b(ai|artificial intelligence|model|chip|gpu|agent|quantum|biotech|climate|energy|space)\b/i, 10],
+  [/\b(economy|markets|federal reserve|inflation|interest rate|election|geopolitics|war|policy)\b/i, 8],
+  [/\b(nvidia|openai|anthropic|apple|microsoft|google|tesla|meta|amazon)\b/i, 6],
 ];
 // 个性化：读 data/ratings.json，按「同一来源历史平均分」给候选加权。
 // 5 分常看 → ×1.4，1 分 → ×0.6；没打过分的来源保持原样。
@@ -402,21 +408,15 @@ function rebuildIndex() {
 // 媒体 RSS 拿不到「公司自己发的信」，这类东西只在 newsroom 和全网索引里。
 // 所以每天先用几条热点 query 去搜，搜到的页面与 RSS 候选一起排序，热点稿天然靠前。
 const HOT_QUERIES = [
-  // 2026-11-27 用户要求：大佬本人署名的一手长文优先（达里奥/马斯克/山姆·奥特曼）
-  'Dario Amodei essay reflection AI anthropic latest',
-  'Sam Altman blog essay latest thoughts',
-  'Elon Musk long post essay X latest',
-  // 2026-11-27 用户确认：推特二手内容也可接受。site:x.com 实测能让 Firecrawl 返回 X 帖
-  // （不带 site: 只会返回二手新闻报道）；官方 exa 未配 key，实际走 firecrawl。
-  'site:x.com Dario Amodei Sam Altman Elon Musk AI',
-  'site:x.com Anthropic Claude OpenAI GPT announcement',
-  // 2026-11-27 用户举例「黄仁勋的道歉信」：CEO 公开信/致员工信/道歉声明优先
-  'Jensen Huang apology letter to Nvidia employees',
-  'CEO open letter apology statement to employees 2026',
-  'tech CEO memo to employees controversy apology',
-  'CEO resignation letter to employees this week',
-  'open letter to employees AI company 2026',
-  'founder public apology letter full text',
+  // 2026-11-29 用户定版：只看李笑来 articles + 主流一线媒体最新前沿文章
+  'site:lixiaolai.com/articles latest',
+  'New York Times latest world technology analysis',
+  'Bloomberg latest markets technology news',
+  'Associated Press latest top news world',
+  'Reuters latest breaking world business technology',
+  'Wall Street Journal latest technology economy',
+  'Financial Times latest global news analysis',
+  'site:nytimes.com OR site:bloomberg.com OR site:apnews.com latest AI technology 2026',
 ];
 const PY = process.platform === 'win32' ? 'python' : 'python3';
 function psSearch(query) {
@@ -560,11 +560,13 @@ async function main() {
   // 明明 Aeon / Stratechery 等源有可抓的长文，脚本却报「候选全部抓不到」（2026-11-26 实撞）。
   const perHost = Object.create(null);
   const candidates = [...leaderItems, ...webItems, ...feedItems]
+    // 来源硬白名单总闸（2026-11-29）：李笑来 + 主流一线媒体之外的一律不收
+    .filter(x => isAllowed(hostOf(x.link)))
     .filter(x => !history.has(x.link))
     // 大佬一手长文：标题由正文抓取时再取（此处为空），故跳过英文标题比例与 72h 时间窗过滤；
     // 大佬长文本身不常更新，靠 history 去重即可防重复。
     .filter(x => x.isLeader || x.isLetter || (englishRatio(x.title) > 0.6 && now - x.ts <= MAX_AGE_H * 3600e3))
-    .map(x => ({ ...x, heat: hotScore(x) + (x.isLeader ? 60 : 0) }))
+    .map(x => ({ ...x, heat: hotScore(x) }))
     .filter(x => {
       const h = hostOf(x.link) || 'web';
       perHost[h] = (perHost[h] || 0) + 1;
@@ -577,6 +579,7 @@ async function main() {
 
   let forced = null;
   if (FORCE_URL) {
+    if (!isAllowed(hostOf(FORCE_URL))) throw new Error('指定稿件不在来源白名单内：' + hostOf(FORCE_URL));
     log(`指定稿件：${FORCE_URL}`);
     // 指定稿件不受 72 小时/字数门槛限制，但仍要抓到正文
     candidates.unshift({ source: hostOf(FORCE_URL) || 'web', weight: 99, title: '', link: FORCE_URL, excerpt: '', ts: 0, viaSearch: true, forced: true });
