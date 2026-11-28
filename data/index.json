@@ -1,12 +1,32 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "counts": {
-    "articles": 6,
+    "articles": 7,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-11-29",
+      "title": "@xiaolai",
+      "title_zh": "",
+      "author": "",
+      "source": "李笑来 articles",
+      "link": "https://lixiaolai.com/articles/2026-10-13/the-sugar-coating-says-the-pill-is-bitter",
+      "words": 7030,
+      "minutes": 31,
+      "published": "",
+      "genre": "",
+      "cefr": "",
+      "themes": [],
+      "tldr": "",
+      "digest": "",
+      "points": [],
+      "snippet": "But as physicians, when they seek to give Young boys the nauseous wormwood, first do touch The brim around the cup with the sweet juice … 1",
+      "has_analysis": false,
+      "has_translation": false
+    },
     {
       "date": "2026-11-28",
       "title": "Jensen Huang Affair: The Employer Brand Lesson for Nvidia",
