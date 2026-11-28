@@ -511,6 +511,8 @@ async function gatherLeaders() {
         let u = u0;
         try { u = new URL(u0, s.url).href; } catch { continue; }
         if (seen.has(u) || !re.test(u)) continue;
+        // 李笑来每篇文章有中文版(-zh 后缀)与英文版(无后缀)；english-daily 只收英文版
+        if (/lixiaolai\.com\/articles\//i.test(u) && /-zh\/?$/i.test(u)) continue;
         seen.add(u);
         // ts=0 表示"不受新鲜度过滤"；isLeader 让主流程豁免 72h 并加权
         out.push({

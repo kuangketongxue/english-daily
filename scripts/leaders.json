@@ -1,11 +1,11 @@
 {
-  "_note": "2026-11-29 用户定版：李笑来 https://lixiaolai.com/articles 是点名要看的源。本站无标准 RSS，用栏目页解析文章链接；ts=0 豁免 72h 时间窗，靠 history 去重防重复。白名单由 daily.mjs 的 ALLOW_HOST 统一把关。",
+  "_note": "2026-11-29 用户定版：李笑来 https://lixiaolai.com/articles 是点名要看的源。已确认其官方 RSS = https://lixiaolai.com/articles/rss.xml（见 github.com/xiaolai/lixiaolai-com-issues#4 里贴出的原文）。文章标题是中文，靠 isLeader 豁免英文标题比例与 72h 时间窗；靠 history 去重防重复。白名单由 daily.mjs 的 ALLOW_HOST 统一把关。",
   "sources": [
     {
       "name": "李笑来 articles",
-      "type": "page",
-      "url": "https://lixiaolai.com/articles",
-      "match": "/articles/",
+      "type": "rss",
+      "url": "https://lixiaolai.com/articles/rss.xml",
+      "match": "",
       "weight": 95
     }
   ]
