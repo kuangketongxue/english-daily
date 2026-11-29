@@ -10,21 +10,30 @@
     {
       "date": "2026-11-29",
       "title": "@xiaolai",
-      "title_zh": "",
+      "title_zh": "@xiaolai",
       "author": "",
       "source": "李笑来 articles",
       "link": "https://lixiaolai.com/articles/2026-10-13/the-sugar-coating-says-the-pill-is-bitter",
       "words": 7030,
       "minutes": 31,
       "published": "",
-      "genre": "",
-      "cefr": "",
-      "themes": [],
-      "tldr": "",
-      "digest": "",
-      "points": [],
+      "genre": "评论",
+      "cefr": "C1（长句多、抽象名词多，学术论证密集）",
+      "themes": [
+        "游戏化学习",
+        "教育动机",
+        "奖励机制",
+        "学习体验"
+      ],
+      "tldr": "游戏化只是糖衣，学习自有其乐，糖衣反而误导。",
+      "digest": "这篇长文以卢克莱修和贺拉斯的“糖衣药丸”比喻开篇，系统批判了教育中的游戏化设计。作者区分了两种立场：一是学习本身在难度与进步感匹配时自有乐趣，糖衣是多余的；二是糖衣会误导学习者，暗示学习是苦药。文章逐一剖析了游戏化设备——连续打卡、积分、徽章、排行榜、进度条和内容解锁——如何将学习变成对计数器、货币和排名的义务。作者援引多项实证研究，包括德西等人的元分析、勒珀的绘画实验、以及秘鲁的随机田野实验，指出奖励会降低内在动机，而进度条让学习者误把完成当作学会。文章立场鲜明，认为游戏化是“糖衣控制”的现代工业形态，值得每一位教育者反思。",
+      "points": [
+        "连续打卡奖励的是“出现”，而非学习本身；断签后，学习者反而更少继续。",
+        "积分将学习变成计件劳动，学习者从问“这是什么”转向问“这值多少”。",
+        "排行榜的算术性质决定了多数人注定在下方，每次查看都在传递“你落后了”。"
+      ],
       "snippet": "But as physicians, when they seek to give Young boys the nauseous wormwood, first do touch The brim around the cup with the sweet juice … 1",
-      "has_analysis": false,
+      "has_analysis": true,
       "has_translation": false
     },
     {
