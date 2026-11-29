@@ -11,6 +11,10 @@
   const date = new URLSearchParams(location.search).get('d');
   let issues = [];
   let post = null;
+  let lockProgressUntil = 0;
+
+  // 标题兜底：标题缺失时依次用中译标题、来源名顶上
+  function titleOf(it) { return ((it && (it.title || it.title_zh || it.source)) || '未命名文章').trim(); }
 
   /* ── 版式偏好 ───────────────────────────────────────── */
   const LEAD = [1.72, 1.92, 2.12];
@@ -92,7 +96,10 @@
   function buildTOC() {
     const a = post.analysis || {};
     const items = [];
-    items.push({ id: 'brief', t: '中文导读' });
+    // 导读/摘录都没有时，目录里不挂指向空锚点的「中文导读」
+    if (post.digest || (post.points || []).length || post.snippet) {
+      items.push({ id: 'brief', t: '中文导读' });
+    }
     items.push({ id: 'text', t: '英文原文' });
     (a.outline || []).forEach(function (o) {
       if (o.at) items.push({ id: 'p' + o.at, t: o.h || (a.label || ''), sub: true, jump: true });
@@ -245,7 +252,7 @@
       '<div class="doc__head">',
       '  <div class="doc__kick"><span>No.' + no + '</span><span class="sl">/</span><span>' + F.dstr(it.date) + ' ' + F.weekday(it.date) + '</span>' +
         (it.author ? '<span class="sl">/</span><span>' + esc(it.author) + '</span>' : '') + '</div>',
-      '  <h1>' + esc(it.title) + '</h1>',
+      '  <h1>' + esc(titleOf(it)) + '</h1>',
       it.title_zh ? '  <p class="doc__zh">' + esc(it.title_zh) + '</p>' : '',
       '  <div class="doc__meta">' + meta.join('') + (it.link ? '<a href="' + esc(it.link) + '" target="_blank" rel="noopener">原站 ↗</a>' : '') + '</div>',
       '</div>',
@@ -253,7 +260,16 @@
   }
 
   function briefHTML(it) {
-    if (!it.digest && !(it.points || []).length) return '';
+    if (!it.digest && !(it.points || []).length) {
+      // 导读还没生成时，至少给一段原文摘录，避免文件头下面直接空一块
+      if (!it.snippet) return '';
+      return [
+        '<section class="brief" id="brief">',
+        '  <div class="brief__head"><span class="kicker">原文摘录 · 中文导读待补</span></div>',
+        '  <p>' + esc(it.snippet) + '</p>',
+        '</section>',
+      ].join('\n');
+    }
     return [
       '<section class="brief" id="brief">',
       '  <div class="brief__head"><span class="kicker">中文导读 · 不是原文</span><button id="briefToggle">收起</button></div>',
@@ -285,7 +301,7 @@
     const mk = function (it, cls, label) {
       if (!it) return '<span class="' + cls + ' empty"></span>';
       return '<a class="' + cls + '" href="read.html?d=' + it.date + '"><span class="k">' + label + ' · ' + F.dstr(it.date) +
-        '</span><span class="t">' + esc(it.title) + '</span></a>';
+        '</span><span class="t">' + esc(titleOf(it)) + '</span></a>';
     };
     return '<nav class="pager">' + mk(older, 'prev', '上一期') + mk(newer, 'next', '下一期') + '</nav>';
   }
@@ -320,7 +336,7 @@
     let t = 0;
     function save(p) {
       const now = Date.now();
-      if (now - t < 500) return;
+      if (now < lockProgressUntil || now - t < 500) return;
       t = now;
       if (p > 0.02) CR.setProgress(post.date, p);
     }
@@ -349,6 +365,43 @@
           : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
       });
     }
+  }
+
+  /* ── 手动设置阅读进度 ───────────────────────────────── */
+  function wireManualProgress() {
+    const wrap = $('#manualProgress');
+    const input = $('#progressVal');
+    if (!wrap || !input || !post) return;
+    input.value = String(Math.round(CR.progressOf(post.date) * 100));
+
+    function apply(p, jump) {
+      p = Math.max(0, Math.min(1, Number(p) || 0));
+      CR.setProgress(post.date, p);
+      lockProgressUntil = Date.now() + 1500;
+      input.value = String(Math.round(p * 100));
+      const bar = $('#bar');
+      if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+      if (jump && p < 1) {
+        const el = document.getElementById('text');
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY + el.offsetHeight * p - window.innerHeight * 0.35;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      }
+      CR.toast('阅读进度已设为 ' + Math.round(p * 100) + '%', 1400);
+    }
+
+    wrap.addEventListener('click', function (e) {
+      const b = e.target.closest('button[data-progress]');
+      if (!b) return;
+      const act = b.getAttribute('data-progress');
+      if (act === 'done') apply(1, false);
+      else if (act === 'set') apply((Number(input.value) || 0) / 100, true);
+      else apply(CR.progressOf(post.date) + Number(act) / 100, true);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); apply((Number(input.value) || 0) / 100, true); }
+    });
   }
 
   /* ── 侧栏（移动端） ─────────────────────────────────── */
@@ -392,6 +445,9 @@
       issues = [];
     }
 
+    // 首屏只读合并历史评分/收藏，侧栏与页脚星星才能直接显示已评状态
+    if (CR.repo) await CR.repo.bootstrap();
+
     const d = date || (issues[0] && issues[0].date);
     if (!d) {
       $('#doc').innerHTML = '<div class="doc__head"><p class="kicker">还没有内容</p><h1>第一期还在路上</h1></div>';
@@ -413,7 +469,7 @@
     }
 
     const no = F.issueNo(issues.length - issues.findIndex(function (x) { return x.date === post.date; }));
-    document.title = post.title + ' · Curated Reads';
+    document.title = titleOf(post) + ' · Curated Reads';
 
     const doc = $('#doc');
     doc.innerHTML = [
@@ -429,13 +485,14 @@
     wireStudy();
     buildTOC();
     wireProgress();
+    wireManualProgress();
 
     $('#railNo').textContent = 'No.' + no;
     $('#railDate').textContent = F.dstr(post.date);
     $('#railStars').innerHTML = CR.starsHTML(post.date);
     CR.bindStars($('#railStars'));
     CR.bindStars(doc);
-    $('#rbarTitle').textContent = post.title;
+    $('#rbarTitle').textContent = titleOf(post);
 
     const tp = $('#transPref');
     if (tp) tp.hidden = !(post.translation && post.translation.length);
@@ -470,7 +527,8 @@
         const y = el.getBoundingClientRect().top + window.scrollY + el.offsetHeight * p - window.innerHeight * 0.35;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       });
-      $('#toc').parentNode.insertBefore(tip, $('#toc'));
+      const firstLabel = document.querySelector('.rail__label');
+      $('#toc').parentNode.insertBefore(tip, firstLabel || $('#toc'));
     }
   }
 

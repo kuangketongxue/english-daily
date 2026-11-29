@@ -1,75 +1,85 @@
 {
-  "_note": "只收英文长文/评论类站点。weight 越高越优先；paywall 站点仍可抓取标题与摘要，正文可能不全时会自动跳过。",
+  "_note": "2026-11-30 定版：主流一线媒体 RSS + 官方 newsroom。大佬本人署名长文走 leaders.json（豁免 72h 新鲜度）。所有来源还须过 daily.mjs 的 ALLOW_HOST 硬白名单。RSS 与 Atom(entry) 两种格式都在 parseFeed 内兼容。",
   "sources": [
     {
-      "name": "Aeon",
-      "rss": "https://aeon.co/feed.rss",
+      "name": "The New York Times",
+      "rss": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
       "weight": 10
     },
     {
-      "name": "Works in Progress",
-      "rss": "https://www.worksinprogress.news/feed",
+      "name": "Bloomberg",
+      "rss": "https://feeds.bloomberg.com/markets/news.rss",
       "weight": 10
     },
     {
-      "name": "The Atlantic",
-      "rss": "https://www.theatlantic.com/feed/all/",
+      "name": "Associated Press",
+      "rss": "https://rss.apnews.com/ap/topnews",
+      "weight": 10
+    },
+    {
+      "name": "Reuters",
+      "rss": "https://www.reutersagency.com/feed/?best-topics=business-finance&post_type=best",
       "weight": 9
     },
     {
-      "name": "Noema",
-      "rss": "https://www.noemamag.com/feed/",
+      "name": "The Wall Street Journal",
+      "rss": "https://feeds.a.dj.com/rss/RSSWorldNews.xml",
       "weight": 9
     },
     {
-      "name": "Asterisk",
-      "rss": "https://asteriskmag.com/feed",
+      "name": "Financial Times",
+      "rss": "https://www.ft.com/rss/home",
       "weight": 9
     },
     {
-      "name": "Nautilus",
-      "rss": "https://nautil.us/feed/",
+      "name": "Apple Newsroom",
+      "rss": "https://www.apple.com/newsroom/rss-feed.rss",
       "weight": 8
     },
     {
-      "name": "Quanta",
-      "rss": "https://www.quantamagazine.org/feed/",
+      "name": "CNBC",
+      "rss": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
       "weight": 8
     },
     {
-      "name": "The Marginalian",
-      "rss": "https://www.themarginalian.org/feed/",
+      "name": "The Verge",
+      "rss": "https://www.theverge.com/rss/index.xml",
       "weight": 8
     },
     {
-      "name": "Longreads",
-      "rss": "https://longreads.com/feed/",
+      "name": "Wired",
+      "rss": "https://www.wired.com/feed/rss",
+      "weight": 8
+    },
+    {
+      "name": "TechCrunch",
+      "rss": "https://techcrunch.com/feed/",
+      "weight": 8
+    },
+    {
+      "name": "The Guardian",
+      "rss": "https://www.theguardian.com/world/rss",
       "weight": 7
     },
     {
-      "name": "Persuasion",
-      "rss": "https://www.persuasion.community/feed",
+      "name": "NPR",
+      "rss": "https://feeds.npr.org/1001/rss.xml",
       "weight": 7
-    },
-    {
-      "name": "Stratechery",
-      "rss": "https://stratechery.com/feed/",
-      "weight": 7
-    },
-    {
-      "name": "Every",
-      "rss": "https://every.to/feed",
-      "weight": 6
     },
     {
       "name": "MIT Technology Review",
       "rss": "https://www.technologyreview.com/feed/",
-      "weight": 6
+      "weight": 7
     },
     {
-      "name": "The New Yorker",
-      "rss": "https://www.newyorker.com/feed/everything",
-      "weight": 6
+      "name": "Aeon",
+      "rss": "https://aeon.co/feed.rss",
+      "weight": 7
+    },
+    {
+      "name": "Quanta Magazine",
+      "rss": "https://www.quantamagazine.org/feed/",
+      "weight": 7
     }
   ]
 }

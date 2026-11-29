@@ -51,14 +51,84 @@ async function get(url, ms = 25000) {
   } finally { clearTimeout(t); }
 }
 
-const strip = (s) => s.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+// 解码残留的 HTML 实体：直单/双引号、十六进制与十进制数字实体。
+// 2026-11-30 实撞：11-28 / 11-29 正文里大量 &#x27; 没被解开，页面直接显示原始编码。
+function decodeEntities(s) {
+  return String(s)
+    .replace(/&#x27;/gi, "'").replace(/&#39;/g, "'")
+    .replace(/&#x22;/gi, '"').replace(/&#x22;/gi, '"')
+    .replace(/&#x26;/gi, '&')
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => { const c = parseInt(h, 16); return c > 32 ? String.fromCodePoint(c) : m; })
+    .replace(/&#(\d+);/g, (m, d) => { const c = parseInt(d, 10); return c > 32 ? String.fromCodePoint(c) : m; })
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&rsquo;|&lsquo;/g, "'")
+    .replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&mdash;/g, '—').replace(/&hellip;/g, '…');
+}
+
+const strip = (s) => decodeEntities(s
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
   .replace(/<style[\s\S]*?<\/style>/gi, ' ')
   .replace(/<[^>]+>/g, ' ')
-  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'")
-  .replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&mdash;/g, '—').replace(/&hellip;/g, '…')
-  .replace(/\s+/g, ' ').trim();
+  .replace(/\s+/g, ' ')).trim();
 
 const dec = (s) => strip(s.replace(/<!\[CDATA\[|\]\]>/g, ''));
+
+// 正文里的非文章段落：图片署名、插画署名、"Save this story" 按钮文字、来源行等。
+const GARBAGE_RE = /^\s*(photograph|illustration|photo|image|caption|source:|getty images?|bloomberg photograph|courtesy of|save this story|save this)\b/i;
+function isGarbagePara(p) {
+  if (GARBAGE_RE.test(p)) return true;
+  const cleaned = p.replace(/save this story/gi, '').trim();
+  return cleaned.length < 20 && /^(save this|photograph|illustration|image)/i.test(cleaned);
+}
+
+// 段内残留的分享/目录按钮文字：开头 "Link copied"、结尾 "Key points" 等。
+function stripUiLabels(p) {
+  return p
+    .replace(/^\s*link copied\s*/i, '')
+    .replace(/\s*key points\s*$/i, '')
+    .trim();
+}
+
+// 超长段落按句子边界切分（手机端一屏读不完一段；2026-11-30 扫描：11-26/11-27 多段 >600 字符）。
+function splitLongParas(paras, max = 380) {
+  const out = [];
+  for (const p of paras) {
+    if (p.length <= max) { out.push(p); continue; }
+    const sentences = p.match(/[^.!?]+[.!?]+["'””]?\s*/g) || [p];
+    let chunk = '';
+    for (const sent of sentences) {
+      if (chunk && (chunk + sent).length > max) { out.push(chunk.trim()); chunk = ''; }
+      chunk += sent;
+    }
+    if (chunk.trim()) out.push(chunk.trim());
+  }
+  return out.filter(Boolean);
+}
+
+// 标题清洗：去掉站点名后缀；识别 @handle / 导航词这类伪标题；最后用 URL slug 兜底。
+const SLUG_STOP = new Set(['the', 'a', 'an', 'and', 'of', 'to', 'in', 'for', 'on', 'with', 'at', 'by', 'or']);
+function slugTitle(link) {
+  try {
+    const u = new URL(link);
+    const seg = (u.pathname.replace(/\/+$/, '').split('/').pop()) || '';
+    const words = seg
+      .replace(/^\d{4}-\d{2}-\d{2}-/, '')
+      .split('-')
+      .filter(w => w && !/^\d+$/.test(w));
+    if (words.length < 2) return '';
+    return words.map((w, i) => {
+      const cap = w[0].toUpperCase() + w.slice(1);
+      return (i === 0 || !SLUG_STOP.has(w)) ? cap : w;
+    }).join(' ');
+  } catch { return ''; }
+}
+function cleanTitle(raw, link) {
+  let t = strip(raw || '');
+  t = t.split(/\s*[|｜]\s*/)[0].split(/\s[–—]\s+/)[0].trim();
+  if (!t || /^@[\w.]+$/.test(t)) t = '';
+  if (/^(home|articles?|login|sign in|subscribe|newsletter|menu|about|contact|latest|all posts?|essays?)$/i.test(t)) t = '';
+  return t || slugTitle(link || '');
+}
 
 function parseFeed(xml, name, weight) {
   const out = [];
@@ -108,25 +178,48 @@ async function gather() {
 
 // 热点信号：先按「当下最容易被讨论的题材」给标题与摘要加权，
 // 再让站点权重兜底。纯杂志散文永远排在爆款公开信后面 —— 这是本人 2026-11-24 的要求。
-// 域名与体裁：官方 newsroom 最高分，主流媒体次之，UGC 与“范本/教程”类直接降权或丢弃
+// 域名与体裁：大佬一手长文 > 官方 newsroom > 主流媒体 > 二手报道/UGC。
+// 2026-11-27 用户要求：达里奥/马斯克/山姆·奥特曼等大佬的社交/个人署名长文应优先于纽约时报等媒体。
+// 注意：搜索引擎抓不到 X 原帖正文（实测 8 条里 7 条是二手报道、1 条 reddit 转述），
+// 故真正能选中并精读的是大佬本人署名的一手长文（个人站/官方 newsroom/本人 Substack）。
 const DOMAIN_BOOST = [
-  [/(nvidianews\.nvidia\.com|blogs\.nvidia\.com|openai\.com|anthropic\.com|blog\.google|apple\.com|microsoft\.com|about\.fb\.com|meta\.com|tesla\.com|amazon\.com|stripe\.com|shopify\.com)$/i, 70],
-  [/(nytimes|bloomberg|wsj\.com|ft\.com|reuters|apnews|theverge|techcrunch|wired|economist|newyorker|theatlantic|axios|cnbc|fortune|businessinsider|economictimes|livemint|scmp|nikkei|theinformation)/i, 30],
-  [/(medium\.com|substack\.com|linkedin\.com|reddit\.com|quora|facebook\.com|x\.com|twitter\.com|youtube\.com)/i, -30],
-  // 二手聚合/转载站：标题里常有 "Read full letter"、正文是别人的稿子，2026-11-24 用户明确要求只收一手
-  [/(techdogs|gasgoo|futunn|autonews|indiatimes|livemint|firstpost|news18|zeenews|sohu|163\.com|sina|toutiao|36kr|jiemian|thepaper)/i, -60],
+  // 李笑来 articles：用户点名要看，最高优先
+  [/lixiaolai\.com$/i, 90],
+  // 大佬本人/官方一手长文：Apple Newsroom（库克）、Bridgewater（达里奥团队观察）、Amodei 个人站
+  [/(^|\.)(apple\.com|bridgewater\.com|darioamodei\.com)$/i, 80],
+  // 主流一线媒体：纽约时报 / 彭博社 / 美联社等，高权重（最新最前沿优先）
+  [/(^|\.)(nytimes\.com|bloomberg\.com|apnews\.com|reuters\.com|wsj\.com|ft\.com)$/i, 60],
+  [/(^|\.)(cnbc\.com|theverge\.com|wired\.com|techcrunch\.com|economist\.com|arstechnica\.com|bbc\.com|theguardian\.com)$/i, 50],
+  [/(^|\.)(nikkei\.com|scmp\.com|newyorker\.com|theatlantic\.com|technologyreview\.com|npr\.org)$/i, 40],
+  // 二手聚合/转载站：负分兜底（白名单总闸已拦，这里是双保险）
+  [/(techdogs|gasgoo|futunn|firstpost|news18|zeenews|sohu|163\.com|sina\.|toutiao|36kr|jiemian|thepaper|ifeng|qq\.com)/i, -60],
 ];
 const SECONDHAND = /(techdogs|gasgoo|futunn|autonews|indiatimes|livemint|firstpost|news18|zeenews|sohu|163\.com|sina\.|toutiao|36kr|jiemian|thepaper|qq\.com|ifeng)/i;
 const LISTICLE = /\b(examples?|templates?|sample letters?|how to write|best \d+|top \d+|a guide to writing|tips for)\b/i;
 function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
 
+/* ── 来源硬白名单 ──
+   允许：李笑来 articles + 大佬/官方一手长文（Apple Newsroom / Bridgewater / Amodei 个人站）+ 主流一线媒体。
+   所有取数路径（RSS / 搜索 / 栏目页 / sitemap）统一走 isAllowed 总闸，白名单外域名一律不进候选。
+   历史遗留稿里不在白名单的域名（如 nvidianews.nvidia.com、employerbranding.news）不再被新选品重复收录。 */
+const ALLOW_HOST = [
+  /lixiaolai\.com$/i,                                                  // 李笑来 articles
+  /(^|\.)(apple\.com|bridgewater\.com|darioamodei\.com)$/i,            // 大佬/官方一手长文
+  /(^|\.)(nytimes\.com|bloomberg\.com|apnews\.com|reuters\.com|wsj\.com|ft\.com|economist\.com)$/i,
+  /(^|\.)(cnbc\.com|theverge\.com|wired\.com|techcrunch\.com|arstechnica\.com|theinformation\.com)$/i,
+  /(^|\.)(bbc\.com|bbc\.co\.uk|theguardian\.com|npr\.org|pbs\.org|aljazeera\.com)$/i,
+  /(^|\.)(nikkei\.com|scmp\.com|economictimes\.indiatimes\.com|japantimes\.co\.jp)$/i,
+  /(^|\.)(newyorker\.com|theatlantic\.com|technologyreview\.com|aeon\.co|quantamagazine\.org)$/i,
+];
+function isAllowed(host) { return ALLOW_HOST.some(re => re.test(host || '')); }
+
+
 const HOT = [
-  [/\b(resign|resignation|steps down|ousted)\b/i, 26],
-  [/\b(apolog|apology|sorry|open letter|letter to)\b/i, 26],
-  [/\b(nvidia|jensen huang|openai|anthropic|sam altman|apple|tim cook|tesla|musk)\b/i, 22],
-  [/\b(layoff|layoffs|shut down|bankrupt|crisis|collapse)\b/i, 16],
-  [/\b(ai|artificial intelligence|model|chip|gpu|agent)\b/i, 12],
-  [/\b(ceo|founder|board|shareholder|investor)\b/i, 10],
+  // 一线 / 最新 / 前沿：时效性词直接加权，保证「最新最前沿」
+  [/\b(latest|breaking|exclusive|just in|new|update|announces|announced|launches|unveils)\b/i, 14],
+  [/\b(ai|artificial intelligence|model|chip|gpu|agent|quantum|biotech|climate|energy|space)\b/i, 10],
+  [/\b(economy|markets|federal reserve|inflation|interest rate|election|geopolitics|war|policy)\b/i, 8],
+  [/\b(nvidia|openai|anthropic|apple|microsoft|google|tesla|meta|amazon)\b/i, 6],
 ];
 // 个性化：读 data/ratings.json，按「同一来源历史平均分」给候选加权。
 // 5 分常看 → ×1.4，1 分 → ×0.6；没打过分的来源保持原样。
@@ -188,10 +281,10 @@ async function firecrawlMarkdown(url) {
   return '';
 }
 function mdToParas(md) {
-  return md.split(/\n{2,}/)
-    .map(x => x.replace(/\[(.*?)\]\(.*?\)/g, '$1').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim())
-    .filter(x => x.length > 60 && englishRatio(x) > 0.55)
-    .slice(0, 60);
+  const paras = md.split(/\n{2,}/)
+    .map(x => stripUiLabels(x.replace(/\[(.*?)\]\(.*?\)/g, '$1').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim()))
+    .filter(x => x.length > 60 && englishRatio(x) > 0.55 && !isGarbagePara(x));
+  return splitLongParas(paras).slice(0, 60);
 }
 
 function pageDate(html) {
@@ -210,11 +303,12 @@ function pageDate(html) {
 function extractBody(html) {
   const art = html.match(/<article[\s\S]*?<\/article>/i);
   let block = art ? art[0] : html.replace(/<(nav|header|footer|aside)[\s\S]*?<\/\1>/gi, ' ');
-  const paras = [...block.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
-    .map(m => strip(m[1]))
-    .filter(p => p.length > 60 && englishRatio(p) > 0.55);
+  const raw = [...block.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map(m => stripUiLabels(strip(m[1])))
+    .filter(p => p.length > 60 && englishRatio(p) > 0.55 && !isGarbagePara(p));
+  const paras = splitLongParas(raw).slice(0, 60);
   const text = paras.join('\n');
-  return { text, paras: paras.slice(0, 60), words: (text.match(/\b[A-Za-z][A-Za-z'-]*\b/g) || []).length };
+  return { text, paras, words: (text.match(/\b[A-Za-z][A-Za-z'-]*\b/g) || []).length };
 }
 
 async function ask(prompt) {
@@ -227,7 +321,13 @@ async function ask(prompt) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${AI_KEY}` },
       body: JSON.stringify({ model: AI_MODEL, messages, temperature: 0.35 }),
+      // 2026-11-29 修复：无超时的 fetch 曾把 CI 拖到 TCP 超时（实测单次挂 5 分钟），导致导读连续两班缺失
+      signal: AbortSignal.timeout(240000),
     });
+    if (!r.ok) {
+      const t = (await r.text().catch(() => '')).slice(0, 200);
+      throw new Error(`AI 端点 HTTP ${r.status} ${r.statusText}${t ? ' · ' + t : ''}`);
+    }
     const j = await r.json();
     return j.choices?.[0]?.message?.content || '';
   }
@@ -315,6 +415,8 @@ async function analyze(chosen) {
     } catch (e) {
       lastErr = e.message;
       log(`  ⚠️ 第 ${attempt} 次导读失败：${e.message}`);
+      // 2026-11-29：HTTP 4xx 是确定性失败（如服务商内容安全审查拒绝），重试同样必败，直接抛出换稿
+      if (/HTTP 4\d\d/.test(e.message)) throw e;
     }
   }
   throw new Error(lastErr || '模型没有产出可用导读');
@@ -389,9 +491,15 @@ function rebuildIndex() {
 // 媒体 RSS 拿不到「公司自己发的信」，这类东西只在 newsroom 和全网索引里。
 // 所以每天先用几条热点 query 去搜，搜到的页面与 RSS 候选一起排序，热点稿天然靠前。
 const HOT_QUERIES = [
-  'CEO resignation letter to employees this week',
-  'open letter to employees AI company 2026',
-  'founder public apology letter full text',
+  // 2026-11-29 用户定版：只看李笑来 articles + 主流一线媒体最新前沿文章
+  'site:lixiaolai.com/articles latest',
+  'New York Times latest world technology analysis',
+  'Bloomberg latest markets technology news',
+  'Associated Press latest top news world',
+  'Reuters latest breaking world business technology',
+  'Wall Street Journal latest technology economy',
+  'Financial Times latest global news analysis',
+  'site:nytimes.com OR site:bloomberg.com OR site:apnews.com latest AI technology 2026',
 ];
 const PY = process.platform === 'win32' ? 'python' : 'python3';
 function psSearch(query) {
@@ -405,7 +513,11 @@ function psSearch(query) {
           resolve((j.results || []).map(r => ({
             source: hostOf(r.url || r.link || '') || 'web', weight: 12,
             title: r.title || '', link: r.url || r.link || '',
-            excerpt: r.description || r.snippet || r.text || '', ts: 0, viaSearch: true,
+            excerpt: r.description || r.snippet || r.text || '',
+            // 2026-11-27 修复：搜索结果原 ts=0（1970年）会被候选池的 72h 时间窗全部过滤掉，
+            // 导致「CEO 公开信」这类只在搜索里的题材永远进不了候选。改为用「刚搜到」的时间，
+            // 真实发布日期在 pickFrom 抓正文时由 pageDate 再校验。
+            ts: Date.now(), viaSearch: true,
           })).filter(x => x.link && x.title));
         } catch (e) { resolve([]); }
       });
@@ -416,7 +528,14 @@ async function gatherWeb() {
   const lists = await Promise.all(HOT_QUERIES.map(psSearch));
   const seen = new Set();
   const out = [];
-  for (const list of lists) for (const x of list) {
+  // CEO 公开信/道歉信：题材本身不受 72h 时间窗限制（2026-11-27 用户要「黄仁勋道歉信」这类）
+  // 只认「公开信原文 / 原始报道」：标题必须同时出现「公开信类动作词」且不含「解读/评论/总结」词。
+  // 2026-11-27 实撞：explainx.ai 的 "X Letter Explained" 二手解读被误判进候选并选中，故收紧。
+  const LETTER_RE = /\b(apolog|apolog(y|izes|ise)|open letter|letter to (staff|employees|the board)|memo to|statement (from|to)|resign(ation)? letter|read (the |his |her )?(memo|letter))\b/i;
+  const LETTER_NEG = /\b(explained|explainer|review|summary|recap|analysis|what it means|breakdown|opinion|commentary)\b/i;
+  const isLetterTitle = (t) => LETTER_RE.test(t) && !LETTER_NEG.test(t);
+  for (const list of lists) for (const x0 of list) {
+    const x = { ...x0, isLetter: isLetterTitle((x0.title || '') + ' ' + (x0.excerpt || '')) };
     if (seen.has(x.link)) continue;
     seen.add(x.link);
     // 搜索结果的标题多是中文站转载，只留英文标题的页面
@@ -424,10 +543,135 @@ async function gatherWeb() {
     if (LISTICLE.test(x.title)) continue;   // 范本/教程/清单类不是新闻
     // 二手转载站直接丢：2026-11-24 用户要求「只要一手优质」，转载稿的日期和措辞都不可信
     if (SECONDHAND.test(hostOf(x.link))) continue;
+    // 2026-11-27 实撞：blog.samaltman.com/2279512 这种纯数字碎帖、或博客/站点首页，
+    // 抓进来标题都是残句（"has a real ring of power dynamic to it"），不是完整文章。
+    // 规则：URL 是根路径、或末段是纯数字 ID 的，当碎片丢掉。
+    try {
+      const u = new URL(x.link);
+      const seg = u.pathname.replace(/\/+$/, '');
+      if (seg === '' ) continue;                       // 站点首页
+      const last = seg.split('/').pop() || '';
+      if (/^\d{4,}$/.test(last)) continue;             // 纯数字 ID 碎帖
+    } catch { continue; }
+    // 标题短且不是完整句（无空格或以小写/引语开头）——多半是残句
+    const tt = (x.title || '').trim();
+    if (tt.length < 12) continue;
     out.push(x);
   }
   log(`  全网搜索补充 ${out.length} 条（英文标题）`);
   return out;
+}
+
+// ── 大佬一手长文源（2026-11-27 用户要求）──
+// 达里奥/马斯克/山姆·奥特曼等大佬的社交原帖搜索引擎抓不到正文（实测 8 条里 7 条是二手报道），
+// 但他们本人署名的长文有稳定入口：个人站 sitemap / 官方 newsroom 栏目页 / 官方 RSS。
+// 这里从这些入口解析文章 URL，作为高优先级候选；这些长文本身不常更新，故豁免 72h 时间窗，
+// 靠 data/history.json 去重防止重复写同一篇。
+async function gatherLeaders() {
+  let cfg;
+  try {
+    cfg = JSON.parse(readFileSync(join(ROOT, 'scripts', 'leaders.json'), 'utf8'));
+  } catch { return []; }
+  const out = [];
+  const seen = new Set();
+  await Promise.all((cfg.sources || []).map(async (s) => {
+    try {
+      const doc = await get(s.url, 30000);
+      let urls = [];
+      let rssTitles = {};
+      if (s.type === 'sitemap') {
+        urls = [...doc.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1]).slice(0, 30);
+      } else if (s.type === 'rss') {
+        // 只取 <item>/<entry> 内的链接：部分 RSS 用 <link> 做 language alternate，
+        // 直接全局匹配会捞到上千条导航链接（2026-11-27 实撞）。
+        const items = doc.match(/<item[\s>][\s\S]*?<\/item>/g) || doc.match(/<entry[\s>][\s\S]*?<\/entry>/g) || [];
+        // 连 <title> 一起取 —— 李笑来站每页 <title> 都是「@xiaolai」，页面提取必错，
+        // RSS item 标题才是文章真名（issue#4 样例证实）。
+        urls = items.slice(0, 15).map(it => {
+          const u = (it.match(/<link>\s*([^<\s]+)\s*<\/link>/) || [])[1]
+            || (it.match(/<link[^>]*href=["']([^"']+)["']/) || [])[1] || '';
+          const tm = it.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
+          const t = (tm ? tm[1] : '').trim();
+          return { u, t };
+        }).filter(x => x.u);
+        rssTitles = Object.fromEntries(urls.map(x => [x.u, x.t]));
+      } else if (s.type === 'page') {
+        urls = [...doc.matchAll(/href=["']([^"']+)["']/g)].map(m => m[1]).slice(0, 40);
+      }
+      const re = s.match ? new RegExp(s.match, 'i') : /./;
+      let n = 0;
+      for (const u0 of urls) {
+        let u = u0;
+        try { u = new URL(u0, s.url).href; } catch { continue; }
+        if (seen.has(u) || !re.test(u)) continue;
+        // 李笑来每篇文章有中文版(-zh 后缀)与英文版(无后缀)；english-daily 只收英文版
+        if (/lixiaolai\.com\/articles\//i.test(u) && /-zh\/?$/i.test(u)) continue;
+        seen.add(u);
+        // ts=0 表示"不受新鲜度过滤"；isLeader 让主流程豁免 72h 并加权
+        out.push({
+          source: s.name, weight: s.weight,
+          title: s.type === 'rss' ? (rssTitles[u] || '') : '',
+          link: u,
+          excerpt: '', ts: 0, viaSearch: true, isLeader: true,
+        });
+        n++;
+      }
+      log(`  ✓ 大佬源 ${s.name}  ${n} 篇长文`);
+    } catch (e) {
+      log(`  ✗ 大佬源 ${s.name}  ${e.message}`);
+    }
+  }));
+  log(`  大佬一手长文候选 ${out.length} 篇`);
+  return out;
+}
+
+/* 2026-11-29：重补缺导读的旧文。只动 no_analysis=true 的期，字段写回与常规写盘同构。 */
+async function reanalyzeOne() {
+  let files;
+  try {
+    files = readdirSync(POSTS).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(-7);
+  } catch { return false; }
+  for (const f of files) {
+    const p = join(POSTS, f);
+    let post;
+    try { post = JSON.parse(readFileSync(p, 'utf8')); } catch { continue; }
+    if (!post.no_analysis) continue;
+    log(`发现缺导读旧文：${f}（${post.title}），重补导读…`);
+    const chosen = {
+      title: post.title, source: post.source, link: post.link,
+      words: post.words || (post.body || []).join(' ').split(/\s+/).length,
+      excerpt: post.excerpt || '', paras: post.body || [],
+    };
+    try {
+      const meta = await analyze(chosen);
+      const bodyLen = (post.body || []).length;
+      post.title_zh = meta.title_zh || post.title_zh || '';
+      post.author = meta.author || post.author || '';
+      post.genre = meta.genre || post.genre || '';
+      post.cefr = meta.cefr || post.cefr || '';
+      post.themes = Array.isArray(meta.themes) && meta.themes.length ? meta.themes.slice(0, 4) : (post.themes || []);
+      post.tldr = meta.tldr || post.tldr || '';
+      post.digest = meta.digest || post.digest || '';
+      post.points = Array.isArray(meta.points) && meta.points.length ? meta.points.slice(0, 3) : (post.points || []);
+      post.translation = Array.isArray(meta.translation) && meta.translation.length
+        ? meta.translation.slice(0, bodyLen) : (post.translation || []);
+      post.analysis = meta.analysis || post.analysis;
+      post.analysis_version = 2;
+      post.no_analysis = false;
+      post.generated_at = new Date().toISOString();
+      writeFileSync(p, JSON.stringify(post, null, 2) + '\n');
+      rebuildIndex();
+      log(`✓ 已补导读：${f}（${meta.title_zh || post.title}）`);
+      return true;
+    } catch (e) {
+      log(`⚠️ 补导读失败（${e.message}）：${f} 保持 no_analysis`);
+      // 2026-11-29：内容安全审查拒绝（HTTP 400 security review）换下一篇试，其余错误留给下一班
+      if (/HTTP 4\d\d/.test(e.message)) continue;
+      return false;
+    }
+  }
+  log('近 7 天没有缺导读的文章');
+  return false;
 }
 
 function pickTarget() {
@@ -449,7 +693,13 @@ async function main() {
     return;
   }
   const date = DRY ? today() : pickTarget();
-  if (!date) { log(`今日 ${today()} 已有文章，近 3 天无缺期，跳过`); return; }
+  if (!date) {
+    log(`今日 ${today()} 已有文章，近 3 天无缺期`);
+    // 2026-11-29 新增：AI 端点偶发 fetch failed 会让某期永久缺导读（11-26 / 11-29 实证）。
+    // 每班例行跑时若当日已有文章，就重补一篇近 7 天内 no_analysis 的旧文，渐进把缺口补齐。
+    await reanalyzeOne();
+    return;
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`日期不合法：${date}`);
   log(`开始选品 ${date} …`);
 
@@ -457,82 +707,117 @@ async function main() {
   const now = Date.now();
   globalThis.__bias = sourceBias();
   if (Object.keys(globalThis.__bias).length) log('  个性化权重：' + Object.entries(globalThis.__bias).map(([k, v]) => `${k}×${v.toFixed(2)}`).join(' / '));
-  const [feedItems, webItems] = await Promise.all([gather(), gatherWeb()]);
-  const candidates = [...webItems, ...feedItems]
+  const [feedItems, webItems, leaderItems] = await Promise.all([gather(), gatherWeb(), gatherLeaders()]);
+  // 同一站点最多占 3 个名额：否则 The Atlantic 一批 403 就能把整个候选池占满，
+  // 明明 Aeon / Stratechery 等源有可抓的长文，脚本却报「候选全部抓不到」（2026-11-26 实撞）。
+  const perHost = Object.create(null);
+  const candidates = [...leaderItems, ...webItems, ...feedItems]
+    // 来源硬白名单总闸（2026-11-29）：李笑来 + 主流一线媒体之外的一律不收
+    .filter(x => isAllowed(hostOf(x.link)))
     .filter(x => !history.has(x.link))
-    .filter(x => englishRatio(x.title) > 0.6)
-    .filter(x => now - x.ts <= MAX_AGE_H * 3600e3)
+    // 大佬一手长文：标题由正文抓取时再取（此处为空），故跳过英文标题比例与 72h 时间窗过滤；
+    // 大佬长文本身不常更新，靠 history 去重即可防重复。
+    .filter(x => x.isLeader || x.isLetter || (englishRatio(x.title) > 0.6 && now - x.ts <= MAX_AGE_H * 3600e3))
     .map(x => ({ ...x, heat: hotScore(x) }))
+    .filter(x => {
+      const h = hostOf(x.link) || 'web';
+      perHost[h] = (perHost[h] || 0) + 1;
+      return perHost[h] <= 3;
+    })
     .sort((a, b) => (b.heat - a.heat) || (b.weight - a.weight) || (b.ts - a.ts))
-    .slice(0, 14);
-  log(`候选 ${candidates.length} 篇（72 小时内、未写过）`);
+    .slice(0, 30);
+  log(`候选 ${candidates.length} 篇（72 小时内、未写过、单站最多 3 篇）`);
   if (!candidates.length) throw new Error('没有可用候选：源站全部无新文或都已写过');
 
   let forced = null;
   if (FORCE_URL) {
+    if (!isAllowed(hostOf(FORCE_URL))) throw new Error('指定稿件不在来源白名单内：' + hostOf(FORCE_URL));
     log(`指定稿件：${FORCE_URL}`);
     // 指定稿件不受 72 小时/字数门槛限制，但仍要抓到正文
     candidates.unshift({ source: hostOf(FORCE_URL) || 'web', weight: 99, title: '', link: FORCE_URL, excerpt: '', ts: 0, viaSearch: true, forced: true });
   }
 
-  let chosen = null;
-  for (const c of candidates) {
-    try {
-      const html = await get(c.link, 30000);
-      const { text, paras, words } = extractBody(html);
-      const official = /newsroom|nvidia|openai|anthropic|apple|microsoft|meta\.com|tesla/i.test(hostOf(c.link));
-      // 官方 newsroom 的公开信天然短，给 350 词下限；其余一律 700 词起，才对得起「长文」两个字
-      const minOk = c.forced ? 80 : (official ? 350 : MIN_WORDS);
-      const maxAge = c.forced ? 365 * 24 : (official ? 14 * 24 : MAX_AGE_H);
-      if (words < minOk) {
-        const md = await firecrawlMarkdown(c.link);
-        const p2 = md ? mdToParas(md) : [];
-        const w2 = (p2.join(' ').match(/\b[A-Za-z][A-Za-z'-]*\b/g) || []).length;
-        if (w2 >= minOk) {
-          log(`  ↑ ${c.source} 静态抓取只有 ${words} 词，Firecrawl 渲染后 ${w2} 词`);
-          // 渲染页常常没有 meta 时间，退回正文里那句 "November 8, 2026"
-          const mdDate = md.match(/([A-Z][a-z]{2,8}\s+\d{1,2},\s+20\d{2})/);
-          const ts2 = pageDate(html) || (mdDate ? Date.parse(mdDate[1]) : (c.viaSearch ? 0 : c.ts));
-          if (ts2 > 0 && (Date.now() - ts2) / 3600e3 > maxAge) {
-            log(`  - 跳过 ${c.source}｜渲染页日期 ${new Date(ts2).toISOString().slice(0, 10)}，超出 ${MAX_AGE_H} 小时`);
-            continue;
-          }
-          chosen = { ...c, text: p2.join('\n'), paras: p2, words: w2, ts: ts2 || c.ts, minutes: Math.max(3, Math.round(w2 / 230)) };
-          log(`  ✓ 选中 ${c.source}｜${w2} 词｜约 ${chosen.minutes} 分钟：${c.title}`);
-          break;
+  // 选品分两轮：常规门槛先上；全部失败就放宽到 7 天 / 450 词。
+  // 2026-11-26 连续 8 批定时任务全挂在「候选全部抓不到」，根因是单一站点 403 占满候选池 + 无降级。
+  const pickFrom = async function (list, minWords, maxAgeH) {
+    for (const c of list) {
+      try {
+        let html = '', text = '', paras = [], words = 0, rendered = false;
+        try {
+          html = await get(c.link, 30000);
+          ({ text, paras, words } = extractBody(html));
+        } catch (e) {
+          // 403 / 429 / 5xx 不等于这篇没长文，先用渲染版兜一次
+          if (!/403|429|50\d/.test(String(e.message || ''))) throw e;
+          log(`  ↻ ${c.source} 直抓 ${e.message}，改用渲染版`);
+          rendered = true;
         }
-        log(`  - 跳过 ${c.source}｜${words} 词（渲染后 ${w2} 词），不足 ${minOk}`);
-        continue;
-      }
-      const realTs = pageDate(html);
-      const real = realTs || (c.viaSearch ? 0 : c.ts);
-      if (!c.forced && real > 0 && (Date.now() - real) / 3600e3 > maxAge) {
-        log(`  - 跳过 ${c.source}｜正文日期 ${new Date(real).toISOString().slice(0, 10)}，超出 ${MAX_AGE_H} 小时`);
-        continue;
-      }
-      let title = c.title;
-      if (!title) {
-        // og:title 优先；<title> 常带「 | 站点名」后缀，只在去掉后缀仍够长时才用，否则保留原样
-        const og = html.match(/property=["']og:title["'][^>]+content=["']([^"']+)["']/i);
-        const tg = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-        let raw = (og ? og[1] : (tg ? tg[1] : '')).trim();
-        const cut = raw.replace(/\s*[|｜]\s*.*$/, '').trim();
-        title = cut.length >= 8 ? cut : raw;
+        const host = hostOf(c.link);
+        const official = /newsroom|nvidia|openai|anthropic|apple|microsoft|meta\.com|tesla|darioamodei|samaltman|x\.ai|spacex/i.test(host);
+        // X/推特帖子正文短（二手讨论帖多为几十~几百词），单独放宽到 120 词；
+        // 2026-11-27 用户确认这类内容可接受。其余维持原门槛。
+        const isSocial = /^(x\.com|twitter\.com)$/i.test(host);
+        const minOk = c.forced ? 80 : (isSocial ? 120 : (official ? Math.min(350, minWords) : minWords));
+        const maxAge = c.forced ? 365 * 24 : (official ? Math.min(14 * 24, maxAgeH) : maxAgeH);
+        if (rendered || words < minOk) {
+          const md = await firecrawlMarkdown(c.link);
+          const p2 = md ? mdToParas(md) : [];
+          const w2 = (p2.join(' ').match(/\b[A-Za-z][A-Za-z'-]*\b/g) || []).length;
+          if (w2 >= minOk) {
+            log(`  ↑ ${c.source} ${rendered ? '直抓被拦' : '静态抓取只有 ' + words + ' 词'}，渲染后 ${w2} 词`);
+            // 渲染页常常没有 meta 时间，退回正文里那句 "November 8, 2026"
+            const mdDate = md.match(/([A-Z][a-z]{2,8}\s+\d{1,2},\s+20\d{2})/);
+            const ts2 = pageDate(html) || (mdDate ? Date.parse(mdDate[1]) : (c.viaSearch ? 0 : c.ts));
+            if (!c.forced && !c.isLetter && ts2 > 0 && (Date.now() - ts2) / 3600e3 > maxAge) {
+              log(`  - 跳过 ${c.source}｜渲染页日期 ${new Date(ts2).toISOString().slice(0, 10)}，超出 ${maxAgeH} 小时`);
+              continue;
+            }
+            let title = cleanTitle(c.title, c.link);
+            if (!title) {
+              const h1 = (md.match(/^#\s+(.+)$/m) || [])[1];
+              title = cleanTitle(h1, c.link);
+            }
+            const got = { ...c, title, text: p2.join('\n'), paras: p2, words: w2, ts: ts2 || c.ts, minutes: Math.max(3, Math.round(w2 / 230)) };
+            log(`  ✓ 选中 ${c.source}｜${w2} 词｜约 ${got.minutes} 分钟：${got.title}`);
+            return got;
+          }
+          if (!rendered) log(`  - 跳过 ${c.source}｜${words} 词（渲染后 ${w2} 词），不足 ${minOk}`);
+          continue;
+        }
+        const realTs = pageDate(html);
+        const real = realTs || (c.viaSearch ? 0 : c.ts);
+        if (!c.forced && !c.isLetter && real > 0 && (Date.now() - real) / 3600e3 > maxAge) {
+          log(`  - 跳过 ${c.source}｜正文日期 ${new Date(real).toISOString().slice(0, 10)}，超出 ${maxAgeH} 小时`);
+          continue;
+        }
+        let title = cleanTitle(c.title, c.link);
         if (!title) {
-          // 兜底：渲染页的 H1（Firecrawl 的 markdown 第一行）
+          // og:title 优先；<title> 常带「 | 站点名」后缀或直接是站点 handle，交给 cleanTitle 识别兜底
+          const og = html.match(/property=["']og:title["'][^>]+content=["']([^"']+)["']/i);
+          const tg = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+          title = cleanTitle(og ? og[1] : (tg ? tg[1] : ''), c.link);
+        }
+        if (!title) {
           const md3 = await firecrawlMarkdown(c.link);
           const h1 = (md3.match(/^#\s+(.+)$/m) || [])[1];
-          title = h1 ? h1.trim() : c.link;
+          title = cleanTitle(h1, c.link);
         }
+        const got = { ...c, title, text, paras, words, ts: real, minutes: Math.max(3, Math.round(words / 230)) };
+        log(`  ✓ 选中 ${c.source}｜${words} 词｜约 ${got.minutes} 分钟：${got.title}`);
+        return got;
+      } catch (e) {
+        log(`  - ${c.source} 抓取失败：${e.message}`);
       }
-      chosen = { ...c, title, text, paras, words, ts: real, minutes: Math.max(3, Math.round(words / 230)) };
-      log(`  ✓ 选中 ${c.source}｜${words} 词｜约 ${chosen.minutes} 分钟：${c.title}`);
-      break;
-    } catch (e) {
-      log(`  - ${c.source} 抓取失败：${e.message}`);
     }
+    return null;
+  };
+
+  let chosen = await pickFrom(candidates, MIN_WORDS, MAX_AGE_H);
+  if (!chosen) {
+    log('  ↻ 常规门槛无果，放宽到 7 天 / 450 词再选一次');
+    chosen = await pickFrom(candidates, 450, 7 * 24);
   }
-  if (!chosen) throw new Error('候选全部抓不到正文或篇幅不足');
+  if (!chosen) throw new Error('候选全部抓不到正文或篇幅不足（常规 + 放宽两轮均失败）');
 
   // 导读与精读：拿到就完整写入，拿不到就如实标记，不假装有
   let meta = {};
@@ -550,7 +835,7 @@ async function main() {
 
   const post = {
     date,
-    title: chosen.title,
+    title: chosen.title || chosen.source || '未命名文章',
     title_zh: meta.title_zh || '',
     author: meta.author || '',
     source: chosen.source,

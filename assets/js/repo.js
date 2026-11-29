@@ -140,6 +140,23 @@ CR.repo = (function () {
     return { ok: true, sha: j.content && j.content.sha };
   }
 
+  /* ── 首屏只读引导（不需要令牌） ──────────────────────── */
+  // 部署到站点的 data/ratings.json 本身是公开静态文件，首屏直接 fetch 下来按时间戳合并进本地缓存。
+  // 否则新设备 / 清过缓存之后，历史评分与收藏要先填令牌、手动同步才看得见。只做本地合并，不写远端。
+  async function bootstrap() {
+    let remote = null;
+    try {
+      const r = await fetch(PATH, { cache: 'no-cache' });
+      if (r.ok) remote = await r.json();
+    } catch (e) { return; }
+    if (!remote) return;
+    const merged = merge(remote);
+    CR.set(CR.K.ratings, merged.ratings);
+    CR.set(CR.K.ratingsTs, merged.ratings_ts);
+    CR.set(CR.K.favs, merged.favs);
+    document.dispatchEvent(new CustomEvent('cr:synced'));
+  }
+
   /* ── 完整同步 ───────────────────────────────────────── */
   async function sync(opts) {
     opts = opts || {};
@@ -309,5 +326,5 @@ CR.repo = (function () {
     });
   }
 
-  return { sync, verify, pull, merge, bind, paint, download, importJSON, getToken, setToken, clearToken, REPO, PATH };
+  return { sync, verify, pull, merge, bootstrap, bind, paint, download, importJSON, getToken, setToken, clearToken, REPO, PATH };
 })();

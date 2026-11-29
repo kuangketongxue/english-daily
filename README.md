@@ -20,15 +20,23 @@ data/index.json       首页目录（只有摘要级字段，正文不进这里�
 data/posts/*.json     每期全文 + 导读 + 精读
 data/ratings.json     评分与收藏（浏览器写回）
 scripts/daily.mjs     每日选品与写稿
-scripts/sources.json  RSS 信源
+scripts/sources.json  主流媒体 RSS 信源
+scripts/leaders.json  大佬本人/官方一手长文源（豁免 72h 新鲜度窗口）
 .github/workflows/daily.yml  定时任务
 ```
 
 ## 每天的稿子怎么来
 
-`scripts/daily.mjs` 拉全部 RSS + 全网检索，按热点与站点权重排序，去重后逐篇抓正文，
-正文够长才收；然后让模型产出导读与精读，校验不过会带着问题重问一次。
+`scripts/daily.mjs` 拉全部 RSS + 全网检索 + 大佬一手长文，按热点与站点权重排序，
+去重后逐篇抓正文，正文够长才收；然后让模型产出导读与精读，校验不过会带着问题重问一次。
 没有 `AI_API_KEY` 时不会静默产出半成品：正文照发，站点自动隐藏精读区。
+
+### 信源口径
+
+- `sources.json`：主流一线媒体与刊物 RSS（NYT / Bloomberg / WSJ / NPR / Aeon / Quanta / Apple Newsroom 等）。
+- `leaders.json`：大佬本人署名长文入口，目前含李笑来 articles RSS、Bridgewater 研究观察 RSS（达里奥团队）、
+  Dario Amodei 个人站 sitemap。其社交原帖（X / LinkedIn / Substack）抓不到正文，不纳入。
+- 所有链接还会过 `daily.mjs` 里的 `ALLOW_HOST` 硬白名单；白名单之外的域名一律不收。
 
 本地只重建目录（手改过 `data/posts/*.json` 之后）：
 

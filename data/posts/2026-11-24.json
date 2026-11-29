@@ -10,7 +10,12 @@
   "published": "2026-11-08T00:00:00.000Z",
   "genre": "公开信 / 内部邮件",
   "cefr": "B1–B2",
-  "themes": ["危机公关", "道歉信", "公司治理", "AI 芯片"],
+  "themes": [
+    "危机公关",
+    "道歉信",
+    "公司治理",
+    "AI 芯片"
+  ],
   "tldr": "一封 261 词、没有一句辩解的责任声明：认错、担责，只求一件事——给家人隐私。",
   "excerpt": "NVIDIA founder and CEO Jensen Huang sent the following email to NVIDIA employees earlier today.",
   "snippet": "I was unfaithful to my wife. My actions hurt her and our children. There is no excuse for what I did. I am deeply sorry.",
@@ -41,13 +46,41 @@
   "analysis": {
     "version": 2,
     "outline": [
-      { "at": 1, "h": "第三方说明：这句话不是他说的", "note": "第一段是新闻稿的编者按，交代信件性质与时间。读英文信先分清「谁在说话」——后面六段才是作者本人的原话。" },
-      { "at": 2, "h": "开门认错，不给任何借口", "note": "三个短句走完三步：事实（I was unfaithful）→ 伤害（hurt her and our children）→ 结论（There is no excuse）。没有铺垫，也没有一个 but。" },
-      { "at": 3, "h": "把责任全部收进自己身上", "note": "从家人写到同事，再写到批评：承担责任不只是认错，还包括接受随之而来的批评（accept the criticism that comes with it）。" },
-      { "at": 4, "h": "对家人：不承诺结果，只承诺行动", "note": "I know an apology cannot undo what I have done——先承认道歉不能撤回事实，再谈「重新赢得信任」（earn back your trust），比空口保证可信。" },
-      { "at": 5, "h": "对同事与股东：把身份和义务分开", "note": "三句一组：Leading NVIDIA is the privilege（这是身份）→ My responsibility is to serve you（这是义务）→ I have fallen short of that responsibility（这是判定）。逻辑极干净。" },
-      { "at": 6, "h": "国家安全质疑：不辩解，只表态", "note": "Regarding… 一句把话题转开，随后只给三个动作：董事会启动独立调查、我支持、我全力配合。涉及法律责任时，不解释细节是最稳的写法。" },
-      { "at": 7, "h": "收尾：划清责任边界，只提一个请求", "note": "My family bears no responsibility for my choices. I do. 两个短句把边界钉死；Please give them privacy 是全篇唯一的请求，也是唯一一次向读者提要求。" }
+      {
+        "at": 1,
+        "h": "第三方说明：这句话不是他说的",
+        "note": "第一段是新闻稿的编者按，交代信件性质与时间。读英文信先分清「谁在说话」——后面六段才是作者本人的原话。"
+      },
+      {
+        "at": 2,
+        "h": "开门认错，不给任何借口",
+        "note": "三个短句走完三步：事实（I was unfaithful）→ 伤害（hurt her and our children）→ 结论（There is no excuse）。没有铺垫，也没有一个 but。"
+      },
+      {
+        "at": 3,
+        "h": "把责任全部收进自己身上",
+        "note": "从家人写到同事，再写到批评：承担责任不只是认错，还包括接受随之而来的批评（accept the criticism that comes with it）。"
+      },
+      {
+        "at": 4,
+        "h": "对家人：不承诺结果，只承诺行动",
+        "note": "I know an apology cannot undo what I have done——先承认道歉不能撤回事实，再谈「重新赢得信任」（earn back your trust），比空口保证可信。"
+      },
+      {
+        "at": 5,
+        "h": "对同事与股东：把身份和义务分开",
+        "note": "三句一组：Leading NVIDIA is the privilege（这是身份）→ My responsibility is to serve you（这是义务）→ I have fallen short of that responsibility（这是判定）。逻辑极干净。"
+      },
+      {
+        "at": 6,
+        "h": "国家安全质疑：不辩解，只表态",
+        "note": "Regarding… 一句把话题转开，随后只给三个动作：董事会启动独立调查、我支持、我全力配合。涉及法律责任时，不解释细节是最稳的写法。"
+      },
+      {
+        "at": 7,
+        "h": "收尾：划清责任边界，只提一个请求",
+        "note": "My family bears no responsibility for my choices. I do. 两个短句把边界钉死；Please give them privacy 是全篇唯一的请求，也是唯一一次向读者提要求。"
+      }
     ],
     "sentences": [
       {
@@ -72,15 +105,60 @@
       }
     ],
     "vocab": [
-      { "w": "unfaithful", "pos": "adj.", "zh": "不忠的（对伴侣）", "ex": "I was unfaithful to my wife." },
-      { "w": "excuse", "pos": "n.", "zh": "借口，理由", "ex": "There is no excuse for what I did." },
-      { "w": "criticism", "pos": "n.", "zh": "批评，指责", "ex": "I accept the criticism that comes with it." },
-      { "w": "bear", "pos": "v.", "zh": "承担（责任、后果）", "ex": "My family bears no responsibility for my choices." },
-      { "w": "fall short of", "pos": "phr.", "zh": "未达到（标准、期望）", "ex": "I have fallen short of that responsibility." },
-      { "w": "initiate", "pos": "v.", "zh": "启动（正式程序）", "ex": "The Board has initiated an independent investigation." },
-      { "w": "cooperate", "pos": "v.", "zh": "配合，协作", "ex": "I support the investigation and will cooperate fully." },
-      { "w": "privilege", "pos": "n.", "zh": "荣幸；特权", "ex": "Leading NVIDIA is the privilege of my life." },
-      { "w": "privacy", "pos": "n.", "zh": "隐私", "ex": "Please give them privacy." }
+      {
+        "w": "unfaithful",
+        "pos": "adj.",
+        "zh": "不忠的（对伴侣）",
+        "ex": "I was unfaithful to my wife."
+      },
+      {
+        "w": "excuse",
+        "pos": "n.",
+        "zh": "借口，理由",
+        "ex": "There is no excuse for what I did."
+      },
+      {
+        "w": "criticism",
+        "pos": "n.",
+        "zh": "批评，指责",
+        "ex": "I accept the criticism that comes with it."
+      },
+      {
+        "w": "bear",
+        "pos": "v.",
+        "zh": "承担（责任、后果）",
+        "ex": "My family bears no responsibility for my choices."
+      },
+      {
+        "w": "fall short of",
+        "pos": "phr.",
+        "zh": "未达到（标准、期望）",
+        "ex": "I have fallen short of that responsibility."
+      },
+      {
+        "w": "initiate",
+        "pos": "v.",
+        "zh": "启动（正式程序）",
+        "ex": "The Board has initiated an independent investigation."
+      },
+      {
+        "w": "cooperate",
+        "pos": "v.",
+        "zh": "配合，协作",
+        "ex": "I support the investigation and will cooperate fully."
+      },
+      {
+        "w": "privilege",
+        "pos": "n.",
+        "zh": "荣幸；特权",
+        "ex": "Leading NVIDIA is the privilege of my life."
+      },
+      {
+        "w": "privacy",
+        "pos": "n.",
+        "zh": "隐私",
+        "ex": "Please give them privacy."
+      }
     ],
     "patterns": [
       {

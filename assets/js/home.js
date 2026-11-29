@@ -20,6 +20,9 @@
   let kind = 'articles';
   let sort = 'date';
 
+  // 标题兜底：索引里标题缺失时，依次用中译标题、来源名顶上，避免卡片出现空标题
+  function titleOf(it) { return (it.title || it.title_zh || it.source || '未命名文章').trim(); }
+
   /* ── 数据归一 ───────────────────────────────────────── */
   function pool(k) {
     if (k === 'articles') return data.issues || [];
@@ -73,10 +76,10 @@
     const pct = Math.round(best.p * 100);
     box.hidden = false;
     box.innerHTML = [
-      '<a class="item__hit" href="read.html?d=' + it.date + '" aria-label="继续阅读：' + esc(it.title) + '"></a>',
+      '<a class="item__hit" href="read.html?d=' + it.date + '" aria-label="继续阅读：' + esc(titleOf(it)) + '"></a>',
       '<div class="cont__badge">继续阅读 · <b>' + pct + '%</b></div>',
       '<p class="cont__kick">上次读到 ' + F.dstr(it.date) + ' · ' + F.ago(new Date(best.at).toISOString()) + '</p>',
-      '<h2>' + esc(it.title) + '</h2>',
+      '<h2>' + esc(titleOf(it)) + '</h2>',
       '<p>' + esc(it.snippet || it.digest || '') + '</p>',
       '<i class="cont__bar" style="width:' + pct + '%"></i>',
     ].join('');
@@ -96,9 +99,9 @@
     const href = it.href || ('read.html?d=' + it.date);
     return [
       '<article class="item">',
-      '  <a class="item__hit" href="' + href + '" aria-label="' + esc(it.title) + '"></a>',
+      '  <a class="item__hit" href="' + href + '" aria-label="' + esc(titleOf(it)) + '"></a>',
       '  <div class="item__top">' + meta.join('<span class="dot"></span>') + '</div>',
-      '  <h2 class="item__title">' + esc(it.title) + '</h2>',
+      '  <h2 class="item__title">' + esc(titleOf(it)) + '</h2>',
       it.title_zh ? '  <p class="item__by">' + esc(it.title_zh) + '</p>' : '',
       '  <p class="item__sum">' + esc(it.digest || it.snippet || it.excerpt || it.note || '') + '</p>',
       '  <div class="item__foot">',
@@ -144,7 +147,8 @@
       history.replaceState(null, '', '#' + k);
     }
     $('#continue').hidden = true;
-    if (k === 'articles' || k === 'favs' && pool('favs').length > 0) renderContinue();
+    // 「继续阅读」卡片只在文章视图出现；收藏视图再显示会与「共 0 篇收藏」自相矛盾
+    if (k === 'articles') renderContinue();
     renderFeed();
     closeSide();
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
@@ -232,6 +236,9 @@
       return;
     }
     data.issues = data.issues || [];
+
+    // 先把部署在站点上的历史评分/收藏只读合并进本地，首屏卡片才能直接显示已评状态
+    if (CR.repo) await CR.repo.bootstrap();
 
     counts();
     const initial = (location.hash || '').replace('#', '') || 'articles';

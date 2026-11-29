@@ -8,17 +8,21 @@
   "words": 1656,
   "minutes": 7,
   "published": "2026-11-24T16:45:06.623Z",
-  "genre": "",
-  "cefr": "",
-  "themes": [],
-  "tldr": "",
+  "genre": "深度报道",
+  "cefr": "B2（长句多、专业术语密集）",
+  "themes": [
+    "科技政治",
+    "企业领袖",
+    "特朗普外交"
+  ],
+  "tldr": "特朗普借力英伟达黄仁勋巩固影响力，却忽视国家安全风险",
   "excerpt": "Donald Trump seems to have found a kindred spirit in Jensen Huang, and has thus given him the highest honor: a place in the iconic Butler photo, putting the Nvidia C.E.O.’s brief ouster on par with an assassination attempt.",
   "snippet": "President Donald Trump’s Truth Social account is many things: a disturbing stream of consciousness...",
-  "digest": "《纽约客》一篇围绕英伟达 CEO 黄仁勋的时事评论。文章从特朗普社交账号上一张 AI 合成的「黄仁勋取代特朗普、举起红色内衣」图片切入，梳理了黄仁勋因私人风波短暂离任、英伟达董事会在其复职后股价大涨、以及市场对 AI 泡沫的担忧。文章还讨论了美国政府对华科技政策与个人商业利益之间的关系。全文以讽刺笔法写成，长句多、文化典故密集，适合 C1 水平读者做「英语时事评论」精读。",
+  "digest": "这篇文章分析了特朗普为英伟达CEO黄仁勋站台的行为，探讨其背后的政治动机与安全风险。特朗普声称要保护天才，却忽视黄仁勋涉及中国间谍的争议；同时，文章指出这反映了他对科技企业的特殊关系及美国科技政策的矛盾性。",
   "points": [
-    "开篇是一张 AI 合成图片的描写（把政治人物替换成黄仁勋），是理解全文讽刺基调的钥匙。",
-    "注意「股价下跌 16% → 复职后上涨 30%」这组数据，是文章论证市场态度的核心证据。",
-    "结尾用乔丹复出的比喻收束，理解这个文化典故就能抓住作者对「王者归来」的讽刺态度。"
+    "特朗普多次为黄仁勋发声，甚至干预公司决策，背后有利益关联",
+    "黄仁勋的争议事件（与中国间谍相关）未影响特朗普对其支持，显示政策与立场的矛盾",
+    "特朗普对中国的态度软化，与对科技公司的关系形成复杂互动"
   ],
   "body": [
     "President Donald Trump’s Truth Social account is many things: a disturbing stream of consciousness, a nationwide embarrassment, a place where professionalism and discretion (and truth) generally go to die. But, often, the feed is a gallery of self-portraits, many of which have been A.I.-generated.",
@@ -34,7 +38,7 @@
     "On November 8th, Nvidia, the world’s biggest chip company, announced that it was opening an investigation into Huang, who had been romantically involved with a woman determined by U.S. intelligence to be a Chinese spy. (China has denied that the woman, Alice Huang, is a spy, but the Times recently reported that she “kept in contact with an official of China’s top spy agency for more than a year,” during her relationship with the Nvidia C.E.O.) Trump was quick to describe Huang as “an honorable guy” who “probably has an excuse for it.” After talking to Huang, Trump explained, “He said, ‘I had no idea that she was a spy,’ and I really believe him.” (Never mind that, this past May, the Secretary of State, Marco Rubio, reportedly warned Trump about Alice Huang.)",
     "Trump urged Huang not to step down from his role at Nvidia, but when Huang stepped down anyway, on November 12th—following reports of two more alleged extramarital affairs with non-spies, both of whom worked under him at Nvidia—Trump briefly pivoted to championing another genius. He suggested that the former Apple C.E.O.",
     "Tim Cook, a man whom Trump once referred to as “Tim Apple,” take Huang’s place. (“A Legend replaces a Legend!” Trump wrote, on Truth Social.) Unfortunately, the markets weren’t as optimistic about Nvidia’s future; the company’s stock price dropped more than sixteen per cent.",
-    "Suddenly, Trump was on Fox News, saying that “we have to take care of our geniuses,” because “we don’t have that many of them.” On Monday, CNBC asked Trump whether the stock-market losses had prompted his intervention on behalf of Huang. Trump replied, “Probably so, but the bigger impact was the long term. The bigger impact was, you know, he’s got other chips in his brain that nobody else knows about, including me.”",
+    "On Monday, CNBC asked Trump whether the stock-market losses had prompted his intervention on behalf of Huang. Trump replied, “Probably so, but the bigger impact was the long term. The bigger impact was, you know, he’s got other chips in his brain that nobody else knows about, including me.”",
     "In any case, after Nvidia’s board reinstated Huang, citing “input from senior levels of the United States government” in its announcement, the company’s shares surged more than thirty per cent. “The response from the market has been very positive,” Trump told the Wall Street Journal on Monday evening. “That really shows the decision was right.”",
     "Trump’s obsession with the stock market isn’t new, although it has likely been amplified by recent events.",
     "The President, reeling from his party’s sweeping defeat in the midterm elections —a nationwide repudiation of his Administration’s policies and priorities, which have exacerbated the affordability crisis across the country—appears determined to avoid a stock-market collapse and an A.I.-bubble burst, outcomes that would further tank his standing in the final years of his Presidency.",
@@ -51,13 +55,133 @@
     "He predicted that, ultimately, the scandal would be a “net positive” for Jensen Huang and for Nvidia.",
     "As clips from Trump’s call with CNBC circulated on social media on Monday, memes and A.I.-generated videos, too, flooded the internet, both satirizing and celebrating Huang’s triumphant return. In one recurring bit, A.I.-generated clips recast Huang as Michael Jordan hugging an N.B.A.",
     "Finals trophy—evoking a famous photograph of Jordan celebrating his first championship win, in 1991, two years before he briefly retired and then returned to play.",
-    "It’s Musk who planted the seed for the Jordan comparison, saying, last week, that ousting Huang from Nvidia was akin to “kicking Michael Jordan off your team when you’re on a winning streak.” Jordan’s temporary retirement was rumored, at the time, to be a coverup for a gambling suspension, though that was never proved, and his comeback erased any hint of a scandal.",
+    "Jordan’s temporary retirement was rumored, at the time, to be a coverup for a gambling suspension, though that was never proved, and his comeback erased any hint of a scandal.",
     "Perhaps that’s the kind of future that Trump envisions for Huang. ♦"
   ],
   "translation": [],
-  "analysis": null,
+  "analysis": {
+    "outline": [
+      {
+        "at": 1,
+        "h": "特朗普社交媒体特点",
+        "note": "介绍特朗普社交账号特征"
+      },
+      {
+        "at": 2,
+        "h": "AI生成图像背景",
+        "note": "说明特朗普社交媒体常发AI自画像"
+      },
+      {
+        "at": 3,
+        "h": "照片异常原因",
+        "note": "分析特朗普为非自己的人发照片的特殊性"
+      },
+      {
+        "at": 4,
+        "h": "自我调侃性质",
+        "note": "解读照片是特朗普的自我调侃行为"
+      },
+      {
+        "at": 5,
+        "h": "AI生成照片细节",
+        "note": "描述照片具体修改情况"
+      },
+      {
+        "at": 6,
+        "h": "照片象征意义",
+        "note": "分析照片所传达的信息"
+      },
+      {
+        "at": 7,
+        "h": "照片设计巧思",
+        "note": "评价照片设计的合理性"
+      },
+      {
+        "at": 8,
+        "h": "特朗普干预公司决策",
+        "note": "说明特朗普介入英伟达人事的原因"
+      }
+    ],
+    "sentences": [
+      {
+        "en": "Not long after Nvidia announced Huang's return—an about-face that came just eleven days after his resignation—Trump took credit for the company's decision to bring Huang back.",
+        "zh": "不久之后，英伟达宣布黄仁勋回归——这一转变发生在他辞职仅11天之后——特朗普就为该公司将黄仁勋召回一事背书了。",
+        "gram": "<b>About-face</b>表示急转弯/转变，<b>take credit</b>意为占为己有，这句话展示了特朗普对公司的操控欲和自我吹嘘的特点。"
+      },
+      {
+        "en": "It is ironic, to say the least, that one of the most anti-science Presidents in recent memory—one who has gutted university funding; waged war against individual scientists, such as Anthony Fauci; and tried to make it much harder, through visa fees and restrictions, for immigrant scientists to study and work in America—is now claiming that he wants to保护 geniuses.",
+        "zh": "可以说非常讽刺的是，最近记忆中最反科学的总统之一——这位削减大学资金、与安东尼·福奇等科学家开战、试图通过签证费和限制让移民科学家更难在美国学习和工作的人——现在声称想要保护天才。",
+        "gram": "句子包含多个分词结构作定语，<b>ironic</b>表示讽刺，<b>anti-science</b>表示反科学，这些词汇突出了特朗普行为的矛盾性。"
+      },
+      {
+        "en": "In any case, after Nvidia's board reinstated Huang, citing \"input from senior levels of the United States government\" in its announcement, the company's shares surged more than thirty per cent.",
+        "zh": "无论如何，在英伟达董事会以“得到美国政府高级别人士的意见”为由宣布重新任命黄仁勋后，该公司股票涨幅超过30%。",
+        "gram": "句子中使用了被动语态和引号内的内容，<b>citing</b>表示引用，<b>surged</b>表示暴涨，这些语法点体现了事件的戏剧性。"
+      }
+    ],
+    "vocab": [
+      {
+        "w": "about-face",
+        "pos": "名词",
+        "zh": "急转弯，转变",
+        "ex": "After his defeat, the politician did an about-face and supported the new policy."
+      },
+      {
+        "w": "anti-science",
+        "pos": "形容词",
+        "zh": "反科学的",
+        "ex": "His administration was known for being anti-science and ignoring scientific evidence."
+      },
+      {
+        "w": "reinstated",
+        "pos": "动词",
+        "zh": "重新任命",
+        "ex": "The company reinstated the employee after they proved their innocence."
+      },
+      {
+        "w": "citing",
+        "pos": "动词",
+        "zh": "引用，提及",
+        "ex": "The report cited several studies supporting their claim."
+      },
+      {
+        "w": "surge",
+        "pos": "动词",
+        "zh": "暴涨，猛增",
+        "ex": "The stock market surged after the good news was released."
+      },
+      {
+        "w": "ironic",
+        "pos": "形容词",
+        "zh": "讽刺的",
+        "ex": "It's ironic that someone who hates science would claim to protect geniuses."
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "It is + 形容词 + that从句",
+        "zh": "这是...的，例如：It is ironic that...",
+        "ex": "It is surprising that he would do something like that."
+      },
+      {
+        "pattern": "Not long after + 动词-ing形式",
+        "zh": "不久之后...",
+        "ex": "Not long after the meeting ended, everyone left."
+      },
+      {
+        "pattern": "Citing + 名词/代词 + in its/their announcement",
+        "zh": "在其声明中提及...",
+        "ex": "Citing safety concerns, the company suspended production."
+      }
+    ],
+    "questions": [
+      "为什么特朗普会为涉及间谍争议的黄仁勋站台？",
+      "特朗普对科技公司和中国政府的态度变化反映了什么？",
+      "这篇报道如何展现了特朗普的政治矛盾性？"
+    ]
+  },
   "analysis_version": 2,
-  "no_analysis": true,
-  "generated_at": "2026-11-24T21:02:58.152Z",
+  "no_analysis": false,
+  "generated_at": "2026-11-29T12:53:34.950Z",
   "_clean_note": "11-25: 去除抓取垃圾1段, 切分长段 11->32"
 }
