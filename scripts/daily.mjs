@@ -247,7 +247,7 @@ async function ask(prompt) {
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${AI_KEY}` },
       body: JSON.stringify({ model: AI_MODEL, messages, temperature: 0.35 }),
       // 2026-11-29 修复：无超时的 fetch 曾把 CI 拖到 TCP 超时（实测单次挂 5 分钟），导致导读连续两班缺失
-      signal: AbortSignal.timeout(180000),
+      signal: AbortSignal.timeout(240000),
     });
     if (!r.ok) {
       const t = (await r.text().catch(() => '')).slice(0, 200);
@@ -340,6 +340,8 @@ async function analyze(chosen) {
     } catch (e) {
       lastErr = e.message;
       log(`  ⚠️ 第 ${attempt} 次导读失败：${e.message}`);
+      // 2026-11-29：HTTP 4xx 是确定性失败（如服务商内容安全审查拒绝），重试同样必败，直接抛出换稿
+      if (/HTTP 4\d\d/.test(e.message)) throw e;
     }
   }
   throw new Error(lastErr || '模型没有产出可用导读');
@@ -583,7 +585,9 @@ async function reanalyzeOne() {
       log(`✓ 已补导读：${f}（${meta.title_zh || post.title}）`);
       return true;
     } catch (e) {
-      log(`⚠️ 补导读失败（${e.message}）：${f} 保持 no_analysis，下一班再试`);
+      log(`⚠️ 补导读失败（${e.message}）：${f} 保持 no_analysis`);
+      // 2026-11-29：内容安全审查拒绝（HTTP 400 security review）换下一篇试，其余错误留给下一班
+      if (/HTTP 4\d\d/.test(e.message)) continue;
       return false;
     }
   }
