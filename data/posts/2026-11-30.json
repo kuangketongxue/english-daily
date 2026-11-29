@@ -1,0 +1,235 @@
+{
+  "date": "2026-11-30",
+  "title": "Prediction Was a Substitute for Testing | @xiaolai",
+  "title_zh": "预测成为测试的替代品",
+  "author": "@xiaolai",
+  "source": "lixiaolai.com",
+  "link": "https://lixiaolai.com/articles/2026-05-14/prediction-was-a-substitute-for-testing",
+  "words": 3837,
+  "minutes": 17,
+  "published": "",
+  "genre": "深度报道",
+  "cefr": "C1（长句多、抽象名词多）",
+  "themes": [
+    "软件工程",
+    "成本经济学",
+    "预测与测试",
+    "技术发展"
+  ],
+  "tldr": "随着首次构建成本下降，预测在软件开发中逐渐取代了测试的经济性",
+  "excerpt": "commits, and the persistence figure — nearly one in four AI-introduced issues still present at latest version — is a direct measurement of maintenance debt. The study is an arXiv preprint and has not yet been peer-reviewed, which is a genuine limitation, but the methodology (explicit Git metadata for authorship classification, rather than signal inference) is substantially more reliable than CodeRabbit's approach. [...] The stronger 2026 entry is a large-scale empirical study by Liu et al. — 302,600 verified AI-authored commits across 6,299 GitHub repositories, tracked across five AI coding assistants. The headline finding: over 15% of commits from every tool introduce at least one issue. More consequentially, 22.7% of tracked AI-introduced issues survive to the latest version of the repos",
+  "snippet": "One hundred and twenty-two files. A legacy surface built around twelve tools, collapsed down to four. Not because the twelve were broken — they worked. Not because the project was failing — it had 2,727 commits spanning ",
+  "digest": "这篇文章探讨了传统测试方法在现代软件开发中被预测取代的现象。作者分析了历史方法（如泰勒制、爱迪生实证法），并展示当代案例说明当首次构建成本下降时，通过快速构建和测量来代替预测的方法更具经济性。核心观点是当构建某事物变得廉价时，预测其结果不如直接测量结果更高效。",
+  "points": [
+    "历史上因执行成本高，软件开发依赖预测来替代测试验证",
+    "随着首次构建成本下降，预测成为软件开发中更经济的方案",
+    "软件规划的过滤功能被现实结果取代，但协调、可见性和实践想象等功能仍保持有效性"
+  ],
+  "body": [
+    "On 2026-05-04, commit f25d2d5f , I deleted 34,523 lines of code from a single repository. 1",
+    "One hundred and twenty-two files. A legacy surface built around twelve tools, collapsed down to four. Not because the twelve were broken — they worked. Not because the project was failing — it had 2,727 commits spanning four and a half months of active development. The deletion happened because the twelve-tool surface was always a probe, and the probe had returned its reading.",
+    "The four tools that survived are the ones that accumulated real use. The eight that didn&#x27;t aren&#x27;t failures. They were questions, phrased in running code, and the answers came back: not needed. In a pre-AI build economy, shipping twelve tools to learn that four were worth keeping would have been prohibitively expensive — weeks of team-time to discover what a single commit now discards and replaces. The economy has changed.",
+    "What kind of practice looks like this? What cost model makes a 34,523-line deletion look like good work rather than recklessness?",
+    "The deletion didn&#x27;t happen in chaos. The same repository holds .claude/hooks/gha-tdd-guard.mjs — a hook that blocks production code from being committed without a sibling test file. Its AGENTS.md carries the rule: \"Plans &gt;500 lines require Codex audit before Phase 1 commits.\" The 34,523 lines were removed inside structure. The structure is the point, and the story begins decades before any of this code existed.",
+    "Frederick Winslow Taylor did not invent careful planning because he thought workers were stupid. He invented it because workers faced a genuine physical constraint: \"it would be physically impossible for him to work at his machine and at a desk at the same time.\" 2",
+    "His solution was architectural. Planning specialists worked in the planning room; execution workers worked on the factory floor. \"The work of every workman is fully planned out by the management at least one day in advance, and each man receives in most cases complete written instructions, describing in detail the task which he is to accomplish.\" 2 Taylor&#x27;s rationale was cognitive specialization and physical impossibility — but the structure he built encoded a specific cost asymmetry. Planning time was the cheaper variable: it required only thought, paper, and specialist attention, none of which wore out machinery or consumed materials. Execution time was the expensive bottleneck: it required time, money, and coordination on the factory floor.",
+    "The cost-asymmetry framing is the article&#x27;s inference from Taylor&#x27;s structure, not Taylor&#x27;s stated claim. Taylor was describing what he observed about efficient organization. But the structure he observed was responding to the economics of its moment: thought was cheap relative to action.",
+    "That asymmetry shaped a century of professional culture. The careful-planning ethos is not a personality trait or a virtue in disguise — it is a cost-optimized heuristic, calibrated to an environment where execution was the scarce and expensive resource. When building anything required time, money, and coordination, thought had to do the testing&#x27;s job. The mental simulation that said \"this design will not work\" was saving the weeks of physical work that would have demonstrated the same thing. The old habit was rational. The question is whether the costs that justified it still apply.",
+    "Thomas Edison did not invent the empirical method. He industrialized it at a moment when no adequate theory existed to replace it.",
+    "The Menlo Park laboratory ran thousands of filament tests for the incandescent bulb — materials tested systematically, results recorded, failures used to constrain the next guess. Tesla&#x27;s contemporaneous critique was technically accurate: \"just a little theory and calculation would have saved him 90 percent of the labour.\" 3 What Tesla missed was the total-cost calculation when no adequate theory existed to perform the calculation from. Wikipedia&#x27;s characterization of Edison&#x27;s method is precise: he resorted to trial-and-error specifically \"in the absence of, or lack of awareness of, adequate theories.\" 3 When theory was available — Joule&#x27;s and Ohm&#x27;s laws — Edison used it. Enumeration was the residual strategy when prediction was theoretically optimal but practically unavailable.",
+    "The point is not that Edison was brilliant or that Tesla was wrong. The point is that empirical enumeration was always a valid epistemology. What gated it was cost per trial: each test required building a physical component, running a physical experiment, recording results by hand. The method was ancient. The constraint was economic.",
+    "What changed the calculus for software was not a new idea. It was the arrival of economics that the empirical method had been waiting a century for.",
+    "Three codebases, approximately five months, roughly 4,929 commits and 1,177,000 lines of code across a plugin linter, a Tauri editor, and a Tauri desktop control panel — built by one person, all greenfield, with no live users. 4 At least three explicit disposal episodes: a 34,523-line deletion, a 568 MB archive discarded after two days, a 70% production LOC reduction in a single refactor.",
+    "These are the author&#x27;s own repositories. That matters, and the limits of what they prove will be addressed directly in §9.",
+    "The first-pass build cost has collapsed. Not total lifecycle cost — operational costs, maintenance debt, audit expense all persist and compound across maintenance cycles. But the cost of constructing a first pass, of getting something running to learn whether the shape is right, has dropped to where it is no longer the binding constraint in the decision of whether to test or predict.",
+    "nlpm (Natural-Language Programming Manager): 1,109 commits in 50 days, 28,706 lines of code. 4 Peak velocity: 92 commits in a single day. On day one, seven commits in nine minutes scaffolded the core. On day two, a flag introduced at 20:11 was renamed by 20:20 — a nine-minute decision cycle from recognition to execution, with zero coordination overhead, zero branch negotiation, zero context-switch tax. The repository has 13 GitHub Actions workflows and zero external Python dependencies. The speed sits inside structure.",
+    "claudepot : 568 MB monolith — a marketing site, ingest pipeline, and content directories packaged together — archived on 2026-04-14 after two days of work. 4 Restarted from scratch as a focused Tauri 2 application. Within 31 days, 1,093 commits and 223,303 lines of code; 1,700+ Rust tests and 400+ JavaScript tests; one commit reads \"audit fix: address 39 of 40 Codex audit findings\"; a subsequent refactor reduced production LOC from 817 to 253 — a 70% reduction in one pass. The 568 MB archive is not wreckage. It answered a question: this shape does not fit. That answer was the deliverable from two days of work.",
+    "The three case studies together demonstrate the logic: build, measure, keep or delete. The judgment machinery — rule files, TDD guards, cross-model audit loops — is what makes the speed directed rather than chaotic. A developer with 10+ rule files in .claude/rules/ , a CLAUDE.md that names a domain model of four nouns, and a commit log containing codex audit-fix cycles is not vibe coding in the pejorative sense. The apparatus is present throughout.",
+    "When the cost of building a first pass falls below the cost of predicting what that pass will discover, the optimal strategy inverts.",
+    "This is not a preference or an aesthetic. It is arithmetic. If a careful analysis of whether a twelve-tool MCP surface will see real use costs three days of focused attention — architectural review, user research, prioritization sessions — and building the twelve-tool surface and measuring actual usage costs two days plus one commit that takes what the measurement showed, then prediction has become the expensive path. Reality is the cheaper classifier.",
+    "The 34,523 deleted lines are not wreckage — they are signal. The carcass was the measurement. The instrument was spent, not wasted; the thermometer does not become less useful because it has taken the temperature.",
+    "The 568 MB claudepot monolith answered \"this shape does not fit.\" That answer is worth exactly two days of first-pass build cost to obtain — the same answer that three weeks of architectural planning might or might not have produced, with far higher prediction overhead and no guarantee of accuracy. The probe is not the product. The probe is what produces the data the product decision requires.",
+    "This is where the argument pivots. The prior sections established that the old careful-planning habit was rational under old costs. The case studies establish that costs have shifted in scope. The mechanism — the point where strategy inverts — is the cost crossover: the moment when testing becomes cheaper than predicting, and reality becomes a more reliable classifier than foresight. Chess and pharma both hit this crossover before software did.",
+    "In 1973, the Northwestern University Chess 4.x team abandoned heuristic-based selective search and switched to full-width brute-force search. Their discovery was cost-comparative: the time required to simply enumerate all available moves was substantially less than the time required to apply knowledge-intensive heuristics to select a few promising ones. The enumerator beat the heuristic player not by being smarter but by making search cheaper than prediction. Chess 4.x won eight of ten ACM computer chess championships from 1970 to 1979 and, as one chess historian noted, set the paradigm that modern chess programs still follow. 5 When enumeration became cheap, expert heuristic selection lost its competitive advantage.",
+    "The pharmaceutical industry followed a structurally identical path in the 1990s. High-throughput screening — automated experimental testing of large compound libraries — became the confirmation layer for drug discovery as robotics and miniaturization reduced the cost per experimental assay. Computational prediction did not disappear; it evolved into a prefilter. As one peer-reviewed survey confirmed, \"computer-assisted drug design, such as generation of virtual libraries... now becomes the standard procedure\" — defining subsets of chemical space likely to yield hits before the more expensive physical screening confirms them. 6 Virtual screening became the first pass; HTS became the verification. Prediction did not die. It changed function.",
+    "The pharma case prefigures what follows in §7: when experimental testing becomes cheap enough, prediction does not disappear from the pipeline. It relocates. It becomes the cheap initial pass that narrows the space before the more reliable classifier — the actual experiment — renders its judgment. Software planning is undergoing the same structural adjustment. The four-function decomposition is the map of that adjustment.",
+    "Before asking which parts of planning survive, it helps to ask what planning was actually doing.",
+    "Building on Suchman &#x27;s 1987 argument that plans function as resources for action rather than control structures, and on Mintzberg &#x27;s 1994 distinction between planning-as-prediction and planning-as-coordination-device, planning-as-control-device, and planning-as-communication-device, this article identifies four separable functions: 7",
+    "Filtering — eliminating paths that are impossible or very unlikely to work before spending resources on them. This is the function that answers: do we need to build version B if version A is going to fail for reasons we can anticipate?",
+    "Coordination — aligning multiple actors around a shared model before they begin acting. Teams, stakeholders, and dependencies need a common frame. Plans provide it.",
+    "Legibility — making the intended work visible to people who will evaluate, fund, or inherit it. Future-self, funders, collaborators, and managers all need to understand what is happening.",
+    "Practice by imagining — the act of planning develops domain understanding. Thinking through how a feature will work teaches the builder things about the domain that running the code would eventually teach anyway, but faster and at lower cost when the build is expensive.",
+    "When first-pass build cost collapses, only the first function — filtering — loses its job to a cheaper competitor. Reality is a better filter than foresight: it catches edge cases that planning misses, it is not subject to the planner&#x27;s blind spots, and it never costs more than building the pass that reveals the answer.",
+    "Coordination, legibility, and practice by imagining all survive intact. A team still needs alignment. A project still needs to be visible to its stakeholders. A builder still benefits from working through what they are about to do. Nothing in the cost collapse of execution touches any of these three functions. The apparatus does not replace them — it replaces only the filtering function, while those three continue to operate at the rule layer rather than the outcome layer.",
+    "The article&#x27;s original contribution is the cost-mechanism filter on this decomposition. Prior work (Suchman, Mintzberg) described the functions. The question of which function is specifically obsoleted when build cost falls — and which survive — is the article&#x27;s analytical move. The answer is: filtering is made redundant; the rest are not.",
+    "There is a quiet corollary for the audience&#x27;s concern about deleted code and lost knowledge. The knowledge is in the probe&#x27;s result — what was learned by running the code — not in the code itself. The deleted nlpm flag, the archived claudepot monolith: the instrument was spent, not the knowledge. Knowledge lives in the measurement, not in the thermometer.",
+    "The 2026 counter-corpus is not CodeRabbit&#x27;s December 2025 report alone — though that study, analyzing 470 pull requests, found AI-co-authored code produced approximately 1.7 times more issues per PR than human-only code (10.83 vs. 6.45 per PR), with cross-site scripting vulnerabilities at 2.74 times the rate specifically for XSS. 8 That study used signal-based authorship classification rather than confirmed attribution and was conducted by a vendor with commercial interest in surfacing AI code problems — both legitimate caveats, but neither explains the finding away.",
+    "The stronger 2026 entry is a large-scale empirical study by Liu et al. — 302,600 verified AI-authored commits across 6,299 GitHub repositories, tracked across five AI coding assistants. The headline finding: over 15% of commits from every tool introduce at least one issue. More consequentially, 22.7% of tracked AI-introduced issues survive to the latest version of the repository. 9 This is not a vendor analysis of 470 pull requests; it is a systematic examination of 302,600 commits, and the persistence figure — nearly one in four AI-introduced issues still present at latest version — is a direct measurement of maintenance debt. The study is an arXiv preprint and has not yet been peer-reviewed, which is a genuine limitation, but the methodology (explicit Git metadata for authorship classification, rather than signal inference) is substantially more reliable than CodeRabbit&#x27;s approach.",
+    "METR&#x27;s July 2025 randomized controlled trial found that 16 experienced open-source developers completed tasks 19% more slowly when AI tools were permitted — on their own mature codebases with an average of five years of prior contributor experience. 10 METR&#x27;s own February 2026 follow-up complicates this: the same cohort returned and, in a late-2025 measurement, showed an 18% speedup — but METR explicitly disclaimed the reliability of that figure due to severe selection bias. Thirty to fifty percent of developers avoided submitting tasks they didn&#x27;t want to complete without AI, making the measurement unreliable in the opposite direction. 11 The original paper was not retracted; the follow-up data is not evidence of a productivity gain — METR described it as \"only very weak evidence for the size of this increase.\" The honest read is that AI productivity is too cohort-dependent to measure cleanly at this moment, and the original 19% slowdown finding should not be treated as settled science.",
+    "This counter-corpus is not the refutation. It is the prediction.",
+    "The article&#x27;s contention is that the apparatus — rule files, TDD guards, audit loops, cross-model review — is the necessary alternative locus for judgment when first-pass build cost collapses. The 2026 data is direct evidence for what happens at population scale when the apparatus is absent. The CodeRabbit population, the 6,299 repositories in Liu et al., METR&#x27;s measured developers — these are samples of AI-assisted development without the systematic judgment machinery the case studies describe. The counter-corpus shows, at scale, what the apparatus exists to prevent.",
+    "The article&#x27;s honest position on this: the apparatus is necessary. Whether any apparatus is sufficient to close the population-scale gap — to drive that 22.7% persistence rate to something comparable to careful human development — is an empirical question the article does not resolve. The article has one disciplined practitioner&#x27;s data. That is not a controlled experiment.",
+    "The survivor-bias objection deserves to be named by name, not softened into a scope disclaimer.",
+    "The three case studies share three properties that limit what they prove: they are all built by one author; that author is the writer of this article; and the judgment apparatus the author used was assembled over years before any of these case studies began. The .claude/ infrastructure, the rule files, the cross-model audit workflows — none of these materialized when nlpm started. They were in place. The case studies measure outcomes given the apparatus, not outcomes when a practitioner first encounters this approach.",
+    "Name the meta-investment: the apparatus represents years of deliberate investment in codified judgment. A developer reading this article and attempting to replicate the practice will face a bootstrap problem — the apparatus takes time to build, and building the apparatus is itself an exercise in outcome prediction (which rules will hold, which constraints will generalize). The case studies are not benchmarks for what a median developer with AI tools will produce. They are mechanism demonstrations — evidence that the cost collapse is real and that directed empiricism inside judgment machinery is structurally feasible.",
+    "Name the failure: the 568 MB claudepot monolith is presented in §4 as the abandonment-option exhibit — evidence that discarding a misfit costs two days rather than two months. That is accurate. It is also evidence that the apparatus did not prevent the failure. Two days of work went into a shape that did not fit, and the apparatus caught nothing about the shape mismatch before the two days were spent. The apparatus contained the cost; it did not eliminate the error. There is a difference. A second instance: the abandoned com.claudepot.app fork, 95 commits, abandoned April 14, 2026. The apparatus was present. The direction was wrong. The cost was low; the failure was real.",
+    "Name the falsifier: what evidence would refute the mechanism claim? A controlled comparison — a practitioner with the apparatus against the same practitioner without it, on equivalent greenfield projects — would refute the mechanism claim if the with-apparatus version produced the population-scale failure modes the counter-corpus documents. No such study exists. Until it does, the claim is a hypothesis about which conditions invert the cost calculus, not a demonstration that the apparatus is the explanatory variable.",
+    "The prescription is not \"plan less.\" It is \"plan differently.\"",
+    "In the old economy, planning predicted outcomes: what would be built, which features would succeed, how users would respond, what edge cases would arise. Those predictions were cost-justified because the alternative — building to discover — was expensive. In the new economy, outcome prediction at that level is cheaper to bypass than to perform, in domains where the artifact can be built, machine-checked, and discarded cheaply. Surgery is explicitly not such a domain. Neither are live production systems with real users, hardware with physical manufacturing constraints, or civil infrastructure. The scope is real.",
+    "What survives is rule prediction — not prediction about what will happen in this project, but prediction about what constraints will govern all projects. Rule files, TDD guards, cross-model audit mandates: these are predictions too, but at a different cost grain. A rule is designed once and applied across many builds; an outcome prediction is made once and tested once. The cost calculus has inverted for outcome prediction; it has not inverted for rule prediction. Planning has a new object, not a new verdict.",
+    "Karpathy named the structural question in April 2026, writing that in agentic engineering \"you are in charge of taste, engineering, design, and whether the system makes sense.\" 12 That framing centers craft and oversight, which is directionally right. The article&#x27;s contribution is the mechanism that explains why this structure is now economically optimal: outcome prediction has become the expensive path, and the apparatus is where careful deliberation now belongs. Karpathy reached the destination by a different route. The cost mechanism is what explains why the destination is stable.",
+    "The judgment apparatus is the new load-bearing investment. Not the sprint, not the shipping velocity, not the commit count. The apparatus is what separates directed empiricism from undirected thrashing, and what separates the case studies in this article from the population measured by Liu et al. Whether it is sufficient to close the gap at population scale is the next empirical question. The article identifies it; it does not answer it.",
+    "The builder who designed the apparatus inside which fast movement is directed — not the builder who moved fastest — is the hero of the new economy. The constraints, the apparatus, the rule: these are where prediction now lives. Not gone. Relocated.",
+    "Author&#x27;s own vmark repository: https://github.com/xiaolai/vmark . Commit f25d2d5f , 2026-05-04. Full commit message: \"Hard cut of the legacy MCP surface — 122 files, ~34,500 lines deleted.\" Numbers extracted 2026-05-13; reproducible via git show f25d2d5f --stat . ↩",
+    "Taylor, F.W. The Principles of Scientific Management. Harper & Brothers, 1911. Chapter 2. Project Gutenberg EBook #6435. marxists.org/reference/subject/economics/taylor/principles/ch02.htm ↩ ↩ 2",
+    "\"Edisonian Approach.\" Wikipedia. Fetched 2026-05-13. Tesla quote: Nikola Tesla, as cited in Wikipedia, confirmed verbatim. Also: \"The Edisonian Method: Trial and Error,\" Springer Nature, link.springer.com/chapter/10.1007/978-3-030-29940-8_10. ↩ ↩ 2",
+    "Author&#x27;s own repositories: claudepot-app ( https://github.com/xiaolai/claudepot-app , 1,093 commits, first commit 2026-04-12); nlpm ( https://github.com/xiaolai/nlpm-for-claude , 1,109 commits, first commit 2026-03-25); vmark ( https://github.com/xiaolai/vmark , 2,727 commits). Numbers extracted 2026-05-13 and reproducible via git log. ↩ ↩ 2 ↩ 3",
+    "\"Chess (Northwestern University).\" Wikipedia. Fetched 2026-05-13; ACM championship record confirmed; brute-force vs. selective-search paradigm shift confirmed. Also: chessprogramming.org/ACM_1974. ↩",
+    "Baig, M.H. et al. \"Combinatorial chemistry and drug discovery.\" PMC5645069. Journal of Biosciences, 2017. pmc.ncbi.nlm.nih.gov/articles/PMC5645069/ ↩"
+  ],
+  "translation": [],
+  "analysis": {
+    "outline": [
+      {
+        "at": 5,
+        "h": "钩子与规则",
+        "note": "介绍代码仓库中的测试钩子和规则结构"
+      },
+      {
+        "at": 6,
+        "h": "泰勒制背景",
+        "note": "分析泰勒制下计划与执行的架构差异及成本不对称"
+      },
+      {
+        "at": 7,
+        "h": "泰框架",
+        "note": "解释泰勒制的下的成本不对称如何影响规划决策"
+      },
+      {
+        "at": 8,
+        "h": "实证法的约束",
+        "note": "探讨爱迪生实证方法的成本约束条件"
+      },
+      {
+        "at": 9,
+        "h": "软件成本变革",
+        "note": "说明软件领域首次构建成本的下降对策略的影响"
+      },
+      {
+        "at": 10,
+        "h": "案例研究",
+        "note": "展示三个仓库案例说明低成本构建后的决策逻辑"
+      },
+      {
+        "at": 11,
+        "h": "策略反转点",
+        "note": "阐述当构建成本低于预测成本时的策略变化"
+      },
+      {
+        "at": 12,
+        "h": "棋类与制药案例",
+        "note": "用棋类和制药行业案例说明相同成本转换现象"
+      },
+      {
+        "at": 13,
+        "h": "规划功能分解",
+        "note": "分析不同规划功能的演变情况"
+      },
+      {
+        "at": 14,
+        "h": "知识留存",
+        "note": "讨论删除代码后的知识留存问题"
+      },
+      {
+        "at": 15,
+        "h": "研究证据",
+        "note": "引用2026年关于AI代码的研究支持论点"
+      },
+      {
+        "at": 16,
+        "h": "开发者效率研究",
+        "note": "呈现开发者使用AI工具对效率影响的调查"
+      }
+    ],
+    "sentences": [
+      {
+        "en": "What kind of practice looks like this? What cost model makes a 34,523-line deletion look like good work rather than recklessness?",
+        "zh": "什么样的实践看起来像这样？什么成本模型让34523行的删除看起来是好的工作而不是鲁莽行为？",
+        "gram": "<b>疑问句</b>包含两个问号，询问实践类型和成本模型的合理性，句子结构为特殊疑问词+疑问词引导的特殊疑问句"
+      },
+      {
+        "en": "The point is not that Edison was brilliant or that Tesla was wrong. The point is that empirical enumeration was always a valid epistemology.",
+        "zh": "重点不是爱迪生很聪明或者特斯拉错了。重点是实证列举始终是一种有效的认识论。",
+        "gram": "句子由主语+系动词+表语构成，强调实证列举的认识论价值，句子结构为陈述句式表达观点"
+      },
+      {
+        "en": "When the cost of building a first pass falls below the cost of predicting what that pass will discover, the optimal strategy inverts.",
+        "zh": "当首次构建的成本低于预测该构建会发现什么的成本时，最优策略就会反转。",
+        "gram": "复合句，包含时间状语从句和主句，强调成本对比对策略的影响，句子结构为条件句+结果句"
+      }
+    ],
+    "vocab": [
+      {
+        "w": "epistemology",
+        "pos": "n",
+        "zh": "认识论，关于知识的理论体系",
+        "ex": "Empirical enumeration was always a valid epistemology."
+      },
+      {
+        "w": "asymmetry",
+        "pos": "n",
+        "zh": "不对称，不平衡的状态或关系",
+        "ex": "The cost-asymmetry framing is the article's inference from Taylor's structure."
+      },
+      {
+        "w": "crossover",
+        "pos": "n",
+        "zh": "交叉点，转变点",
+        "ex": "The mechanism — the point where strategy inverts — is the cost crossover."
+      },
+      {
+        "w": "legibility",
+        "pos": "n",
+        "zh": "可读性，易理解程度",
+        "ex": "making the intended work visible to people who will evaluate..."
+      },
+      {
+        "w": "obsoleted",
+        "pos": "v",
+        "zh": "过时，淘汰",
+        "ex": "filtering is made redundant; the rest are not."
+      },
+      {
+        "w": "corollary",
+        "pos": "n",
+        "zh": "推论，结论",
+        "ex": "There is a quiet corollary for the audience's concern..."
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "When [条件], [结果]",
+        "zh": "当[条件]满足时，[结果]发生",
+        "ex": "When the cost of building a first pass falls below the cost of predicting what that pass will discover, the optimal strategy inverts."
+      },
+      {
+        "pattern": "[名词] is [形容词] than [比较对象]",
+        "zh": "某物是[形容词]于另一物",
+        "ex": "The cost of building a first pass is lower than the cost of predicting..."
+      },
+      {
+        "pattern": "The [名词] became [名词/形容词]",
+        "zh": "某物变成某物/某种状态",
+        "ex": "Prediction became the expensive path. Reality is the cheaper classifier."
+      }
+    ],
+    "questions": [
+      "为什么现代软件开发中预测会取代测试？",
+      "软件规划的不同功能哪些会被改变，哪些不会？",
+      "当构建成本下降时，如何平衡预测与实际测试的关系？"
+    ]
+  },
+  "analysis_version": 2,
+  "no_analysis": false,
+  "generated_at": "2026-11-29T19:04:07.124Z"
+}
