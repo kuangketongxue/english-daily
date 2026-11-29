@@ -246,7 +246,13 @@ async function ask(prompt) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${AI_KEY}` },
       body: JSON.stringify({ model: AI_MODEL, messages, temperature: 0.35 }),
+      // 2026-11-29 修复：无超时的 fetch 曾把 CI 拖到 TCP 超时（实测单次挂 5 分钟），导致导读连续两班缺失
+      signal: AbortSignal.timeout(180000),
     });
+    if (!r.ok) {
+      const t = (await r.text().catch(() => '')).slice(0, 200);
+      throw new Error(`AI 端点 HTTP ${r.status} ${r.statusText}${t ? ' · ' + t : ''}`);
+    }
     const j = await r.json();
     return j.choices?.[0]?.message?.content || '';
   }
@@ -501,7 +507,13 @@ async function gatherLeaders() {
         // 只取 <item> 内的 <link>：OpenAI 的 RSS 用 <link> 做 language alternate，
         // 直接全局匹配会捞到 1400+ 条导航链接（2026-11-27 实撞）。
         const items = doc.match(/<item[\s>][\s\S]*?<\/item>/g) || [];
-        urls = items.slice(0, 15).map(it => (it.match(/<link>\s*([^<\s]+)\s*<\/link>/) || [])[1]).filter(Boolean);
+        // 2026-11-29 修复：连 <title> 一起取 —— 李笑来站每页 <title> 都是「@xiaolai」，页面提取必错，
+        // RSS item 标题才是文章真名（issue#4 样例证实）。
+        urls = items.slice(0, 15).map(it => ({
+          u: (it.match(/<link>\s*([^<\s]+)\s*<\/link>/) || [])[1],
+          t: ((it.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/) || [])[1] || '').trim(),
+        })).filter(x => x.u);
+        const rssTitles = Object.fromEntries(urls.map(x => [x.u, x.t]));
       } else if (s.type === 'page') {
         urls = [...doc.matchAll(/href=["']([^"']+)["']/g)].map(m => m[1]).slice(0, 40);
       }
@@ -516,7 +528,9 @@ async function gatherLeaders() {
         seen.add(u);
         // ts=0 表示"不受新鲜度过滤"；isLeader 让主流程豁免 72h 并加权
         out.push({
-          source: s.name, weight: s.weight, title: '', link: u,
+          source: s.name, weight: s.weight,
+          title: s.type === 'rss' ? (rssTitles[u] || '') : '',
+          link: u,
           excerpt: '', ts: 0, viaSearch: true, isLeader: true,
         });
         n++;
@@ -528,6 +542,53 @@ async function gatherLeaders() {
   }));
   log(`  大佬一手长文候选 ${out.length} 篇`);
   return out;
+}
+
+/* 2026-11-29：重补缺导读的旧文。只动 no_analysis=true 的期，字段写回与常规写盘同构。 */
+async function reanalyzeOne() {
+  let files;
+  try {
+    files = readdirSync(POSTS).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(-7);
+  } catch { return false; }
+  for (const f of files) {
+    const p = join(POSTS, f);
+    let post;
+    try { post = JSON.parse(readFileSync(p, 'utf8')); } catch { continue; }
+    if (!post.no_analysis) continue;
+    log(`发现缺导读旧文：${f}（${post.title}），重补导读…`);
+    const chosen = {
+      title: post.title, source: post.source, link: post.link,
+      words: post.words || (post.body || []).join(' ').split(/\s+/).length,
+      excerpt: post.excerpt || '', paras: post.body || [],
+    };
+    try {
+      const meta = await analyze(chosen);
+      const bodyLen = (post.body || []).length;
+      post.title_zh = meta.title_zh || post.title_zh || '';
+      post.author = meta.author || post.author || '';
+      post.genre = meta.genre || post.genre || '';
+      post.cefr = meta.cefr || post.cefr || '';
+      post.themes = Array.isArray(meta.themes) && meta.themes.length ? meta.themes.slice(0, 4) : (post.themes || []);
+      post.tldr = meta.tldr || post.tldr || '';
+      post.digest = meta.digest || post.digest || '';
+      post.points = Array.isArray(meta.points) && meta.points.length ? meta.points.slice(0, 3) : (post.points || []);
+      post.translation = Array.isArray(meta.translation) && meta.translation.length
+        ? meta.translation.slice(0, bodyLen) : (post.translation || []);
+      post.analysis = meta.analysis || post.analysis;
+      post.analysis_version = 2;
+      post.no_analysis = false;
+      post.generated_at = new Date().toISOString();
+      writeFileSync(p, JSON.stringify(post, null, 2) + '\n');
+      rebuildIndex();
+      log(`✓ 已补导读：${f}（${meta.title_zh || post.title}）`);
+      return true;
+    } catch (e) {
+      log(`⚠️ 补导读失败（${e.message}）：${f} 保持 no_analysis，下一班再试`);
+      return false;
+    }
+  }
+  log('近 7 天没有缺导读的文章');
+  return false;
 }
 
 function pickTarget() {
@@ -549,7 +610,13 @@ async function main() {
     return;
   }
   const date = DRY ? today() : pickTarget();
-  if (!date) { log(`今日 ${today()} 已有文章，近 3 天无缺期，跳过`); return; }
+  if (!date) {
+    log(`今日 ${today()} 已有文章，近 3 天无缺期`);
+    // 2026-11-29 新增：AI 端点偶发 fetch failed 会让某期永久缺导读（11-26 / 11-29 实证）。
+    // 每班例行跑时若当日已有文章，就重补一篇近 7 天内 no_analysis 的旧文，渐进把缺口补齐。
+    await reanalyzeOne();
+    return;
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`日期不合法：${date}`);
   log(`开始选品 ${date} …`);
 
