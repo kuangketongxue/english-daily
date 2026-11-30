@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-29",
+  "items": [
+    {
+      "id": "2026-11-29-01",
+      "date": "2026-11-29",
+      "zh": "无论做什么事情，在开始之前，都要想尽办法为它赋予极其重要的意义。",
+      "wrong": "Nothing whatever do anything before start or to try to.",
+      "correct": "Whatever you do, before you start, try every possible way to give it extremely important meaning.",
+      "points": ["整句没有主谓结构", "before start 缺介词 to"],
+      "tags": ["句子骨架"]
+    },
+    {
+      "id": "2026-11-29-02",
+      "date": "2026-11-29",
+      "zh": "甚至多重重大的意义。",
+      "wrong": "Focus important, more important, much important, significant for the things ever many dimensional significance.",
+      "correct": "…even multiple layers of great significance.",
+      "points": ["近义词堆叠不等于递进", "「多重」用 layers，不用 many dimensional"],
+      "tags": ["搭配", "用词"]
+    },
+    {
+      "id": "2026-11-29-03",
+      "date": "2026-11-29",
+      "zh": "当你决定习得某项技能，在赋予它很多正面意义之后，还可以给「没有它」赋予很多负面意义。",
+      "wrong": "When you decide to study a skills, after when you focus many decisions significant, and when start add some bad meaning when without it power on a writer to roads if no without the skills.",
+      "correct": "When you decide to acquire a skill, after giving it many positive meanings, you can also give \"not having it\" a lot of negative meanings.",
+      "points": ["study a skill 搭配错，应为 acquire", "skills 单复数", "后半句失去句子骨架"],
+      "tags": ["搭配", "句子骨架"]
+    },
+    {
+      "id": "2026-11-29-04",
+      "date": "2026-11-29",
+      "zh": "若没有这项技能，现在有什么事我根本做不了、根本没机会做？将来会撞上什么困难、丢掉什么机会？",
+      "wrong": "What I don't to study, do the things, or have no tries to do ever, when I faced any difficult in the future, what chance will I lose?",
+      "correct": "Without this skill, what can't I do right now, and what chances do I have no way of getting? What difficulties will I run into later, and what opportunities will I lose?",
+      "points": ["don't to study 语法错", "「没有它做不了」用 Without it, I can't…", "difficulty 可数"],
+      "tags": ["否定结构", "语法"]
+    },
+    {
+      "id": "2026-11-29-05",
+      "date": "2026-11-29",
+      "zh": "如果一辈子没有它，我会和谁差一截？生活会变得多凄惨？",
+      "wrong": "If nothing but skills, I will face their life will become many dimensions, and a more important skills to seek for the person of a carried off with the skilled to live away from hers a pl.",
+      "correct": "If I never master it, how will I differ from those people? How miserable will my life become?",
+      "points": ["条件句写成两个谓语", "miserable 整段丢失"],
+      "tags": ["条件句", "句子骨架"]
+    },
+    {
+      "id": "2026-11-29-06",
+      "date": "2026-11-29",
+      "zh": "另一个重要技巧是去找到已经拥有这项技能的人，尽量和他们待在一起；社交从来都是学习的一部分。",
+      "wrong": "Ant of times, social media is always a part of study.",
+      "correct": "Another crucial technique is to seek out people who already have this skill and spend as much time with them as possible. Social interaction has always been part of learning.",
+      "points": ["social media ≠ social interaction", "整段「找人和他们共处」漏译"],
+      "tags": ["用词", "漏译"]
+    },
+    {
+      "id": "2026-11-29-07",
+      "date": "2026-11-29",
+      "zh": "和掌握这项技能最好的人在一起，你会自然而然地发现这项技能其实很自然、很实用。",
+      "wrong": "When you live away from the person, you will find the skill is nation pretty, pretty, pretty.",
+      "correct": "When you spend time with the people who are best at that skill, you'll naturally feel that the skill is actually very natural and practical.",
+      "points": ["live away from 意思正好相反", "nation 是 naturally 的误听", "只夸 pretty，没说 natural / practical"],
+      "tags": ["用词", "反义"]
+    },
+    {
+      "id": "2026-11-29-08",
+      "date": "2026-11-29",
+      "zh": "没有它根本不行、甚至完全不可能；很多人会觉得学起来很难。",
+      "wrong": "It's also not impossible without her, and many people will feel it is difficult to study.",
+      "correct": "Without it, it's simply impossible. Many people find it hard to learn.",
+      "points": ["not impossible = 有可能，与原意相反", "her 指代错误，应为 it"],
+      "tags": ["反义", "代词"]
+    },
+    {
+      "id": "2026-11-29-09",
+      "date": "2026-11-29",
+      "zh": "于是那些在别人世界里很痛苦、很难坚持的事，在你的世界里变成了特别好玩、根本停不下来。",
+      "wrong": "If no dimension can do it all, in your world you will become very happy, very diffused, and then can play with more, which is bad.",
+      "correct": "So those things that are painful and hard to keep doing in other people's world become genuinely fun and impossible to stop in yours.",
+      "points": ["主语错位：变成「你」而不是「那些事」", "diffused 应为 scattered", "which is bad 与「好玩」矛盾"],
+      "tags": ["主语", "逻辑"]
+    },
+    {
+      "id": "2026-11-29-10",
+      "date": "2026-11-29",
+      "zh": "所以把「努力」和「坚持」从你的系统里删掉。",
+      "wrong": "So you will dedicate to the 努力 and stick.",
+      "correct": "So delete \"effort\" and \"persistence\" from your system.",
+      "points": ["dedicate to effort and stick = 投入努力并坚持，与原意相反"],
+      "tags": ["反义"]
+    }
+  ]
+}
