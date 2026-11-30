@@ -147,8 +147,8 @@
       history.replaceState(null, '', '#' + k);
     }
     $('#continue').hidden = true;
-    // 「继续阅读」卡片只在文章视图出现；收藏视图再显示会与「共 0 篇收藏」自相矛盾
-    if (k === 'articles') renderContinue();
+    // 「继续阅读」卡片只在文章视图、或有收藏的收藏视图出现；空收藏视图再挂会与「共 0 篇收藏」矛盾
+    if (k === 'articles' || (k === 'favs' && pool('favs').length > 0)) renderContinue();
     renderFeed();
     closeSide();
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });

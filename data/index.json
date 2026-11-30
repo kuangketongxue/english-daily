@@ -1,12 +1,41 @@
 {
   "updated": "2026-11-30",
   "counts": {
-    "articles": 7,
+    "articles": 8,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-11-30",
+      "title": "Prediction Was a Substitute for Testing",
+      "title_zh": "预测成为测试的替代品",
+      "author": "",
+      "source": "李笑来",
+      "link": "https://lixiaolai.com/articles/2026-05-14/prediction-was-a-substitute-for-testing",
+      "words": 3837,
+      "minutes": 17,
+      "published": "",
+      "genre": "深度报道",
+      "cefr": "C1（长句多、抽象名词多）",
+      "themes": [
+        "软件工程",
+        "成本经济学",
+        "预测与测试",
+        "技术发展"
+      ],
+      "tldr": "随着首次构建成本下降，预测在软件开发中逐渐取代了测试的经济性",
+      "digest": "这篇文章探讨了传统测试方法在现代软件开发中被预测取代的现象。作者分析了历史方法（如泰勒制、爱迪生实证法），并展示当代案例说明当首次构建成本下降时，通过快速构建和测量来代替预测的方法更具经济性。核心观点是当构建某事物变得廉价时，预测其结果不如直接测量结果更高效。",
+      "points": [
+        "历史上因执行成本高，软件开发依赖预测来替代测试验证",
+        "随着首次构建成本下降，预测成为软件开发中更经济的方案",
+        "软件规划的过滤功能被现实结果取代，但协调、可见性和实践想象等功能仍保持有效性"
+      ],
+      "snippet": "One hundred and twenty-two files. A legacy surface built around twelve tools, collapsed down to four. Not because the twelve were broken — they worked. Not because the project was failing — it had 2,727 commits spanning ",
+      "has_analysis": true,
+      "has_translation": false
+    },
     {
       "date": "2026-11-29",
       "title": "The Sugar Coating Says the Pill Is Bitter",
@@ -97,21 +126,30 @@
     {
       "date": "2026-11-26",
       "title": "The Price of an Iranian Life",
-      "title_zh": "",
+      "title_zh": "伊朗生命的代价",
       "author": "",
       "source": "The New Yorker",
       "link": "https://www.newyorker.com/news/the-lede/the-price-of-an-iranian-life",
       "words": 1787,
       "minutes": 8,
       "published": "2026-11-26T11:00:00.000Z",
-      "genre": "",
-      "cefr": "",
-      "themes": [],
-      "tldr": "",
-      "digest": "",
-      "points": [],
+      "genre": "深度报道",
+      "cefr": "B2（长句多、专业词汇多）",
+      "themes": [
+        "家庭暴力",
+        "司法制度",
+        "女性权益",
+        "血亲复仇"
+      ],
+      "tldr": "伊朗血亲复仇司法制度下女性的生存困境",
+      "digest": "本文讲述伊朗‘以眼还眼’司法制度下，一名曾遭受家暴的妇女因杀死施虐丈夫后，需家人决定是否执行死刑或赔偿血钱的故事。作者通过纪录片呈现这一特殊司法实践，批判该制度对弱势群体的不公，展现伊朗社会矛盾与女性生存困境，值得阅读以了解特定文化下的法律与社会问题。",
+      "points": [
+        "伊朗‘以眼还眼’司法制度下，受害者家属可自主选择对凶手的惩罚方式（死刑或赔血钱）。",
+        "伊朗高执行率与司法制度缺陷相关，贫富差异导致不同经济条件家庭面临不同结局。",
+        "伊朗女性在家庭暴力中缺乏有效保护，离婚等权益受传统观念与法律限制，命运易被亲属操控。"
+      ],
       "snippet": "As Jabarzadegan pleaded for amnesty, Hossein’s mother, Mokarameh Adibi, sat wrapped in a chador, her face hardened by grief. “I hope she bleeds to death through her nose,” she said, of Tahereh.",
-      "has_analysis": false,
+      "has_analysis": true,
       "has_translation": false
     },
     {
