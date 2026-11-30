@@ -89,6 +89,20 @@ function stripUiLabels(p) {
     .trim();
 }
 
+// 残留的脚注/参考文献上标编号（原 <sup> 标签被 strip 成空格后数字裸露）：
+// 原文文末参考列表未抓取入库，前端纯文本也不上标，留着就是孤立数字。
+// 只剥句读标点之后、1-2 位（≤30）的编号；后接句首大写词或连词才算上标，
+// 避免误伤 commits/百分比/年份等真实计数数字。段尾编号同样处理。
+function stripFootnoteRefs(p) {
+  return p
+    .replace(/([.,…?!"'])\s+(\d{1,2})(?=\s+(and|so|but|or|nor|yet|for|[A-Z]))/g, (m, mark, num, conj) => {
+      const n = Number(num);
+      return n >= 1 && n <= 30 ? mark : m;
+    })
+    .replace(/([."!?…”'])\s+\d{1,2}\s*$/, '$1')
+    .trim();
+}
+
 // 超长段落按句子边界切分（手机端一屏读不完一段；2026-11-30 扫描：11-26/11-27 多段 >600 字符）。
 function splitLongParas(paras, max = 380) {
   const out = [];
@@ -282,7 +296,7 @@ async function firecrawlMarkdown(url) {
 }
 function mdToParas(md) {
   const paras = md.split(/\n{2,}/)
-    .map(x => stripUiLabels(x.replace(/\[(.*?)\]\(.*?\)/g, '$1').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim()))
+    .map(x => stripFootnoteRefs(stripUiLabels(x.replace(/\[(.*?)\]\(.*?\)/g, '$1').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim())))
     .filter(x => x.length > 60 && englishRatio(x) > 0.55 && !isGarbagePara(x));
   return splitLongParas(paras).slice(0, 60);
 }
@@ -304,7 +318,7 @@ function extractBody(html) {
   const art = html.match(/<article[\s\S]*?<\/article>/i);
   let block = art ? art[0] : html.replace(/<(nav|header|footer|aside)[\s\S]*?<\/\1>/gi, ' ');
   const raw = [...block.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
-    .map(m => stripUiLabels(strip(m[1])))
+    .map(m => stripFootnoteRefs(stripUiLabels(strip(m[1]))))
     .filter(p => p.length > 60 && englishRatio(p) > 0.55 && !isGarbagePara(p));
   const paras = splitLongParas(raw).slice(0, 60);
   const text = paras.join('\n');

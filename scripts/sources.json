@@ -1,34 +1,9 @@
 {
-  "_note": "2026-11-30 定版：主流一线媒体 RSS + 官方 newsroom。大佬本人署名长文走 leaders.json（豁免 72h 新鲜度）。所有来源还须过 daily.mjs 的 ALLOW_HOST 硬白名单。RSS 与 Atom(entry) 两种格式都在 parseFeed 内兼容。",
+  "_note": "2026-11-30 定版：仅保留本机两轮实测可达的一线媒体/官方 newsroom RSS。不可达源已从 RSS 列表移除——NYT/Bloomberg/FT/Guardian 两轮 10s 超时，AP 域名 ENOTFOUND 失效，Reuters 返回 404/HTML 空壳，TechCrunch 403 Cloudflare 壳；这些域名仍在 daily.mjs ALLOW_HOST 白名单内，全网搜索路径命中仍可放行。大佬本人署名长文走 leaders.json（豁免 72h 新鲜度）。RSS 与 Atom(entry) 两种格式都在 parseFeed 内兼容。",
   "sources": [
-    {
-      "name": "The New York Times",
-      "rss": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
-      "weight": 10
-    },
-    {
-      "name": "Bloomberg",
-      "rss": "https://feeds.bloomberg.com/markets/news.rss",
-      "weight": 10
-    },
-    {
-      "name": "Associated Press",
-      "rss": "https://rss.apnews.com/ap/topnews",
-      "weight": 10
-    },
-    {
-      "name": "Reuters",
-      "rss": "https://www.reutersagency.com/feed/?best-topics=business-finance&post_type=best",
-      "weight": 9
-    },
     {
       "name": "The Wall Street Journal",
       "rss": "https://feeds.a.dj.com/rss/RSSWorldNews.xml",
-      "weight": 9
-    },
-    {
-      "name": "Financial Times",
-      "rss": "https://www.ft.com/rss/home",
       "weight": 9
     },
     {
@@ -50,16 +25,6 @@
       "name": "Wired",
       "rss": "https://www.wired.com/feed/rss",
       "weight": 8
-    },
-    {
-      "name": "TechCrunch",
-      "rss": "https://techcrunch.com/feed/",
-      "weight": 8
-    },
-    {
-      "name": "The Guardian",
-      "rss": "https://www.theguardian.com/world/rss",
-      "weight": 7
     },
     {
       "name": "NPR",
