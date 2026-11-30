@@ -13,6 +13,8 @@ window.CR = (function () {
     token: 'cr.gh.token.v2',
     tokenSession: 'cr.gh.token.session',
     lastSync: 'cr.gh.lastSync.v2',
+    progress: 'cr.progress.v1',
+    errors: 'cr.errors.v1',
   };
 
   /* ── 存储 ───────────────────────────────────────────── */
@@ -287,10 +289,10 @@ window.CR = (function () {
         '<div class="field"><input class="input" id="ghToken" type="password" placeholder="ghp_… 或 github_pat_…" autocomplete="off" spellcheck="false"></div>',
         '<label class="check"><input type="checkbox" id="ghRemember" checked><span>记住令牌（只存在这台设备的浏览器里）</span></label>',
         '<div class="row-2"><button class="btn" id="ghSave">验证并保存</button><button class="btn" id="ghClear">断开</button></div>',
-        '<p class="hint">令牌需要 <code>contents:write</code> 权限，只用于把这台设备上的评分与收藏写回 <code>data/ratings.json</code>。关闭浏览器不会上传到任何第三方。</p>',
+        '<p class="hint">令牌需要 <code>contents:write</code> 权限，只用于把这台设备上的评分、收藏、阅读进度、错句本复习状态写回 <code>data/user-state.json</code>。关闭浏览器不会上传到任何第三方。</p>',
         '<h3>同步</h3>',
         '<div class="row-2"><button class="btn btn--solid" id="ghSync">立即同步</button><button class="btn" id="ghExport">导出本地</button></div>',
-        '<label class="check"><input type="checkbox" id="ghAuto"><span>评分后自动同步（静默，3 秒防抖）</span></label>',
+        '<label class="check"><input type="checkbox" id="ghAuto"><span>改动后自动同步（静默，3 秒防抖）</span></label>',
         '<p class="hint" id="ghLast">还没有同步记录。</p>',
         '<h3>导入</h3>',
         '<div class="field"><textarea class="input" id="ghImport" rows="4" placeholder="粘贴 ratings.json 内容，用于从别的设备恢复"></textarea></div>',

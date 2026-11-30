@@ -1,16 +1,20 @@
 /* ═══════════════════════════════════════════════════════════
-   评分同步：浏览器 → GitHub 仓库 data/ratings.json
+   全量数据同步：浏览器 → GitHub 仓库 data/user-state.json
+   同步内容：评分 / 收藏 / 阅读进度 / 错句本复习状态 / 阅读偏好
    · 令牌只存本机（localStorage 或 sessionStorage）
    · 冲突自动重取 sha 后重试，最多 3 次
    · 按时间戳逐条合并，不整块覆盖
+   · 兼容旧文件 data/ratings.json（首次同步自动并入）
    ═══════════════════════════════════════════════════════════ */
 window.CR = window.CR || {};
 CR.repo = (function () {
   'use strict';
 
   const REPO = 'kuangketongxue/english-daily';
-  const PATH = 'data/ratings.json';
+  const PATH = 'data/user-state.json';
+  const LEGACY = 'data/ratings.json';
   const API = 'https://api.github.com/repos/' + REPO + '/contents/' + PATH;
+  const API_LEGACY = 'https://api.github.com/repos/' + REPO + '/contents/' + LEGACY;
 
   let busy = false;
   let autoTimer = null;
@@ -73,25 +77,36 @@ CR.repo = (function () {
 
   /* ── 读远端 ─────────────────────────────────────────── */
   async function pull(token) {
-    const r = await fetch(API, { headers: headers(token), cache: 'no-store' });
-    if (r.status === 404) return { ok: true, data: { ratings: {}, favs: [], ratings_ts: {} }, sha: null };
+    let r = await fetch(API, { headers: headers(token), cache: 'no-store' });
+    let fromLegacy = false;
+    if (r.status === 404) {                       // 还没 user-state：退回旧 ratings.json
+      fromLegacy = true;
+      r = await fetch(API_LEGACY, { headers: headers(token), cache: 'no-store' });
+      if (r.status === 404) return { ok: true, data: {}, sha: null, legacy: false };
+    }
     if (!r.ok) {
       let p = null;
       try { p = await r.json(); } catch (e) {}
       return { ok: false, error: explain(r.status, p), status: r.status };
     }
     const j = await r.json();
-    let data = { ratings: {}, favs: [], ratings_ts: {} };
+    let data = {};
     try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
-    return { ok: true, data: data, sha: j.sha };
+    if (fromLegacy) {
+      data = { ratings: data.ratings || {}, favs: data.favs || [],
+               ratings_ts: data.ratings_ts || {}, progress: {}, errors: {} };
+      return { ok: true, data: data, sha: null, legacy: true };   // sha 置空 = 写新文件
+    }
+    return { ok: true, data: data, sha: j.sha, legacy: false };
   }
 
-  /* ── 合并：逐条比较时间戳，远端新的赢 ───────────────── */
+  /* ── 合并：逐条比较时间戳，新者赢 ───────────────────── */
   function merge(remote) {
+    remote = remote || {};
     const local = CR.ratings();
     const localTs = CR.get(CR.K.ratingsTs, {});
-    const remoteR = (remote && remote.ratings) || {};
-    const remoteTs = (remote && remote.ratings_ts) || {};
+    const remoteR = remote.ratings || {};
+    const remoteTs = remote.ratings_ts || {};
     const out = {};
     const ts = {};
     const dates = new Set(Object.keys(local).concat(Object.keys(remoteR)));
@@ -101,28 +116,44 @@ CR.repo = (function () {
       const lt = Number(localTs[d] || 0);
       const rt = Number(remoteTs[d] || 0);
       let pick;
-      if (lt || rt) {
-        // 有时间戳就按时间戳：本地更新（包括「取消评分」）不被远端旧值盖回去
-        pick = lt >= rt ? lv : rv;
-      } else {
-        pick = lv || rv;
-      }
+      if (lt || rt) pick = lt >= rt ? lv : rv;
+      else pick = lv || rv;
       if (pick) { out[d] = pick; ts[d] = Math.max(lt, rt) || Date.now(); }
       else if (lt || rt) { ts[d] = Math.max(lt, rt); }
     });
-    const favs = Array.from(new Set(CR.favs().concat((remote && remote.favs) || [])));
+    const favs = Array.from(new Set(CR.favs().concat(remote.favs || [])));
+
+    // 阅读进度：{日期: {p, at}}，逐日期比 at
+    const lp = CR.progressAll();
+    const rp = remote.progress || {};
+    const prog = {};
+    new Set(Object.keys(lp).concat(Object.keys(rp))).forEach(function (d) {
+      const a = lp[d] || {}, b = rp[d] || {};
+      const pick = Number(a.at || 0) >= Number(b.at || 0) ? a : b;
+      if (pick && typeof pick.p !== 'undefined') prog[d] = { p: Number(pick.p) || 0, at: Number(pick.at) || 0 };
+    });
+
+    // 错句本：{id: {stage,due,right,wrong,at}}，逐条比 at
+    const le = CR.get(CR.K.errors, {});
+    const re = remote.errors || {};
+    const errs = {};
+    new Set(Object.keys(le).concat(Object.keys(re))).forEach(function (id) {
+      const a = le[id] || {}, b = re[id] || {};
+      const pick = Number(a.at || 0) >= Number(b.at || 0) ? a : b;
+      if (pick && Object.keys(pick).length) errs[id] = pick;
+    });
+
     return {
       updated: new Date().toISOString().slice(0, 10),
-      ratings: out,
-      ratings_ts: ts,
-      favs: favs,
+      ratings: out, ratings_ts: ts, favs: favs,
+      progress: prog, errors: errs,
     };
   }
 
   /* ── 写远端 ─────────────────────────────────────────── */
   async function put(merged, sha, token) {
     const body = {
-      message: '同步评分 ' + merged.updated,
+      message: '同步数据 ' + merged.updated,
       content: b64enc(JSON.stringify(merged, null, 2) + '\n'),
     };
     if (sha) body.sha = sha;
@@ -146,7 +177,8 @@ CR.repo = (function () {
   async function bootstrap() {
     let remote = null;
     try {
-      const r = await fetch(PATH, { cache: 'no-cache' });
+      let r = await fetch(PATH, { cache: 'no-cache' });
+      if (r.status === 404) r = await fetch(LEGACY, { cache: 'no-cache' });   // 旧文件兜底
       if (r.ok) remote = await r.json();
     } catch (e) { return; }
     if (!remote) return;
@@ -154,6 +186,8 @@ CR.repo = (function () {
     CR.set(CR.K.ratings, merged.ratings);
     CR.set(CR.K.ratingsTs, merged.ratings_ts);
     CR.set(CR.K.favs, merged.favs);
+    CR.set(CR.K.progress, merged.progress);
+    CR.set(CR.K.errors, merged.errors);
     document.dispatchEvent(new CustomEvent('cr:synced'));
   }
 
@@ -172,17 +206,22 @@ CR.repo = (function () {
       const merged = merge(pulled.data);
       const res = await put(merged, pulled.sha, token);
       if (res.ok) {
-        // 本地也补齐远端来的旧评分
+        // 本地也补齐远端来的旧数据
         CR.set(CR.K.ratings, merged.ratings);
         CR.set(CR.K.ratingsTs, merged.ratings_ts);
         CR.set(CR.K.favs, merged.favs);
+        CR.set(CR.K.progress, merged.progress);
+        CR.set(CR.K.errors, merged.errors);
         const stamp = new Date().toISOString();
-        CR.set(CR.K.lastSync, { at: stamp, ok: true, count: Object.keys(merged.ratings).length });
-        paint('ok', '已同步 ' + Object.keys(merged.ratings).length + ' 条评分 · ' + CR.fmt.pubTime(stamp).slice(5));
-        if (!opts.quiet) CR.toast('评分已写回仓库');
+        const nr = Object.keys(merged.ratings).length;
+        const np = Object.keys(merged.progress).length;
+        const ne = Object.keys(merged.errors).length;
+        CR.set(CR.K.lastSync, { at: stamp, ok: true, count: nr, progress: np, errors: ne });
+        paint('ok', '已同步 ' + nr + ' 条评分 · ' + np + ' 篇进度 · ' + ne + ' 条错句 · ' + CR.fmt.pubTime(stamp).slice(5));
+        if (!opts.quiet) CR.toast('评分、阅读进度、错句本已写回仓库');
         document.dispatchEvent(new CustomEvent('cr:synced'));
         busy = false;
-        return { ok: true, count: Object.keys(merged.ratings).length };
+        return { ok: true, count: nr, progress: np, errors: ne };
       }
       lastErr = res.error;
       if (res.status !== 409 && res.status !== 422) break;

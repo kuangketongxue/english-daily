@@ -49,6 +49,11 @@ h1{font-size:26px;margin:0;letter-spacing:.5px}
 .judge .no:hover{border-color:var(--bad);color:var(--bad)}
 .state{font-size:12px;color:var(--dim);margin-left:auto}
 .empty{color:var(--dim);padding:40px 0;text-align:center}
+.syncrow{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.syncbtn{cursor:pointer;border:1px solid var(--line);background:var(--bg2);color:var(--fg);
+  padding:7px 13px;border-radius:9px;font-size:13px}
+.syncbtn:hover{border-color:var(--accent);color:var(--accent)}
+.syncmsg{color:var(--dim);font-size:12px}
 @media (max-width:560px){.zh,.en{font-size:16px}}
 </style>
 </head>
@@ -63,6 +68,7 @@ h1{font-size:26px;margin:0;letter-spacing:.5px}
   </div>
 
   <div class="stat" id="stat">载入中…</div>
+  <div class="syncrow"><button id="syncBtn" class="syncbtn">同步到云端</button><span id="syncMsg" class="syncmsg"></span></div>
 
   <div class="bar" id="bar">
     <button data-f="due" class="on">今日要复习</button>
@@ -74,6 +80,8 @@ h1{font-size:26px;margin:0;letter-spacing:.5px}
   <div id="list"></div>
 </div>
 
+<script src="assets/js/lib.js"></script>
+<script src="assets/js/repo.js"></script>
 <script>
 (function(){
   var KEY = 'cr.errors.v1';
@@ -86,7 +94,7 @@ h1{font-size:26px;margin:0;letter-spacing:.5px}
   function pad(n){ return n<10?'0'+n:''+n; }
   function addDays(s,n){ var d=new Date(s+'T00:00:00'); d.setDate(d.getDate()+n);
     return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-  function rec(it){ return store[it.id] || (store[it.id] = {stage:0, due:addDays(it.date,1), right:0, wrong:0}); }
+  function rec(it){ return store[it.id] || (store[it.id] = {stage:0, due:addDays(it.date,1), right:0, wrong:0, at:Date.now()}); }
 
   function dueList(){ return items.filter(function(it){ return rec(it).due <= today(); }); }
   function weakList(){ return items.filter(function(it){ return rec(it).stage < 3; }); }
@@ -136,6 +144,7 @@ h1{font-size:26px;margin:0;letter-spacing:.5px}
       if (e.target.classList.contains('ok')){ s.right++; s.stage=Math.min(s.stage+1, GAPS.length);
         s.due = addDays(today(), GAPS[Math.min(s.stage, GAPS.length-1)]); }
       else { s.wrong++; s.stage=Math.max(0, s.stage-1); s.due = addDays(today(), 1); }
+      s.at = Date.now();
       save(); render(); return;
     }
   });
@@ -147,8 +156,34 @@ h1{font-size:26px;margin:0;letter-spacing:.5px}
     render();
   });
 
+  function mergeRemote(){
+    return fetch('data/user-state.json', {cache:'no-store'}).then(function(r){
+      if (!r.ok) return null; return r.json();
+    }).then(function(d){
+      if (!d || !d.errors) return;
+      Object.keys(d.errors).forEach(function(id){
+        var r = d.errors[id], l = store[id];
+        if (!l || Number(r.at||0) > Number(l.at||0)) store[id] = r;
+      });
+      save();
+    }).catch(function(){});
+  }
+
+  document.getElementById('syncBtn').addEventListener('click', function(){
+    var msg = document.getElementById('syncMsg');
+    if (!window.CR || !CR.repo) { msg.textContent = '同步组件未加载'; return; }
+    msg.textContent = '同步中…';
+    var btn = this; btn.disabled = true;
+    CR.repo.sync().then(function(r){
+      msg.textContent = r.ok ? ('已同步：' + r.count + ' 评分 · ' + r.progress + ' 进度 · ' + r.errors + ' 错句')
+                             : (r.error || '同步失败');
+      btn.disabled = false; render();
+    }).catch(function(e){ msg.textContent = '同步失败：' + e; btn.disabled = false; });
+  });
+
   fetch('data/errors.json', {cache:'no-store'}).then(function(r){ return r.json(); })
-    .then(function(d){ items = (d.items||[]).slice(); render(); })
+    .then(function(d){ items = (d.items||[]).slice(); return mergeRemote(); })
+    .then(function(){ render(); })
     .catch(function(){ document.getElementById('stat').textContent='读取 data/errors.json 失败'; });
 })();
 </script>
