@@ -1,32 +1,12 @@
 {
   "updated": "2026-12-01",
   "counts": {
-    "articles": 9,
+    "articles": 8,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
-    {
-      "date": "2026-12-01",
-      "title": "Watch Stocks Get Tech Lift as AI Rally Picks Up Steam - Bloomberg",
-      "title_zh": "",
-      "author": "",
-      "source": "bloomberg.com",
-      "link": "https://www.bloomberg.com/news/videos/2026-11-30/bloomberg-businessweek-daily-11-30-2026-video",
-      "words": 771,
-      "minutes": 3,
-      "published": "",
-      "genre": "",
-      "cefr": "",
-      "themes": [],
-      "tldr": "",
-      "digest": "",
-      "points": [],
-      "snippet": "URL&&\"object\"==typeof i&&i instanceof URL&&(n=i.href),o(this,n),\"data\"!==this.params.protocol){var s=(\"\"+(i&&i instanceof y&&i.method||r.method||\"GET\")).toUpperCase();this.params.method=s,this.txSize=m(r.body)||0}}),u.on",
-      "has_analysis": false,
-      "has_translation": false
-    },
     {
       "date": "2026-11-30",
       "title": "Prediction Was a Substitute for Testing",
