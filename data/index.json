@@ -94,7 +94,7 @@
       "link": "https://employerbranding.news/jensen-huang-affair-letter-nvidia-employer-brand",
       "words": 1357,
       "minutes": 6,
-      "published": "2026-11-09T04:30:00.000Z",
+      "published": "2026-11-09T04:30:00Z",
       "genre": "评论",
       "cefr": "C1（长句多、抽象名词多、专业术语多）",
       "themes": [
@@ -123,7 +123,7 @@
       "link": "https://www.newyorker.com/culture/the-food-scene/turkeys-i-have-known-and-loved",
       "words": 1075,
       "minutes": 5,
-      "published": "2026-11-26T11:00:00.000Z",
+      "published": "2026-11-26T11:00:00Z",
       "genre": "散文",
       "cefr": "B2（长句多、抽象名词多）",
       "themes": [
@@ -152,7 +152,7 @@
       "link": "https://www.newyorker.com/news/the-lede/the-price-of-an-iranian-life",
       "words": 1787,
       "minutes": 8,
-      "published": "2026-11-26T11:00:00.000Z",
+      "published": "2026-11-26T11:00:00Z",
       "genre": "深度报道",
       "cefr": "B2（长句多、专业词汇多）",
       "themes": [
@@ -209,7 +209,7 @@
       "link": "https://nvidianews.nvidia.com/news/a-message-to-our-company",
       "words": 261,
       "minutes": 1,
-      "published": "2026-11-08T00:00:00.000Z",
+      "published": "2026-11-08T00:00:00Z",
       "genre": "公开信 / 内部邮件",
       "cefr": "B1–B2",
       "themes": [
@@ -238,7 +238,7 @@
       "link": "https://stratechery.com/2026/the-individual-exception/",
       "words": 2682,
       "minutes": 12,
-      "published": "2026-11-24T11:00:00.000Z",
+      "published": "2026-11-24T11:00:00Z",
       "genre": "深度报道",
       "cefr": "C1（长句多、抽象名词多、专业术语多）",
       "themes": [
@@ -263,3 +263,4 @@
   "series": [],
   "films": []
 }
+

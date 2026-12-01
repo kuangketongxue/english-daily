@@ -66,10 +66,22 @@ function decodeEntities(s) {
 }
 
 const strip = (s) => decodeEntities(s
+  // 先把内联脚本/样式整块移除（内联 JS 本身不含闭合标签，正则切不掉，留着就会污染正文）
   .replace(/<script[\s\S]*?<\/script>/gi, ' ')
   .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
   .replace(/<[^>]+>/g, ' ')
   .replace(/\s+/g, ' ')).trim();
+
+// 内联脚本里挖漏的 JS/打包产物：被 <script> 标签切散后仍残留在段落里。
+// 特征：符号/括号密集、关键字堆叠，正常英文长文不会出现这些写法。
+const JS_ARTIFACT_RE = /(typeof |instanceof |newrelic|NREUM|\.headers|this\.params|\.txSize|\.rxSize|e\.exports|webpackChunk|\bvar [a-z]=|u\.on\(|t\.e\.n\(|function\(t,e,n\)|recordSupportability|getContext\(|setPageViewName|window\.newrelic|textContent|innerHTML\s*=)/i;
+function isJsArtifact(p) {
+  if (!JS_ARTIFACT_RE.test(p)) return false;
+  // 括号/分号/引号符号密度过高即判定为脚本产物（英文正文符号占比通常很低）
+  const symbols = (p.match(/[(){}\[\];,='"!?:]/g) || []).length;
+  return symbols / Math.max(1, p.length) > 0.08;
+}
 
 const dec = (s) => strip(s.replace(/<!\[CDATA\[|\]\]>/g, ''));
 
@@ -88,6 +100,10 @@ function stripUiLabels(p) {
     .replace(/\s*key points\s*$/i, '')
     .trim();
 }
+
+// 页面底部导航 / 收听渠道 / 法务链接：多段堆叠设备名、品牌名与版权行，不是正文。
+const FOOTER_RE = /(\bListen on\b|\bWatch\b|\bChannel Finder\b|Do Not Sell|All Rights Reserved|Trademarks|Privacy Policy|Terms of Service|Advertise Ad Choices|Ad Choices|^\s*©\s*20\d{2}\b)/i;
+function isFooterPara(p) { return FOOTER_RE.test(p); }
 
 // 残留的脚注/参考文献上标编号（原 <sup> 标签被 strip 成空格后数字裸露）：
 // 原文文末参考列表未抓取入库，前端纯文本也不上标，留着就是孤立数字。
@@ -227,6 +243,16 @@ const ALLOW_HOST = [
 ];
 function isAllowed(host) { return ALLOW_HOST.some(re => re.test(host || '')); }
 
+// 视频 / 音频聚合页（节目单、播客列表）：页面只有节目简介和「Listen on …」渠道按钮，
+// 不是可逐句精读的长文；直抓还会把内联监控脚本当成正文（2026-12-01 Bloomberg Businessweek Daily 实证）。
+const MEDIA_PAGE_RE = /\/(videos?|audio|podcasts?|tv|watch)\/|\/(video|audio|podcast)([-/]|$)/i;
+function isMediaPage(link) {
+  try {
+    const u = new URL(link);
+    return MEDIA_PAGE_RE.test(u.pathname);
+  } catch { return false; }
+}
+
 
 const HOT = [
   // 一线 / 最新 / 前沿：时效性词直接加权，保证「最新最前沿」
@@ -297,7 +323,7 @@ async function firecrawlMarkdown(url) {
 function mdToParas(md) {
   const paras = md.split(/\n{2,}/)
     .map(x => stripFootnoteRefs(stripUiLabels(x.replace(/\[(.*?)\]\(.*?\)/g, '$1').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim())))
-    .filter(x => x.length > 60 && englishRatio(x) > 0.55 && !isGarbagePara(x));
+    .filter(x => x.length > 60 && englishRatio(x) > 0.55 && !isGarbagePara(x) && !isJsArtifact(x) && !isFooterPara(x));
   return splitLongParas(paras).slice(0, 60);
 }
 
@@ -319,7 +345,7 @@ function extractBody(html) {
   let block = art ? art[0] : html.replace(/<(nav|header|footer|aside)[\s\S]*?<\/\1>/gi, ' ');
   const raw = [...block.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
     .map(m => stripFootnoteRefs(stripUiLabels(strip(m[1]))))
-    .filter(p => p.length > 60 && englishRatio(p) > 0.55 && !isGarbagePara(p));
+    .filter(p => p.length > 60 && englishRatio(p) > 0.55 && !isGarbagePara(p) && !isJsArtifact(p) && !isFooterPara(p));
   const paras = splitLongParas(raw).slice(0, 60);
   const text = paras.join('\n');
   return { text, paras, words: (text.match(/\b[A-Za-z][A-Za-z'-]*\b/g) || []).length };
@@ -728,6 +754,8 @@ async function main() {
   const candidates = [...leaderItems, ...webItems, ...feedItems]
     // 来源硬白名单总闸（2026-11-29）：李笑来 + 主流一线媒体之外的一律不收
     .filter(x => isAllowed(hostOf(x.link)))
+    // 视频/音频聚合页不收：无可精读长文，且易把内联脚本抓成正文
+    .filter(x => !isMediaPage(x.link))
     .filter(x => !history.has(x.link))
     // 大佬一手长文：标题由正文抓取时再取（此处为空），故跳过英文标题比例与 72h 时间窗过滤；
     // 大佬长文本身不常更新，靠 history 去重即可防重复。
@@ -832,6 +860,11 @@ async function main() {
     chosen = await pickFrom(candidates, 450, 7 * 24);
   }
   if (!chosen) throw new Error('候选全部抓不到正文或篇幅不足（常规 + 放宽两轮均失败）');
+
+  // 兜底校验：能通过篇幅门槛，但段落几乎全是脚本产物，说明源页是 JS 壳 / 反爬页，
+  // 不应成稿（2026-12-01 把 New Relic 监控脚本当成 15 段正文的事故）。
+  const realParas = (chosen.paras || []).filter(p => !isJsArtifact(p));
+  if (!realParas.length) throw new Error('抓到的正文全是脚本/反爬产物，无可读长文，放弃本篇');
 
   // 导读与精读：拿到就完整写入，拿不到就如实标记，不假装有
   let meta = {};
