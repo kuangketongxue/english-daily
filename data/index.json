@@ -1,12 +1,60 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "counts": {
-    "articles": 8,
+    "articles": 10,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-12-02",
+      "title": "Apple Music Replay launches redesigned highlight reel and all-time view",
+      "title_zh": "苹果音乐重播推出重新设计的年度回顾与全年历史视图",
+      "author": "",
+      "source": "Apple Newsroom",
+      "link": "https://www.apple.com/newsroom/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/",
+      "words": 2130,
+      "minutes": 9,
+      "published": "2026-11-30T15:29:05.869Z",
+      "genre": "科技新闻",
+      "cefr": "B2（长句多、专业术语多）",
+      "themes": [
+        "音乐服务创新",
+        "年度音乐回顾",
+        "用户个性化体验"
+      ],
+      "tldr": "苹果音乐推出新功能助力用户回顾年度音乐与历史听歌记录",
+      "digest": "这篇文章介绍了苹果音乐推出的Replay '26、Replay All Time等新功能，同时发布了2026年各类音乐榜单，旨在展现音乐服务的创新与用户的音乐历程，对关注数字音乐平台发展及个性化音乐体验的人具有参考价值。",
+      "points": [
+        "苹果音乐推出Replay '26，是重新设计的年度音乐回顾功能，包含艺术家视觉元素，支持保存分享；",
+        "新增Replay All Time功能，让符合条件的订阅用户查看从首次听歌至今的全部音乐；",
+        "2026年苹果音乐榜单显示Ella Langley的歌曲最受欢迎，多位艺术家的作品也表现亮眼"
+      ],
+      "snippet": "Apple Music also released its 2026 year-end charts, highlighting Ella Langley’s “Choosin’ Texas” as the year’s biggest song. The track spent more than 50 days atop Apple Music’s Daily Top 100: Global chart in 2026, and s",
+      "has_analysis": true,
+      "has_translation": false
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Watch Stocks Get Tech Lift as AI Rally Picks Up Steam - Bloomberg",
+      "title_zh": "",
+      "author": "",
+      "source": "bloomberg.com",
+      "link": "https://www.bloomberg.com/news/videos/2026-11-30/bloomberg-businessweek-daily-11-30-2026-video",
+      "words": 771,
+      "minutes": 3,
+      "published": "",
+      "genre": "",
+      "cefr": "",
+      "themes": [],
+      "tldr": "",
+      "digest": "",
+      "points": [],
+      "snippet": "URL&&\"object\"==typeof i&&i instanceof URL&&(n=i.href),o(this,n),\"data\"!==this.params.protocol){var s=(\"\"+(i&&i instanceof y&&i.method||r.method||\"GET\")).toUpperCase();this.params.method=s,this.txSize=m(r.body)||0}}),u.on",
+      "has_analysis": false,
+      "has_translation": false
+    },
     {
       "date": "2026-11-30",
       "title": "Prediction Was a Substitute for Testing",
@@ -74,7 +122,7 @@
       "link": "https://employerbranding.news/jensen-huang-affair-letter-nvidia-employer-brand",
       "words": 1357,
       "minutes": 6,
-      "published": "2026-11-09T04:30:00Z",
+      "published": "2026-11-09T04:30:00.000Z",
       "genre": "评论",
       "cefr": "C1（长句多、抽象名词多、专业术语多）",
       "themes": [
@@ -103,7 +151,7 @@
       "link": "https://www.newyorker.com/culture/the-food-scene/turkeys-i-have-known-and-loved",
       "words": 1075,
       "minutes": 5,
-      "published": "2026-11-26T11:00:00Z",
+      "published": "2026-11-26T11:00:00.000Z",
       "genre": "散文",
       "cefr": "B2（长句多、抽象名词多）",
       "themes": [
@@ -132,7 +180,7 @@
       "link": "https://www.newyorker.com/news/the-lede/the-price-of-an-iranian-life",
       "words": 1787,
       "minutes": 8,
-      "published": "2026-11-26T11:00:00Z",
+      "published": "2026-11-26T11:00:00.000Z",
       "genre": "深度报道",
       "cefr": "B2（长句多、专业词汇多）",
       "themes": [
@@ -189,7 +237,7 @@
       "link": "https://nvidianews.nvidia.com/news/a-message-to-our-company",
       "words": 261,
       "minutes": 1,
-      "published": "2026-11-08T00:00:00Z",
+      "published": "2026-11-08T00:00:00.000Z",
       "genre": "公开信 / 内部邮件",
       "cefr": "B1–B2",
       "themes": [
@@ -218,7 +266,7 @@
       "link": "https://stratechery.com/2026/the-individual-exception/",
       "words": 2682,
       "minutes": 12,
-      "published": "2026-11-24T11:00:00Z",
+      "published": "2026-11-24T11:00:00.000Z",
       "genre": "深度报道",
       "cefr": "C1（长句多、抽象名词多、专业术语多）",
       "themes": [
@@ -243,4 +291,3 @@
   "series": [],
   "films": []
 }
-
