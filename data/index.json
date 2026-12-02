@@ -1,12 +1,40 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "counts": {
-    "articles": 10,
+    "articles": 11,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-12-03",
+      "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations",
+      "title_zh": "Meta推出新规 禁止未标注写实AI内容出现在推荐流",
+      "author": "Jess Weatherbed",
+      "source": "The Verge",
+      "link": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+      "words": 772,
+      "minutes": 3,
+      "published": "2026-12-02T16:00:00.000Z",
+      "genre": "深度报道",
+      "cefr": "B2（长句多、专业词汇多）",
+      "themes": [
+        "AI内容监管",
+        "社交媒体规范",
+        "数字真实性"
+      ],
+      "tldr": "Meta通过新规要求标注写实AI内容并限制未标注的AI内容在推荐流出现以提升数字真实性",
+      "digest": "Meta针对日益增长的AI生成内容问题，推出新规扩大AI标注要求至写实图像，并将未标注的写实AI内容从推荐流剔除，同时说明创作者需主动标注、违规者将受限，但Meta也承认自身检测技术存在局限，未来会持续优化。该报道介绍了社交平台对AI内容管理的政策调整，帮助读者了解行业动态。",
+      "points": [
+        "Meta新增规则要求创作者标注写实AI图像，未标注的内容无法出现在推荐流中",
+        "创作者若反复发布未标注的AI内容，其账号可能被完全封禁于推荐流",
+        "Meta虽使用行业标准信号检测AI内容，但目前技术仍有局限，仍在不断优化"
+      ],
+      "snippet": "AI Close AI Posts from this topic will be added to your daily email digest and your homepage feed.",
+      "has_analysis": true,
+      "has_translation": true
+    },
     {
       "date": "2026-12-02",
       "title": "Apple Music Replay launches redesigned highlight reel and all-time view",
