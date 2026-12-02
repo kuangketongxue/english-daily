@@ -157,7 +157,13 @@ function cleanTitle(raw, link) {
   t = t.split(/\s*[|｜]\s*/)[0].split(/\s[–—]\s+/)[0].trim();
   if (!t || /^@[\w.]+$/.test(t)) t = '';
   if (/^(home|articles?|login|sign in|subscribe|newsletter|menu|about|contact|latest|all posts?|essays?)$/i.test(t)) t = '';
-  return t || slugTitle(link || '');
+  return restoreAbbrev(t || slugTitle(link || ''));
+}
+
+// 标题里被首字母大写规则误写的常见缩写，还原成全大写。
+const ABBREV = { ai: 'AI', api: 'API', app: 'App', cpu: 'CPU', gpu: 'GPU', html: 'HTML', http: 'HTTP', https: 'HTTPS', url: 'URL', xml: 'XML', json: 'JSON', ux: 'UX', iq: 'IQ', tv: 'TV', ceo: 'CEO', cfo: 'CFO', cto: 'CTO', pr: 'PR', it: 'IT', id: 'ID', os: 'OS', sdk: 'SDK', saas: 'SaaS', ml: 'ML', nlp: 'NLP' };
+function restoreAbbrev(t) {
+  return t.replace(/\b[A-Za-z]+\b/g, (w) => ABBREV[w.toLowerCase()] || w);
 }
 
 function parseFeed(xml, name, weight) {
