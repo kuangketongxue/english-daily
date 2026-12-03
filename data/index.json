@@ -1,12 +1,41 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "counts": {
-    "articles": 11,
+    "articles": 12,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-12-04",
+      "title": "The Unit Was Never the Job",
+      "title_zh": "单位从未是工作",
+      "author": "",
+      "source": "lixiaolai.com",
+      "link": "https://www.lixiaolai.com/articles/2026-08-16/the-unit-was-never-the-job",
+      "words": 2070,
+      "minutes": 9,
+      "published": "",
+      "genre": "深度报道",
+      "cefr": "C1（复杂长句、专业领域词汇多）",
+      "themes": [
+        "AI与职业边界",
+        "组织形式变革",
+        "交易成本理论",
+        "职业重构"
+      ],
+      "tldr": "AI改变职业协作模式，而非消灭岗位",
+      "digest": "这篇文章指出过去聚焦AI取代哪些职业的研究方向存在偏差，当前证据显示AI的影响在于职业边界与跨职业协作模式。通过大量数据分析，文章表明AI使少数人能够完成以往需要团队完成的任务，进而改变组织形式；并非消灭岗位，而是重组职业内部分工，强调规范、判断等能力的重要性。其基于交易成本理论，结合企业规模、创业趋势等案例，展现了AI对职业生态的重构逻辑，对理解AI时代的职业发展具有重要参考价值。",
+      "points": [
+        "过去研究关注AI取代哪些职业，但最新证据显示AI影响的是职业边界与跨协作模式。",
+        "AI让少数人能完成以往需团队的任务，改变组织形式而非消灭岗位。",
+        "交易成本降低促使职业间协作更便捷，规范、判断等能力更具价值。"
+      ],
+      "snippet": "The standard question about AI and work has been stable since 2023: which occupations get automated, and in what order. It produced a genre — the exposure study, the percentage-of-tasks estimate, the ranked list of doome",
+      "has_analysis": true,
+      "has_translation": false
+    },
     {
       "date": "2026-12-03",
       "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations",

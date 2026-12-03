@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-04",
+  "title": "The Unit Was Never the Job",
+  "title_zh": "单位从未是工作",
+  "author": "",
+  "source": "lixiaolai.com",
+  "link": "https://www.lixiaolai.com/articles/2026-08-16/the-unit-was-never-the-job",
+  "words": 2070,
+  "minutes": 9,
+  "published": "",
+  "genre": "深度报道",
+  "cefr": "C1（复杂长句、专业领域词汇多）",
+  "themes": [
+    "AI与职业边界",
+    "组织形式变革",
+    "交易成本理论",
+    "职业重构"
+  ],
+  "tldr": "AI改变职业协作模式，而非消灭岗位",
+  "excerpt": "# The Unit Was Never the Job\n## The boundary between occupations is dissolving first\nThe more consequential finding landed in July 2026. [2](https://lixiaolai.com/articles/2026-08-16/the-unit-was-never-the-job#user-content-fn-2)\n\n## Why programmers are the leading indicator, not the largest beneficiary\n[3](https://lixiaolai.com/articles/2026-08-16/the-unit-was-never-the-job#user-content-fn-3)\n\n[4](https://lixiaolai.com/articles/2026-08-16/the-unit-was-never-the-job#user-content-fn-4)\n\n## The Coasean turn: AI cuts the cost _between_ occupations\n[5](https://lixiaolai.com/articles/2026-08-16/the-unit-was-never-the-job#user-content-fn-5)\n\nbuilds\n\nand verifies\n\nbuilds\n\nAnalyst · paralegal\n\nframes the request\n\ncontract system\n\n[2](https://lixiaolai.com/articles/2026-08-16/the-unit-was-never-the-",
+  "snippet": "The standard question about AI and work has been stable since 2023: which occupations get automated, and in what order. It produced a genre — the exposure study, the percentage-of-tasks estimate, the ranked list of doome",
+  "digest": "这篇文章指出过去聚焦AI取代哪些职业的研究方向存在偏差，当前证据显示AI的影响在于职业边界与跨职业协作模式。通过大量数据分析，文章表明AI使少数人能够完成以往需要团队完成的任务，进而改变组织形式；并非消灭岗位，而是重组职业内部分工，强调规范、判断等能力的重要性。其基于交易成本理论，结合企业规模、创业趋势等案例，展现了AI对职业生态的重构逻辑，对理解AI时代的职业发展具有重要参考价值。",
+  "points": [
+    "过去研究关注AI取代哪些职业，但最新证据显示AI影响的是职业边界与跨协作模式。",
+    "AI让少数人能完成以往需团队的任务，改变组织形式而非消灭岗位。",
+    "交易成本降低促使职业间协作更便捷，规范、判断等能力更具价值。"
+  ],
+  "body": [
+    "Three years of asking which professions AI would replace produced the wrong map. The 2026 evidence points somewhere else entirely — at the boundary between professions, and at how few people it now takes to cross it.",
+    "The standard question about AI and work has been stable since 2023: which occupations get automated, and in what order. It produced a genre — the exposure study, the percentage-of-tasks estimate, the ranked list of doomed professions — and the genre has been useful. It has also been asking about the wrong unit.",
+    "The question worth asking in 2026 is narrower and stranger: what happens when one professional can cheaply command the software-building, research, data-processing, and verification labor that used to require a team, a department, or a vendor?",
+    "That is not a question about job loss. It is a question about organizational form. And the evidence that arrived over the past nine months — from OpenAI's own usage telemetry, from labor-market microdata, from engineering measurement platforms watching millions of pull requests — converges on an answer with more force than the occupation-ranking literature ever managed.",
+    "Start with what changed in how people use these systems, because the shift is documented with unusual precision.",
+    "In December 2025, 35.4% of active individual Codex users sent at least one prompt that would have taken an experienced human at least an hour to complete. By May 2026, that share was 70.2%. Over the same five months, the share sending at least one prompt representing eight hours of human work went from 2.1% to 25.",
+    "6% — a twelvefold increase in the appetite for delegating a full working day.",
+    "The internal numbers are more extreme. Between November 2025 and June 2026, the median OpenAI worker's monthly output tokens rose at least tenfold in every job function . The median employee in a legal role generated thirteen times more; the median researcher, more than fifty times. By June 2026, Codex accounted for 99.",
+    "8% of the output tokens OpenAI workers generated across Codex and ChatGPT combined — a near-total migration from conversation to delegation inside a single company in seven months.",
+    "Two smaller figures in the same paper matter more than the headline ones. More than 10% of users manage three or more concurrent agents at some point in a given week. And 26.6% use skills — reusable instruction sets that encode a workflow so it can be run again.",
+    "Those two numbers describe something other than faster work. Running three agents in parallel is a supervision problem, not a typing problem. Writing a skill is not performing a task; it is building a machine that performs the task, and leaving it installed.",
+    "The progression has four rungs, and the telemetry shows where the population currently sits on it:",
+    "Rung four is the one that matters. A professional standing on it is no longer using AI to do the work — they are manufacturing the apparatus that does the work, and the apparatus persists after today's question has been answered.",
+    "The more consequential finding landed in July 2026. OpenAI's economic research team classified a random sample of work-related messages from U.S. business users against O*NET, the Labor Department's occupational database, sorting each one as generic, within-occupation, or cross-occupation.",
+    "Strip out the generic work — writing emails, scheduling meetings, the connective tissue every job shares — and 43.5% of what remains concerns tasks historically belonging to a different profession. Not adjacent work. Another occupation's work.",
+    "The distribution across the eight occupation groups studied is where the argument lives:",
+    "Engineering sits at the bottom. Engineers import the least outside work of any group measured — while engineering tasks travel more widely into everyone else's usage than almost anything else. Troubleshooting computer applications and systems ranks among the top three engineering-related tasks in every single non-engineering occupation group.",
+    "That asymmetry is the whole thesis compressed into one table. The traffic runs in one direction: out of software, into everything else. Engineers already had the capability that agentic tools confer, so they have the least to import. Everyone else is acquiring it now, and using it to reach across a boundary that used to require hiring someone.",
+    "The instinct is to assume programmers capture the biggest gain, since coding agents are the most capable tools on the market. The instinct is backwards, and the reason is arithmetic.",
+    "Programmers already possessed software-production capability. Doubling or quintupling it is a large improvement on a base that was never zero. Consider instead the biologist, the litigator, the schoolteacher, the small-business owner — people for whom the practical capacity to build working software was, for all economic purposes, zero.",
+    "Moving from zero to a functioning research pipeline is not a productivity multiplier. It is a change in category.",
+    "Anthropic's measurement work quantifies exactly this headroom. Its \"observed exposure\" metric compares what models can theoretically do in an occupation against what people actually use them for. In computer and mathematical occupations, theoretical capability sits at 94% while observed exposure reaches 33%.",
+    "Office and administrative support shows 90% theoretical against a substantially lower observed share. Roughly 30% of workers — cooks, mechanics, lifeguards, dishwashers — have zero coverage at all.",
+    "Microsoft's parallel study, built on 200,000 anonymized Copilot conversations and scoring 785 occupations, found the highest applicability in knowledge work that involves gathering, synthesizing, and communicating information: translators, historians, writers.",
+    "Its authors are explicit that applicability is not displacement, and that the score should not be read as a forecast of job elimination.",
+    "Both findings point the same way. The gap between what these systems can already do in a profession and what that profession currently asks of them is enormous, and it is widest outside software. The binding constraint has stopped being model capability. It is the professional's ability to specify, wire together, and check the work.",
+    "Ronald Coase asked in 1937 why firms exist at all, when markets could in principle coordinate every transaction. His answer was transaction costs: searching for a counterparty, negotiating terms, writing contracts, monitoring performance. When those costs are lower inside an organization than across a market, the organization absorbs the activity.",
+    "The boundary of the firm sits wherever the two costs balance.",
+    "Searching, summarizing, drafting, structuring handoffs, and checking work against rules are precisely the activities agentic systems perform at near-zero marginal cost. That does not merely make firms more efficient. It moves the boundary.",
+    "The historical pattern was a chain of internal transactions, each link a place where cost and delay accumulated. The emerging pattern removes the intermediate links entirely:",
+    "The claim is not that AI automates occupations. It is that AI collapses the cost of moving work across the seams between them — and the seams are where organizations put their people.",
+    "The usage data already shows the fingerprint. Task crossover is more common in smaller workplaces: 18.9% in workspaces of two to five seats against 16.3% in workspaces of a hundred or more, among users in the middle half by message volume. Where there are fewer colleagues to hand work to, the tool absorbs the handoff.",
+    "That is the transaction-cost mechanism, visible in telemetry.",
+    "The founding data moves in step. The share of new startups on Carta with a single founder rose from 23.7% in 2019 to roughly 36% in 2025, up from 31% the year before — a doubling across a decade, with the sharpest move at the end.",
+    "One qualification keeps this honest, and it cuts against the triumphant version of this argument. A shrinking minimum viable organization is not a promise of median success, and the two get conflated constantly — usually by people selling something. The United States had 30.4 million nonemployer businesses in 2023, taking in roughly $1.",
+    "8 trillion between them: an average near $59,000 per firm, and that figure is revenue, before tax, before healthcare, before every other cost of operating without a payroll. Whatever the tools now permit, this is what the population of one-person businesses actually looks like.",
+    "Both propositions hold at once, because they describe different quantities. The floor is falling; the average is not. The number of people required to produce a given output has dropped, and that stays true whether or not any particular person turns out to be the one who clears the bar.",
+    "The most valuable evidence for this thesis comes from the place it looks worst.",
+    "Faros AI compared engineering outcomes at low versus high AI adoption inside the same organizations, across two years of telemetry from 22,000 developers on more than 4,000 teams. Throughput rose exactly as promised. Then came the other column — and the shape of the whole finding is a queue moving downstream, not a gain evaporating: 8",
+    "The review figures are medians, and code churn is the share of code rewritten within two weeks of being written — work that was produced, reviewed or waved through, and then thrown away.",
+    "GitClear's independent measurement of commit history finds the same erosion in the artifact rather than the process: refactoring fell from 25% of changed lines in 2021 to under 10% in 2024, cloned code rose, and the share of changes that revisit code older than a year has dropped 74% since 2023.",
+    "Read as a verdict on AI coding tools, this is damning. Read correctly, it is the thesis confirming itself on schedule.",
+    "Production became cheap. Nothing else did. The queue did not disappear — it relocated, from the keyboard to the reviewer, and everything downstream of generation is now the constraint. A team that can produce fifty thousand lines overnight has not solved its hardest problem; it has purchased a much larger version of it.",
+    "The scarce resource moved from making the artifact to specification, evaluation, verification, and accountability — and the organizations absorbing the productivity gains are the ones that treated review as infrastructure rather than etiquette.",
+    "This generalizes past software, and the generalization is the point. A lawyer can now generate two hundred arguments, a scientist five hundred hypotheses, an investor a thousand signals. In every case the same four questions decide whether any value survives contact with reality: What should be asked? What counts as good? What evidence would change the answer?",
+    "Who is accountable when it is wrong?",
+    "If the constraint has moved to specification and judgment, the labor market should reward exactly that — and punish work that is codified enough to hand over whole.",
+    "It does. Stanford's Digital Economy Lab finds employment among workers aged 22 to 25 in highly AI-exposed occupations running about 19% below where it would be had it tracked less-exposed peers, a gap that widened from 15% in July 2025.",
+    "In absolute terms, employment for that age group in the two most exposed quintiles fell about 11% between November 2022 and June 2026, while the three least-exposed quintiles grew about 10%. The adjustment runs through reduced hiring, not layoffs.",
+    "Declines are concentrated in occupations where AI usage tends to automate human tasks. In occupations where AI is used more to complement workers, employment is flat or rising, particularly among more experienced workers.",
+    "And the sharpest cut of all: employment has fallen among young workers in occupations that rely on codified knowledge, and risen among experienced workers in occupations that rely on tacit knowledge built through practice and mentorship.",
+    "Anthropic's analysis of the same period finds no systematic unemployment increase among highly exposed workers since late 2022 — the difference-in-differences estimate is indistinguishable from zero — alongside the same suggestive slowdown in hiring for workers aged 22 to 25.",
+    "Put together: this is not an extinction event for professions. It is a repricing within them. Codified execution is losing value; specification, judgment, and verified accountability are gaining it. Which is precisely what a world running on cheap generation and expensive verification would look like.",
+    "Intellectual honesty requires naming the strongest counterevidence, and then reporting what happened to it.",
+    "In July 2025, METR ran a randomized controlled trial in which sixteen experienced open-source developers completed 246 tasks in repositories they knew well. Allowed AI tools, they were 19% slower . They had predicted a 24% speedup beforehand and believed they had gotten a 20% speedup afterward.",
+    "The result was the most-cited rebuttal to productivity claims for a year, and deservedly so.",
+    "METR revisited it in February 2026.",
+    "Its late-2025 follow-up produced an estimated 18% slowdown among returning participants and 4% among new recruits, with confidence intervals crossing zero in both cases — and the researchers concluded that severe selection bias, with the most AI-enthusiastic developers systematically declining to participate, meant their figures \"likely represent a lower-bound on the true productivity effects.\"",
+    "They now say plainly: \"we believe it is likely that developers are more sped up from AI tools now — in early 2026 — compared to our estimates from early 2025.\" They are redesigning the experiment.",
+    "The strongest objection has been substantially withdrawn by the people who raised it. That is how good empirical work behaves, and it is worth more than a hundred confident predictions."
+  ],
+  "translation": [],
+  "analysis": {
+    "outline": [
+      {
+        "at": 1,
+        "h": "提出问题",
+        "note": "质疑过往研究方向，引出新视角"
+      },
+      {
+        "at": 2,
+        "h": "说明问题缺陷",
+        "note": "解释为何过往问题不对，引出正确问题"
+      },
+      {
+        "at": 3,
+        "h": "定义关键问题",
+        "note": "明确当下该研究的核心问题"
+      },
+      {
+        "at": 4,
+        "h": "阐述问题性质",
+        "note": "说明问题关于组织形式而非岗位"
+      },
+      {
+        "at": 5,
+        "h": "分析使用变化",
+        "note": "展示AI证明使用模式转变"
+      },
+      {
+        "at": 6,
+        "h": "呈现具体数据",
+        "note": "用数据支撑使用变化"
+      },
+      {
+        "at": 7,
+        "h": "总结增长情况",
+        "note": "强调需求大幅增加"
+      }
+    ],
+    "sentences": [
+      {
+        "en": "In December 2025, 35.4% of active individual Codex users sent at least one prompt that would have taken an experienced human at least an hour to complete. By May 2026, that share was 70.2%. Over the same five months, the share sending at least one prompt representing eight hours of human work went from 2.1% to 25.",
+        "zh": "2025年12月，活跃的个人Codex用户中有35.4%发送了至少一个需要经验丰富的普通人至少一小时才能完成的提示。到2026年5月，这一比例上升到70.2%。在相同五个月内，发送至少一个代表人类工作8小时的提示的比例从2.1%上升到25。",
+        "gram": "<b>Over the same five months</b>表示时间对比，<b>that share</b>指代前文比例，句子为复合句，包含两个时间状语从句和并列结构。"
+      },
+      {
+        "en": "Between November 2025 and June 2026, the median OpenAI worker's monthly output tokens rose at least tenfold in every job function . The median employee in a legal role generated thirteen times more; the median researcher, more than fifty times.",
+        "zh": "2025年11月至2026年6月期间，每位OpenAI员工的每月输出令牌数在每个职能中都至少增长了十倍。法律角色的员工生成的数量是普通员工的13倍；研究员则超过了五十倍。",
+        "gram": "句子为复合句，<b>in every job function </b>作定语，<b>thirteen times more</b>和<b>more than fifty times</b>为比较结构，体现数据幅度。"
+      },
+      {
+        "en": "Strip out the generic work — writing emails, scheduling meetings, the connective tissue every job shares — and 43.5% of what remains concerns tasks historically belonging to a different profession.",
+        "zh": "剔除通用的工作——写邮件、安排会议、每个工作都共有的连接性工作——之后，剩下的43.5%涉及历史上属于其他职业的任务。",
+        "gram": "句子为条件句式，<b>Strip out</b>为祈使动词，<b>concerns</b>为谓语动词，<b>belonging to</b>为分词作定语，体现职业任务的跨界性。"
+      }
+    ],
+    "vocab": [
+      {
+        "w": "telemetry",
+        "pos": "n.",
+        "zh": "遥测数据、监测信息",
+        "ex": "From labor-market microdata, from engineering measurement platforms watching millions of pull requests — telemetry converges on an answer with more force than the occupation-ranking literature ever managed."
+      },
+      {
+        "w": "delegation",
+        "pos": "n.",
+        "zh": "委托、授权",
+        "ex": "The internal numbers are more extreme. Between November 2025 and June 2026, the median OpenAI worker's monthly output tokens rose at least tenfold in every job function ."
+      },
+      {
+        "w": "marginal cost",
+        "pos": "n.",
+        "zh": "边际成本",
+        "ex": "Searching, summarizing, drafting, structuring handoffs, and checking work against rules are precisely the activities agentic systems perform at near-zero marginal cost."
+      },
+      {
+        "w": "refactoring",
+        "pos": "v./n.",
+        "zh": "重构、重新构建",
+        "ex": "Refactoring fell from 25% of changed lines in 2021 to under 10% in 2024, cloned code rose, and the share of changes that revisit code older than a year has dropped 74% since 2023."
+      },
+      {
+        "w": "artifact",
+        "pos": "n.",
+        "zh": "成果、产品",
+        "ex": "Read as a verdict on AI coding tools, this is damning. Read correctly, it is the thesis confirming itself on schedule."
+      },
+      {
+        "w": "specification",
+        "pos": "n.",
+        "zh": "规范、规格",
+        "ex": "The scarce resource moved from making the artifact to specification, evaluation, verification, and accountability — and the organizations absorbing the productivity gains are the ones that treated review as infrastructure rather than etiquette."
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "The [名词] [动词短语] [结果]",
+        "zh": "用于描述现象及结果的句式",
+        "ex": "The historical pattern was a chain of internal transactions... The emerging pattern removes the intermediate links entirely."
+      },
+      {
+        "pattern": "[数字/百分比] of [群体] [行为]",
+        "zh": "用于统计数据呈现的句式",
+        "ex": "In December 2025, 35.4% of active individual Codex users sent at least one prompt that would have taken an experienced human at least an hour to complete."
+      },
+      {
+        "pattern": "Sorting each one as [分类]...",
+        "zh": "用于分类数据的句式",
+        "ex": "OpenAI's economic research team classified a random sample of work-related messages from U.S. business users against O*NET, the Labor Department's occupational database, sorting each one as generic, within-occupation, or cross-occupation."
+      }
+    ],
+    "questions": [
+      "AI如何改变传统职业间的协作模式？",
+      "交易成本理论在职业重构中起什么作用？",
+      "年轻工人与资深工人在AI影响下的就业差异是什么？"
+    ]
+  },
+  "analysis_version": 2,
+  "no_analysis": false,
+  "generated_at": "2026-12-03T17:44:14.787Z"
+}
