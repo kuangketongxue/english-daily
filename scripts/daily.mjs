@@ -267,16 +267,29 @@ const HOT = [
   [/\b(economy|markets|federal reserve|inflation|interest rate|election|geopolitics|war|policy)\b/i, 8],
   [/\b(nvidia|openai|anthropic|apple|microsoft|google|tesla|meta|amazon)\b/i, 6],
 ];
-// 个性化：读 data/ratings.json，按「同一来源历史平均分」给候选加权。
+// 个性化：按「同一来源历史平均分」给候选加权。
+// 🔴 2026-12-04：站点 v1.110 起只写 data/user-state.json（评分在它的 ratings 字段里），
+//    旧 data/ratings.json 就此冻结 —— 只读旧文件会让评分永远进不了选品。
+//    现在 user-state 优先、旧文件兜底，两边结构都是 {date: 分数}。
 // 5 分常看 → ×1.4，1 分 → ×0.6；没打过分的来源保持原样。
+function ratingTable() {
+  for (const f of ['user-state.json', 'ratings.json']) {
+    try {
+      const j = JSON.parse(readFileSync(join(DATA, f), 'utf8'));
+      const r = (j && j.ratings) || {};
+      if (Object.keys(r).length) return r;
+    } catch {}
+  }
+  return {};
+}
 function sourceBias() {
   try {
-    const r = JSON.parse(readFileSync(join(DATA, 'ratings.json'), 'utf8'));
+    const ratings = ratingTable();
     const by = {};
     const posts = existsSync(POSTS) ? readdirSync(POSTS).filter(f => f.endsWith('.json')) : [];
     const src = {};
     for (const f of posts) { try { const p = JSON.parse(readFileSync(join(POSTS, f), 'utf8')); src[p.date] = p.source; } catch {} }
-    for (const [d, v] of Object.entries(r.ratings || {})) {
+    for (const [d, v] of Object.entries(ratings)) {
       const s = src[d]; if (!s || !v) continue;
       (by[s] = by[s] || []).push(Number(v));
     }
