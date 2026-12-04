@@ -286,7 +286,7 @@ CR.repo = (function () {
             : '上次同步失败：' + CR.fmt.pubTime(ls.at) + ' · ' + (ls.error || ''))
         : '还没有同步记录。';
     }
-    if (auto) auto.checked = !!CR.get('cr.gh.auto', false);
+    if (auto) auto.checked = CR.get('cr.gh.auto', true) !== false;
   }
 
   /* ── 导出 / 导入 ───────────────────────────────────── */
@@ -358,11 +358,16 @@ CR.repo = (function () {
       CR.set('cr.gh.auto', e.target.checked);
     });
 
-    document.addEventListener('cr:rating', function () {
-      if (!CR.get('cr.gh.auto', false) || !getToken()) return;
+    function autoSyncSoon() {
+      /* 2026-12-04：默认就自动同步（有令牌时）。原来默认关，评分/收藏只落在本机，
+         电脑一重置就全丢；现在只要存过令牌，改动 3 秒后自动 push。 */
+      if (CR.get('cr.gh.auto', true) === false) return;
+      if (!getToken()) return;
       clearTimeout(autoTimer);
       autoTimer = setTimeout(function () { sync({ quiet: true }); }, 3000);
-    });
+    }
+    document.addEventListener('cr:rating', autoSyncSoon);
+    document.addEventListener('cr:fav', autoSyncSoon);   /* 收藏也同步，不然清了浏览器就没了 */
   }
 
   return { sync, verify, pull, merge, bootstrap, bind, paint, download, importJSON, getToken, setToken, clearToken, REPO, PATH };
