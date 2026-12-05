@@ -10,22 +10,31 @@
     {
       "date": "2026-12-05",
       "title": "Apple reveals the winners of the 2026 App Store Awards",
-      "title_zh": "",
+      "title_zh": "苹果公布2026年App商店奖项获奖者",
       "author": "",
       "source": "Apple Newsroom",
       "link": "https://www.apple.com/newsroom/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/",
       "words": 424,
       "minutes": 3,
       "published": "2026-12-03T13:59:23.228Z",
-      "genre": "",
-      "cefr": "",
-      "themes": [],
-      "tldr": "",
-      "digest": "",
-      "points": [],
+      "genre": "新闻稿",
+      "cefr": "B2（长句多、包含专业领域表述）",
+      "themes": [
+        "科技创新",
+        "用户体验",
+        "开发者社区",
+        "文化人文"
+      ],
+      "tldr": "苹果2026年App商店奖项表彰优质应用，凸显创新与社会价值",
+      "digest": "这篇是苹果发布的2026年App商店奖项公告，介绍各类获奖应用（涵盖技术、设计、社会影响等领域），展现开发者社区的创意与技术创新，同时呈现文化类应用的社会连接价值，适合了解苹果生态应用发展及行业标杆案例。",
+      "points": [
+        "苹果2026年App商店奖项共表彰17款优质应用和游戏，由全球App商店编辑从45名决赛选手中选出，侧重技术、设计与现实影响维度。",
+        "奖项不仅涵盖常规应用，还设立文化影响力特别奖项，鼓励连接、拓宽视角与赋能用户的体验设计。",
+        "获奖应用覆盖iPhone、iPad、Mac、Apple Vision Pro等多平台，展现跨设备的创意与技术实力。"
+      ],
       "snippet": "CUPERTINO, CALIFORNIA Apple today announced the winners of the 2026 App Store Awards, recognizing 17 exceptional apps and games that elevated the user experience across the Apple ecosystem. The winning developers were se",
-      "has_analysis": false,
-      "has_translation": false
+      "has_analysis": true,
+      "has_translation": true
     },
     {
       "date": "2026-12-04",
