@@ -80,16 +80,32 @@
     if (!box || !post) return;
     const body = post.body || [];
     const tr = post.translation || [];
+    // v2：把正文按「词 + 其后的标点/空格」切成 span.w，供划词查义与点击计数。
+    // data-i = 全局词序（从 1 开始），只在词上标号；标点不单独计数。
+    let seq = 0;
     box.innerHTML = body.map(function (p, i) {
-      let h = '<p id="p' + (i + 1) + '">' + esc(p) + '</p>';
+      const parts = String(p).match(/[A-Za-z]+(?:[’'-][A-Za-z]+)*|\s+|[^\sA-Za-z]+/g) || [String(p)];
+      let h = '<p id="p' + (i + 1) + '">';
+      parts.forEach(function (t) {
+        if (/^[A-Za-z]/.test(t)) {
+          seq += 1;
+          h += '<span class="w" data-i="' + seq + '" data-w="' + esc(t.toLowerCase().replace(/^[’'-]+|[’'-]+$/g, '')) + '">' + esc(t) + '</span>';
+        } else {
+          h += esc(t);
+        }
+      });
+      h += '</p>';
       if (CR.prefs.trans && tr[i]) h += '<p class="zh">' + esc(tr[i]) + '</p>';
       return h;
     }).join('');
+    box.dataset.totalWords = String(seq);
+    window.__CR_WORDS__ = seq;
     // 首词是全大写缩写（NVIDIA / AI）时不做首字母下沉，否则会切出 "VIDIA"
     const firstP = box.querySelector('p');
     const firstWord = firstP ? (firstP.textContent || '').trim().split(/\s+/)[0] : '';
     box.classList.toggle('nocap', /^[A-Z]{2,}/.test(firstWord));
     observeParas();
+    if (window.CRGloss) window.CRGloss.bind(box, post.date);
   }
 
   /* ── 目录与激活态 ───────────────────────────────────── */
