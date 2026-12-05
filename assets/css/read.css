@@ -625,3 +625,18 @@
   opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s;
 }
 .back-top.show { opacity: 1; visibility: visible; }
+
+/* ── 划词释义 + 点击词数（v2） ───────────────────────── */
+.text .w { cursor: pointer; border-radius: 2px; transition: background .12s; }
+.text .w:hover { background: var(--accent-wash, rgba(0,0,0,.06)); }
+.text .w.on { background: var(--accent, #c9a227); color: var(--accent-ink, #fff); }
+
+.rail__wordcount { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line, #e5e5e5); }
+.wc__num {
+  font-family: 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  font-size: 38px; font-weight: 500; line-height: 1.1; color: var(--accent, #b8860b);
+  margin: 6px 0 4px;
+}
+.wc__hint { font-size: 12px; line-height: 1.6; color: var(--muted, #777); }
+
+.gloss-card { font-family: inherit; }
