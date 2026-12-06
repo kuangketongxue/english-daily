@@ -1,12 +1,41 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "counts": {
-    "articles": 14,
+    "articles": 15,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-12-07",
+      "title": "Global Economy",
+      "title_zh": "全球经济",
+      "author": "",
+      "source": "ft.com",
+      "link": "https://www.ft.com/global-economy",
+      "words": 979,
+      "minutes": 4,
+      "published": "2026-12-06T19:06:24.770Z",
+      "genre": "新闻报道",
+      "cefr": "C1（涉及复杂经济概念和专业术语）",
+      "themes": [
+        "美联储政策",
+        "国际贸易",
+        "供应链安全",
+        "气候与环境"
+      ],
+      "tldr": "全球经济面临多重挑战，政策与市场波动相互影响，多领域变革重塑格局。",
+      "digest": "本篇围绕全球经济核心议题展开，涵盖美联储利率决策、国际贸易摩擦、供应链安全保障、碳排放政策及气候变化影响等方面。通过梳理美联储政策走向、跨国贸易冲突、能源安全布局与极端天气成本等内容，展现当前全球经济格局下政策调整、市场波动与长期趋势的多元维度，为读者提供关注国际经济热点、理解政策影响的综合视角，具备较高参考价值。",
+      "points": [
+        "美联储利率决策是全球金融市场稳定的核心变量，其政策走向直接影响全球经济走势",
+        "ASML等关键产业的出口限制可能加剧欧美贸易矛盾，凸显供应链安全的战略紧迫性",
+        "极端天气导致的区域经济损失上升，推动各国加速绿色转型与气候政策调整"
+      ],
+      "snippet": "Washington the focus with Fed rate decision and shutdown threat",
+      "has_analysis": true,
+      "has_translation": false
+    },
     {
       "date": "2026-12-06",
       "title": "China Financial Times",
