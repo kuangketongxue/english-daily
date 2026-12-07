@@ -116,10 +116,28 @@
     if (!box) return;
     loadDict(date);
 
-    // 点击单词 → 计数
+    // 点击单词 → 计数 + 直接查义弹卡
+    // 2026-12-07 修：原来点击只做计数，翻译只有「划词松手」才触发，
+    // 用户点一下单词当然没反应。现在单击单词就查义；划词仍走下面的 mouseup。
     box.addEventListener('click', function (e) {
       var span = e.target.closest ? e.target.closest('.w') : null;
-      if (span) updateCount(span);
+      if (!span) return;
+      updateCount(span);
+      // 若有选区（划词），交给 mouseup 处理，避免重复弹卡/打断选区
+      var sel = window.getSelection();
+      if (sel && !sel.isCollapsed) return;
+      var word = (span.dataset && span.dataset.w) || (span.textContent || '');
+      if (!/^[A-Za-z]/.test(word)) return;
+      var rect = span.getBoundingClientRect();
+      var meaning = lookup(word);
+      if (meaning) {
+        showCard(word, meaning, rect.left, rect.top);
+      } else {
+        showCard(word, '词表未收录，查询中…', rect.left, rect.top);
+        remoteLookup(word).then(function (m) {
+          showCard(word, m || '该词未被本期词表覆盖', rect.left, rect.top);
+        });
+      }
     });
 
     // 划词 → 释义卡片

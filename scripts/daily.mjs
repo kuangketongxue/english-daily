@@ -395,6 +395,51 @@ async function ask(prompt) {
   throw new Error('未配置 AI_API_KEY / AI_BASE_URL（GitHub Models 已下线）');
 }
 
+// ── 逐词词表（glossary）：页面点击/划词要读 data/glossary/<date>.json ──
+// 2026-12-07：daily.mjs 原来只把 6 个重点词写进 post.analysis.vocab，从未落成全文词表，
+// 导致 12-02 之后新文章点单词全是「词表未收录」。这里补上：抽正文词 → AI 批量出释义 → 写文件。
+const GLOSS_DIR = join(DATA, 'glossary');
+const GLOSS_STOP = new Set(('a an the and or but if then than that this these those to of in on at by for with from as is are was were be been being it its he she they them his her their we you i me my your our not no nor do does did done have has had will would shall should can could may might must about into over after before between under above again further once here there when where why how all any both each few more most other some such only own same so too very just also now new one two three said says say get got make made take took use used using like well back out up off down accessibility help skip navigation main content footer menu search share subscribe sign login privacy terms cookie cookies policy contact').split(' '));
+
+async function genGlossary(date, bodyParas, vocab) {
+  if (!AI_KEY || !AI_BASE) return;
+  const txt = (bodyParas || []).join(' ');
+  const freq = new Map();
+  for (const m of txt.match(/[A-Za-z][A-Za-z'-]*/g) || []) {
+    const w = m.toLowerCase().replace(/^['-]+|['-]+$/g, '');
+    if (w.length < 3 || GLOSS_STOP.has(w)) continue;
+    freq.set(w, (freq.get(w) || 0) + 1);
+  }
+  const ordered = [...freq.keys()].sort((a, b) => (freq.get(b) - freq.get(a)) || (b.length - a.length) || a.localeCompare(b)).slice(0, 280);
+  const extra = (vocab || []).map(v => String(v.w || '').toLowerCase()).filter(Boolean);
+  const all = [...new Set([...extra, ...ordered])];
+  const words = {};
+  const system = '你是词典编辑，只输出 JSON 对象，不要代码块、不要解释。';
+  for (let i = 0; i < all.length; i += 55) {
+    const batch = all.slice(i, i + 55);
+    const prompt = '把下面这批英文单词给出简洁中文释义，只输出 JSON 对象，键是原单词（小写），值是中文释义（1~2 个义项，用；分隔，不加例句）。不确定的词给空字符串。单词：\n' + batch.join(' ');
+    try {
+      const r = await fetch(AI_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${AI_KEY}` },
+        body: JSON.stringify({ model: AI_MODEL, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }], temperature: 0.2, max_tokens: 4000 }),
+        signal: AbortSignal.timeout(120000),
+      });
+      if (!r.ok) continue;
+      const j = await r.json();
+      let c = (j.choices?.[0]?.message?.content || '').trim().replace(/^```(?:json)?|```$/g, '').trim();
+      const s = c.indexOf('{'), e = c.lastIndexOf('}');
+      if (s < 0) continue;
+      const obj = JSON.parse(c.slice(s, e + 1));
+      for (const w of batch) { const zh = obj[w]; if (typeof zh === 'string' && zh.trim()) words[w] = zh.trim(); }
+    } catch { /* 单批失败跳过，不拖垮整期 */ }
+  }
+  mkdirSync(GLOSS_DIR, { recursive: true });
+  const out = { date, generated: new Date().toISOString(), source: 'AI', count: Object.keys(words).length, words };
+  writeFileSync(join(GLOSS_DIR, `${date}.json`), JSON.stringify(out, null, 0) + '\n');
+  log(`  ✓ 词表 ${Object.keys(words).length} 词 → data/glossary/${date}.json`);
+}
+
 // ── 导读 + 精读：一次产出完整结构，校验不过就带着问题重问一次 ──
 // 只有「够短」的文章才做逐段中译：长文全译既贵又慢，而且对学习没什么增益。
 function analysisPrompt(chosen, wantTrans) {
@@ -929,6 +974,8 @@ async function main() {
 
   mkdirSync(POSTS, { recursive: true });
   writeFileSync(join(POSTS, `${date}.json`), JSON.stringify(post, null, 2) + '\n');
+  try { await genGlossary(date, bodyParas, (meta.analysis && meta.analysis.vocab) || []); }
+  catch (e) { log(`  ⚠️ 词表生成失败（${e.message}），该期点词暂无释义`); }
   history.add(chosen.link);
   writeFileSync(HIST, JSON.stringify([...history].slice(-2000), null, 2) + '\n');
   const n = rebuildIndex();
