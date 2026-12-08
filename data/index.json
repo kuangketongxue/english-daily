@@ -1,12 +1,41 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "counts": {
-    "articles": 16,
+    "articles": 17,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-12-09",
+      "title": "Associated Press News: Breaking News",
+      "title_zh": "美联社突发新闻",
+      "author": "",
+      "source": "apnews.com",
+      "link": "https://apnews.com/hub/apf-topnews?output=rss&p=22",
+      "words": 1483,
+      "minutes": 6,
+      "published": "2026-06-03T00:00:00.000Z",
+      "genre": "新闻报道",
+      "cefr": "B2（包含复杂句子和专业领域词汇）",
+      "themes": [
+        "国际局势",
+        "政治变革",
+        "社会热点",
+        "多元领域"
+      ],
+      "tldr": "美联社汇总全球多领域突发新闻，涵盖政治、社会、娱乐等重大事件。",
+      "digest": "本文由美联社发布，汇总全球最新突发新闻，涵盖国际战争、各国政治选举、社会事件、娱乐文化等多个领域的重要事件。作者以新闻机构身份，客观呈现各类新闻，帮助读者快速了解全球动态，涵盖政治、社会、娱乐等多维度信息，具有全面性和时效性，值得阅读以掌握全球最新情况。",
+      "points": [
+        "德国首次出现二战后右翼政党执政，反映欧洲政治格局变化趋势。",
+        "美国司法系统对律师考试舞弊等丑闻采取行动，彰显法律监管力度。",
+        "AI技术发展引发加密安全担忧，科技发展与伦理边界的讨论成为焦点。"
+      ],
+      "snippet": "- Far-right party takes power in a German state for the first time since World War II - Banksy sees the eyes of Michael Caine in security cameras in tribute to late British actor - Carney’s Liberals expand majority in Ca",
+      "has_analysis": true,
+      "has_translation": false
+    },
     {
       "date": "2026-12-08",
       "title": "News Feed",
