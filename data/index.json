@@ -10,21 +10,30 @@
     {
       "date": "2026-12-08",
       "title": "News Feed",
-      "title_zh": "",
+      "title_zh": "新闻资讯速览",
       "author": "",
       "source": "ft.com",
       "link": "https://www.ft.com/news-feed",
       "words": 1058,
       "minutes": 5,
       "published": "2026-12-08T00:23:13.871Z",
-      "genre": "",
-      "cefr": "",
-      "themes": [],
-      "tldr": "",
-      "digest": "",
-      "points": [],
+      "genre": "新闻摘要",
+      "cefr": "B2（长句多、专业术语多）",
+      "themes": [
+        "生物伦理",
+        "AI安全",
+        "政策立法",
+        "社交媒体监管"
+      ],
+      "tldr": "多领域热点新闻呈现争议与进展，涵盖生物、AI、政策等领域。",
+      "digest": "这篇是金融时报的新闻资讯集合，涵盖生物伦理、人工智能安全、政策立法、社交媒体监管等多个领域的热点事件与观点。作者以新闻摘要形式整合多元领域信息，呈现不同领域的争议、政策调整及行业动态，为读者提供跨领域的新闻概览，具有信息整合和信息价值的阅读意义，值得关注不同领域的最新发展与争议。",
+      "points": [
+        "生物伦理领域，英国生物伦理机构建议将胚胎研究限制延长至30天，认为可带来科学和医疗收益。",
+        "AI加密警告引发美国企业恐慌，多家公司正评估自身对抗新黑客能力的脆弱性。",
+        "英国议会支持立法改革脱欧，试图部分重置与欧盟关系，保守党尝试阻止法案未成功。"
+      ],
       "snippet": "Embryo research limit should be extended to 30 days, says UK bioethics body",
-      "has_analysis": false,
+      "has_analysis": true,
       "has_translation": false
     },
     {
