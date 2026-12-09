@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-09",
   "items": [
     {
       "id": "2026-11-29-01",
@@ -339,6 +339,346 @@
       "tags": [
         "词义",
         "发音"
+      ]
+    },
+    {
+      "id": "2026-12-09-01",
+      "date": "2026-12-09",
+      "zh": "早本身不是核心价值，因为我们要追求的是长期增长。",
+      "wrong": "The early is not a strong inference because we choose the further increase.",
+      "correct": "Being early is not the core value, because what we are after is long-term growth.",
+      "points": [
+        "【语法】The early 是形容词，不能作主语，要用动名词 Being early",
+        "【单词没掌握好】strong inference（强力推断）想表达'核心价值'，应是 core value",
+        "【用词/拼写】further increase（进一步增长）偏义，'长期增长'是 long-term growth"
+      ],
+      "tags": [
+        "语法",
+        "单词没掌握好",
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "核心价值",
+          "wrong": "strong inference",
+          "correct": "core value",
+          "note": "inference 是推断，value 才是价值"
+        },
+        {
+          "zh": "长期增长",
+          "wrong": "further increase",
+          "correct": "long-term growth",
+          "note": "长期用 long-term，不用 further"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-02",
+      "date": "2026-12-09",
+      "zh": "没有任何事情是理所当然的，先发优势只不过是优势的一种。",
+      "wrong": "Nothing is the only first advantage. It is one of the advantages sometimes,",
+      "correct": "Nothing is a given. A first-mover advantage is just one kind of advantage.",
+      "points": [
+        "【用词】'Nothing is the only first advantage' 逻辑错乱，'理所当然'是 a given / taken for granted",
+        "【单词没掌握好】first advantage 想说'先发优势'，固定说法是 first-mover advantage",
+        "【语法】It is one of the advantages sometimes 语序不自然"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "先发优势",
+          "wrong": "first advantage",
+          "correct": "first-mover advantage",
+          "note": "商业固定搭配 first-mover"
+        },
+        {
+          "zh": "理所当然",
+          "wrong": "the only",
+          "correct": "a given",
+          "note": "a given = 理所当然的事"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-03",
+      "date": "2026-12-09",
+      "zh": "有些时候可能恰恰是因为出现得太早，才没能熬到明天。",
+      "wrong": "because it appears early and cannot solve the tomorrow.",
+      "correct": "sometimes it is precisely because it appeared too early that it did not survive until tomorrow.",
+      "points": [
+        "【单词没掌握好】solve the tomorrow 想说'熬到明天'，solve 是'解决'，应为 survive until tomorrow",
+        "【语法】讲的是过去的事，appears 应为 appeared"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "熬到明天",
+          "wrong": "solve the tomorrow",
+          "correct": "survive until tomorrow",
+          "note": "survive = 幸存、熬过"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-04",
+      "date": "2026-12-09",
+      "zh": "关键在于，若只有 60% 的胜率，将总资产的 20% 拿来投资，本质上已经是押上全部。",
+      "wrong": "the crowd is whether to do right ... The investment, if only 16% to win, is all in to invest for 20% of persistent.",
+      "correct": "the key point is: with only a 60% win rate, investing 20% of your total assets is, in effect, going all in.",
+      "points": [
+        "【单词没掌握好】crowd（人群）想说'关键'，应是 the key point",
+        "【用词/拼写】数字说错：16% 应为 60%（win rate 胜率）",
+        "【单词没掌握好】persistent（坚持不懈的）想说'总资产'，应是 total assets"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "关键",
+          "wrong": "crowd",
+          "correct": "the key point",
+          "note": "crowd 是人群"
+        },
+        {
+          "zh": "胜率",
+          "wrong": "16% to win",
+          "correct": "60% win rate",
+          "note": "胜率固定说法 win rate"
+        },
+        {
+          "zh": "总资产",
+          "wrong": "persistent",
+          "correct": "total assets",
+          "note": "persistent 是形容词坚持不懈"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-05",
+      "date": "2026-12-09",
+      "zh": "事实上，入门级投资者在相当长的时间里完全用不着杠杆，等你有本事算清楚之后再用也不迟。",
+      "wrong": "To use the language for the first investors, wait for you to clean up use and studies. You should not to a better me oneself.",
+      "correct": "As for beginner investors, for a fairly long time you don't need leverage at all — wait until you can work it out before using it.",
+      "points": [
+        "【用词】整句偏离，'对入门级投资者而言'应是 As for beginner investors",
+        "【单词没掌握好】核心词'杠杆 leverage'整句没说出来",
+        "【语法】You should not to a better me oneself 语法崩坏，无法对应中文"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "语法",
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "杠杆",
+          "wrong": "(缺失)",
+          "correct": "leverage",
+          "note": "金融词 leverage"
+        },
+        {
+          "zh": "入门级投资者",
+          "wrong": "the first investors",
+          "correct": "beginner investors",
+          "note": "first 是顺序第一，beginner 才是入门者"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-06",
+      "date": "2026-12-09",
+      "zh": "越是早期，资本金额就越少，克制的难度越高。",
+      "wrong": "The earlier and the more important money is, the harder it is to overcome. The number is too hard.",
+      "correct": "The earlier it is, the smaller the capital, and the harder it is to hold back.",
+      "points": [
+        "【单词没掌握好】important（重要的）想说'金额少'，应是 the amount is smaller",
+        "【单词没掌握好】overcome（克服）想说'克制'，应是 hold back / restrain",
+        "【单词没掌握好】number（数字）想说'金额 amount'"
+      ],
+      "tags": [
+        "单词没掌握好"
+      ],
+      "words": [
+        {
+          "zh": "克制",
+          "wrong": "overcome",
+          "correct": "hold back",
+          "note": "克制欲望用 hold back / restrain"
+        },
+        {
+          "zh": "金额",
+          "wrong": "number",
+          "correct": "amount",
+          "note": "钱的数量用 amount"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-07",
+      "date": "2026-12-09",
+      "zh": "如何提高自己的胜算？最简的答案是提高自己的思考质量。",
+      "wrong": "The answer is to increase the quality of your thinking and improve its meaning.",
+      "correct": "How do you improve your odds? The simplest answer is to raise the quality of your thinking.",
+      "points": [
+        "【语法】漏掉了提问'如何提高自己的胜算'，应补 How do you improve your odds?",
+        "【用词】improve its meaning 偏义，'提高思考质量'raise the quality of your thinking 已表达，后半句对应不清"
+      ],
+      "tags": [
+        "语法",
+        "用词/拼写"
+      ],
+      "words": []
+    },
+    {
+      "id": "2026-12-09-08",
+      "date": "2026-12-09",
+      "zh": "一个行动者的所有注意力都应放在如何避险，而不是如何冒险上。",
+      "wrong": "all attention is into how to award a version and denotes how to adventures.",
+      "correct": "all your attention should go to how to avoid risk, not how to take it.",
+      "points": [
+        "【单词没掌握好】award a version（奖励一个版本）想说'避险 avoid risk'，完全选错",
+        "【用词/拼写】adventures 是名词'探险'，'冒险'作动词短语应是 take risks"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "避险",
+          "wrong": "award a version",
+          "correct": "avoid risk",
+          "note": "avoid = 避免"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-09",
+      "date": "2026-12-09",
+      "zh": "你的投资依据必须靠且仅靠你自己的深入思考而得到。",
+      "wrong": "The experience is impossible to avoid, and denote to the experiment you invest, depend on your deeper thinking.",
+      "correct": "Your investment thesis must come from, and only from, your own deep thinking.",
+      "points": [
+        "【用词】整句结构混乱，核心'investment thesis 投资依据'没说出来",
+        "【单词没掌握好】experience / experiment 混用，都偏离'依据/推理'"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "投资依据",
+          "wrong": "experience / experiment",
+          "correct": "investment thesis",
+          "note": "thesis = 论点、依据"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-10",
+      "date": "2026-12-09",
+      "zh": "人类对财富和资本的认识实在是不多、不久、不够。",
+      "wrong": "And short in not humans is not long for human beings to use the Claude.",
+      "correct": "Humanity's understanding of wealth and capital is scant, recent, and inadequate.",
+      "points": [
+        "【语法】short in not humans is not long 语法崩坏",
+        "【单词没掌握好】讲的是财富认知，却出现 the Claude，明显串词，应为 wealth and capital"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "语法"
+      ],
+      "words": []
+    },
+    {
+      "id": "2026-12-09-11",
+      "date": "2026-12-09",
+      "zh": "人类真正研究经济的运作规律，从亚当·斯密开始计算，迄今不到 300 年。",
+      "wrong": "A percentage of the economy is usually the Adam Smith force, which only lasts for 300 years of human history.",
+      "correct": "Studying how the economy works, counting from Adam Smith, is less than 300 years old.",
+      "points": [
+        "【用词】the Adam Smith force → 人名直接用 Adam Smith，不加 force",
+        "【用词】'从亚当·斯密开始计算'counting from Adam Smith，不用 a percentage of the economy"
+      ],
+      "tags": [
+        "用词/拼写"
+      ],
+      "words": []
+    },
+    {
+      "id": "2026-12-09-12",
+      "date": "2026-12-09",
+      "zh": "美国的股票市场是从 1792 年开始的。",
+      "wrong": "And America's invest mark is from 1719 for a 92.",
+      "correct": "The U.S. stock market began in 1792.",
+      "points": [
+        "【用词/拼写】invest mark → stock market（股票市场）",
+        "【用词/拼写】年份严重说错：1719 for a 92 → 1792"
+      ],
+      "tags": [
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "股票市场",
+          "wrong": "invest mark",
+          "correct": "stock market",
+          "note": "mark 是标记，market 才是市场"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-13",
+      "date": "2026-12-09",
+      "zh": "要做事之前一定要想清楚，要深入思考。",
+      "wrong": "Before doing something, it is to think it very...carefully and deep thinking.",
+      "correct": "Before you do anything, think it through — carefully and deeply.",
+      "points": [
+        "【语法】it is to think it ... 结构不完整，应为 think it through",
+        "【用词/拼写】carefully and deep thinking 混用，副词并列应为 carefully and deeply"
+      ],
+      "tags": [
+        "语法",
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "深入地",
+          "wrong": "deep thinking",
+          "correct": "deeply",
+          "note": "修饰动词用副词 deeply"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-14",
+      "date": "2026-12-09",
+      "zh": "在赌注相对大的时候，智力会急速下降。",
+      "wrong": "The more money, the better, but intelligence will decrease first.",
+      "correct": "The bigger the stake, the faster intelligence drops.",
+      "points": [
+        "【用词】decrease first（先下降）想说'急速下降'，应是 decrease rapidly / drops",
+        "【用词】'赌注 stake'没说出来，只说了 money"
+      ],
+      "tags": [
+        "用词/拼写"
+      ],
+      "words": [
+        {
+          "zh": "急速下降",
+          "wrong": "decrease first",
+          "correct": "drop sharply",
+          "note": "first 是'首先'，sharp/rapid 才是'急速'"
+        }
       ]
     }
   ]
