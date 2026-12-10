@@ -10,21 +10,30 @@
     {
       "date": "2026-12-10",
       "title": "Technology - Bloomberg",
-      "title_zh": "",
+      "title_zh": "科技新闻专题报道",
       "author": "",
       "source": "bloomberg.com",
       "link": "https://www.bloomberg.com/technology",
       "words": 1140,
       "minutes": 5,
       "published": "2026-12-10T01:21:42.442Z",
-      "genre": "",
-      "cefr": "",
-      "themes": [],
-      "tldr": "",
-      "digest": "",
-      "points": [],
+      "genre": "深度报道",
+      "cefr": "C1（长句多、专业词汇密集）",
+      "themes": [
+        "人工智能",
+        "网络安全",
+        "科技创业",
+        "数据隐私"
+      ],
+      "tldr": "科技领域多维度动态呈现，涵盖AI、安全、企业等方向",
+      "digest": "这是一份由拜伦布伦堡发布的科技新闻专题报道，涵盖人工智能、网络安全、消费科技等多个领域，包含企业动态、技术发展及行业挑战等内容。作者以商业与技术视角呈现最新进展，为读者提供全面且深入的科技行业观察，适合关注科技发展趋势的读者阅读。",
+      "points": [
+        "Google推出新型AI‘迷你’工具以处理重复业务任务，展现技术创新方向。",
+        "JPMorgan建立AI实验室训练‘基础模型’，聚焦金融市场技术应用应用。",
+        "金融行业面临AI带来的多重风险，需制定应对策略以保障行业稳定。"
+      ],
       "snippet": "![Millions Flock To Signal And Telegram After Facebook OutageGabby Jones/Bloomberg](https://www.bloomberg.com/news/articles/2026-12-09/meta-investigated-over-curbs-on-ai-rivals-whatsapp-access?srnd=phx-technology)",
-      "has_analysis": false,
+      "has_analysis": true,
       "has_translation": false
     },
     {
