@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-11",
+  "title": "US Lead in the AI Race With China Is Rapidly Narrowing",
+  "title_zh": "美国与中国在人工智能竞赛中的领先差距正迅速缩小",
+  "author": "",
+  "source": "bloomberg.com",
+  "link": "https://www.bloomberg.com/graphics/2026-us-china-ai-race/",
+  "words": 2317,
+  "minutes": 10,
+  "published": "",
+  "genre": "深度报道",
+  "cefr": "B2（长句多、专业词汇多）",
+  "themes": [
+    "中美AI竞赛",
+    "技术竞争",
+    "成本安全",
+    "产业格局"
+  ],
+  "tldr": "中美AI竞赛中，中国在技术与成本上缩小领先差距。",
+  "excerpt": "[The AI Race:](https://www.bloomberg.com/latest/the-ai-race?itm_source=record&itm_campaign=The_AI_Race&itm_content=title)\n\n[Encryption Security Fears](https://www.bloomberg.com/news/features/2026-12-08/ai-quantum-computing-discoveries-presents-threats-to-world-s-secrets?itm_source=record&itm_campaign=The_AI_Race&itm_content=Encryption_Security_Fears-0)\n\n[EU Agent-Escape Probes](https://www.bloomberg.com/news/articles/2026-12-04/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes?itm_source=record&itm_campaign=The_AI_Race&itm_content=EU_Agent-Escape_Probes-1)\n\n[US-China Rivalry](https://www.bloomberg.com/news/articles/2026-11-17/how-china-and-us-clash-over-ai-risks-robots-and-chip-smuggling?itm_source=record&itm_campaign=The_AI_Race&itm_content=US-China_Rivalry-2)\n\n[Circular Deals]",
+  "snippet": "The latest blockbuster was Moonshot’s Kimi K3, which nearly matched the capabilities of Anthropic’s most advanced model at a fraction of the cost.",
+  "digest": "这篇围绕中美人工智能竞赛展开，通过排名、测试等等数据展现中国在AI技术上逐渐缩小与美国差距，同时中国AI模型凭借低成本吸引企业和开发者，引发美国政策层面的担忧与企业界的反对，还分析了背后技术、经济等因素，对理解全球AI格局具有重要参考价值。",
+  "points": [
+    "中国AI模型在编码、推理等领域性能提升，部分型号接近美国顶尖水平且成本更低。",
+    "中国企业推出的AI服务因低价吸引大量下载和使用，甚至在海外平台上超越美国同行。",
+    "中美AI竞争引发政策争议，美国企业反对限制中国AI模型，认为这会损害其国际竞争力。"
+  ],
+  "body": [
+    "Despite longstanding efforts by Washington to restrain the speed of development in China through curbs on the sale of US chips needed to power such complex processing, a succession of new models from Chinese firms has shown marked improvements in coding and reasoning.",
+    "The latest blockbuster was Moonshot’s Kimi K3, which nearly matched the capabilities of Anthropic’s most advanced model at a fraction of the cost.",
+    "2023 2024 2025 2026 0 20 40 60 Highlight company ▼ Reset Artificial Analysis Intelligence Index⁠ Composite benchmark measuring coding, scientific reasoning and general ability Model author country: US China Other Frontier model Non-frontier model Stars mark models that significantly outperform their country’s previous frontier GPT-3.5 Turbo o1 preview o1 GPT-5.",
+    "4 Fable 5 Opus 5 Qwen Chat 14B DeepSeek R1 DeepSeek V3.1 Terminus GLM-5 Qwen3.7 Max GLM-5.",
+    "Sources: Artificial Analysis Intelligence Index⁠ v4.1.1 , Epoch AI , Vals Index",
+    "Note: Data as of Aug. 14, 2026. Epoch chart only includes models released since 2025.",
+    "In order to give a snapshot of the current state of this fierce AI competition, Bloomberg Businessweek has pulled together a series of rankings that compare frontier models — the world’s most advanced AI systems — on a range of capabilities from coding to finance to image generation.",
+    "Bloomberg Businessweek also examined the performance of some of the leading models in a customized vibe-coding test.",
+    "Note: Terminal-Bench 2.1 evaluates AI models on practical software tasks, such as fixing bugs, setting up servers and managing files. Data as of August 12, 2026",
+    "With aggressive pricing, Chinese AI offerings are proving irresistible to developers and businesses. Chinese releases account for the single biggest share of generative model downloads on Hugging Face Inc., the go-to hosting platform for AI models. US companies are among those piling in. Airbnb Inc., food-delivery giant DoorDash Inc.",
+    "and top crypto exchange Coinbase Global Inc. have all adopted Chinese models hosted on local servers. In August, Alibaba Group Holding Ltd. disclosed its open-weight models have accumulated more than 3 billion downloads in six months, eclipsing Meta Platforms Inc., Alphabet Inc. and domestic peers to become the world’s No. 1 artificial-intelligence model family.",
+    "The increased popularity of Chinese AI models has triggered concern that President Donald Trump’s administration will take action to limit their availability in the US, similar to the American government’s move to slap controls on imports of Chinese electric vehicles and solar panels.",
+    "Yet nearly 200 US companies have spoken out against a ban on Chinese AI models — because it would increase their costs and hurt their ability to compete internationally. What’s more, these models are so-called open-weight, which means a model like Kimi K3 can be downloaded, copied and run locally by anyone. As a result, any ban would be hard to enforce.",
+    "Given the rapid evolution of each new release in this race for innovation, which Meta’s Mark Zuckerberg has called likely the most competitive in history, it’s unlikely a single lab will stay ahead for long.",
+    "“They are all going to be caught up by others at some point,” said computer science Professor Ruslan Salakhutdinov, who taught Moonshot founder Yang Zhilin during his PhD studies at Carnegie Mellon University.",
+    "The narrowing race comes at a crucial time for the US firms. Anthropic is considering an initial public offering as soon as October, while OpenAI is now looking at going public next year. Anthropic raised funds at a $965 billion valuation in May. OpenAI was worth $852 billion based on its most recent funding round in March.",
+    "That dwarfs the $35 billion Moonshot is valued at, but then, few outside tech circles had heard of the Chinese company before last month. DeepSeek — which upended financial markets with the shock release of its R1 reasoning model in January 2025 — is in the middle of a massive fundraising and has begun preparations for an IPO as soon as this year.",
+    "Bloomberg in partnership with researchers at Vals AI, an independent AI evaluation and benchmarking platform, tested seven models from frontier Chinese and US companies to see how they performed in a real-world task. They were asked to create a fictional coffee e-commerce site called Brewberg using the same prompts.",
+    "Most of the models scored 100% functional accuracy despite occasional design misses, but with very different price tags. The experiment employed the top performing models in July from Anthropic and all the Chinese firms, as well as more affordable models from OpenAI and Google. All of the companies have a range of price points and capabilities.",
+    "When it comes to price, Chinese firms are dramatically cheaper. Moonshot charges $15 per million output tokens for Kimi K3, while DeepSeek’s V4-Pro model costs $3.96 for 1 million tokens at peak hours – and half that at non-peak hours. Anthropic’s state-of-the-art Fable 5 service is priced at $50.",
+    "Undercutting the competition is a tried and tested strategy in China, adopted by firms from tech giant Tencent Holdings Ltd. to Luckin Coffee Inc. and e-commerce platform, Temu’s owner PDD Holdings Inc. to gain market share.",
+    "Such is the pervasiveness of price wars in different industries that the strategy has given rise within China to the term “involution,” or destructive competition, which has added to deflationary pressures and spurred repeated warnings from Beijing to corporate executives.",
+    "That discount is of growing value to American business owners as their dependence on AI increases. Ben Cera’s start-up Polsia relies on an army of AI agents to automate workflows for businesses. When his platform went viral, his costs went vertical. To save Polsia from potential bankruptcy, he shifted to models by Chinese firms, including Shanghai-based MiniMax.",
+    "“At one point I was like, I don’t have a choice,” Cera said from San Francisco. Switching to MiniMax’s M2.7 hosted on US servers for most of his company’s needs cut his AI spending to $100,000 from $1 million in a single month.",
+    "Cera still prefers Anthropic, saying it has stronger ethical guardrails related to customers’ requests and less error-prone nature. “If the cost wasn’t an issue, I would just use Anthropic,” he said, saying Chinese models sometimes display Chinese characters without warning.",
+    "But he’s figured out a compromise: using Chinese models for night-time or background tasks that aren’t urgent, while using Anthropic for live functions. Customers, he said, don’t care about which model is being used. “They love it when it works, and they hate it when it doesn’t.”",
+    "Looking under the hood of our Brewberg test, it’s possible to see how quickly costs rack up when relying on a single, advanced agentic model that runs autonomously without human intervention to steer the process or cap usage. Anthropic’s Claude Fable 5 AI model charged the most at $48.",
+    "99 because of a higher token price combined with many turns of rigorous debugging and refining, which made its final bill much higher.",
+    "Most Chinese AI labs have embraced open-weight software, which allows users to customize, download and, crucially, host the technology on foreign cloud services. That strategy has been central to attracting users overseas because it sweeps away much of the disquiet about data security — even at the expense of direct returns.",
+    "That’s in contrast to top American labs, which have mostly kept their models closed-weight. While this approach allows US companies such as Anthropic to have tighter control over their technology, it results in a higher price tag for users who can only access the models through paid APIs or subscriptions.",
+    "Chinese labs are more comfortable than their Silicon Valley counterparts with tolerating lower profits, said Kevin Xu, the founder of US-based tech fund Interconnected Capital. “Because AI is so new, I think all these open models and companies are still in customer grabbing or land grabbing mode,” he said.",
+    "Note: OpenRouter data doesn’t capture traffic sent directly to providers and represents only a portion of global AI use.",
+    "It’s working — the use of Chinese models overtook US platforms globally for the first time in June, and accounted for more than 60% of market share last month, on OpenRouter, a tech platform that offers software developers access to hundreds of AI models. It is a widely watched gauge of model usage despite tracking just a fraction of global AI consumption.",
+    "The US, parts of Europe and Asia now favor Chinese labs, according to the same data.",
+    "On Hugging Face, Chinese AI models account for 41.4% of generative model downloads among developers, 5 percentage points higher than US models.",
+    "Robert Lea, an analyst at Bloomberg Intelligence, said for now none of China’s AI labs have a clear path to profit, despite the rising popularity of their increasingly powerful models.",
+    "Lea believes the current business approach, which is over-reliant on utility-like token supply at dirt cheap prices, will ensure the over-supplied sector remains loss-making for the next three years.",
+    "Note: Token volume represents the data from January 2026 to July 2026. Data excludes direct purchases or subscriptions traffic from model developers and pre-release anonymous models from other labs issued by OpenRouter.",
+    "Commercial use aside, Chinese models are struggling to reach everyday users overseas. OpenAI continues to reap the benefits of being the developer that made generative AI mainstream with the launch of its ChatGPT app in mid 2023.",
+    "Total downloads since 2024 are significantly higher than even those of its US rivals combined, according to data from market intelligence firm Sensor Tower, which excludes downloads in China.",
+    "Grok Perplexity Claude Copilot ChatGPT leads as generative AI gains global traction Gemini 's viral image editing feature sparks a 430% surge China Apps 0 20 M Cici/Dola Kimi DeepSeek 's January debut draws 25.7M downloads 2024 2025 2026 Source: Sensor Tower",
+    "Note: Data only include apps with peak monthly downloads above one million. Data from January 2024 to July 2026",
+    "The importance of the industry to China can’t be overstated: not only does the country stand a good chance of dominating a technological sphere with the potential to revolutionize industry and economies around the world, but surging exports of tech hardware are becoming vital to offsetting weak domestic consumption and shoring up faltering economic growth.",
+    "Beijing is preparing to spend around 2 trillion yuan ($295 billion) over the next five years building data centers across the country as part of efforts to boost domestic chipmaking and reduce reliance on US firms like Nvidia Corp. and Advanced Micro Devices Inc.",
+    "China is also ramping up its power generation capacity, much of which is coming from renewables such as wind and solar. That allows existing and upcoming data centers to run on cheaper, cleaner electricity from a stable national grid.",
+    "By contrast, the US faces an energy bottleneck because of surging demand from new computing facilities that are significantly driving up power costs and often met with local backlash. That’s prompting US hyperscalers to build data centers overseas.",
+    "Lower labor costs are also boosting China’s hand. While top talent can get payment packages comparable to their peers in the US, especially those that jumped ship from Anthropic or OpenAI, most researchers in Chinese labs are still paid significantly less.",
+    "A post for a large language model engineer at DeepSeek in Beijing is offering between 480,000 and 840,000 yuan ($71,230 and $125,650) per year, whereas a San Francisco training engineer position at OpenAI is listed for at least $360,000.",
+    "None of the AI companies featured provided a comment for this story.",
+    "There is a deepening sense of unease in the US over the rise of China’s AI technology. A report by US consulting firm Booz Allen Hamilton has also argued that some should be banned for use by the American government and other critical infrastructure because they produced less secure code and have a political bias aligned with the views of the Chinese government.",
+    "The US should have a massive computing advantage over China, because of export controls on Silicon Valley’s most powerful chips and the machines that manufacture them. Despite efforts to reduce reliance on imports, Chinese manufacturers like Huawei Technologies Co.’s Ascend and Alibaba’s T-Head are struggling to produce enough to meet surging demand from domestic labs.",
+    "Saif Khan, a technology fellow at Washington, DC-based think tank the Institute for Progress, said US computing power is around 10 times that of China. But if export controls were perfectly enforced, that would grow ten-fold.",
+    "The latest flurry of releases has also added to suspicions that Chinese labs built their models distilling knowledge from American AI systems. Anthropic and OpenAI have repeatedly accused Chinese AI labs of this process of distillation, which mimics another model’s behavior but typically lacks its full capacity.",
+    "The technique is widely adopted in the industry, but OpenAI and Anthropic prohibit companies from using their outputs to train competitive models, and the White House has been voicing concern of intellectual property theft.",
+    "US Treasury Secretary Scott Bessent has floated unspecified sanctions if model developers are found to have stolen intellectual property, while Trump has signaled that his administration is weighing additional controls.",
+    "Su Hang, a computer science researcher at China’s most prestigious STEM school Tsinghua University, dismissed talk that China’s advances are solely reliant on distillation. “China still has a gap with the US in many aspects of AI, but Chinese developers like Kimi and DeepSeek have amassed the best people,” he said.",
+    "“That high concentration of talent has enabled such breakthroughs.”",
+    "Yet limiting Chinese competition over national security concerns could backfire, given the economy is increasingly reliant on affordable AI, as Trump acknowledged. “We have to be careful in both ways,” Trump told reporters July 29. “We don’t want to restrict them where all of a sudden, we come in second to China.”",
+    "Businesses need access to cheap, abundant intelligence, whether it’s Chinese, American or from any other country, said Harry Godfrey, the executive director of the Little Tech Association, which represents nearly 200 US companies using Chinese models. He has appealed to Trump to identify the security risks and respond to them with “the lightest touch.”",
+    "“Our strength is the ability to have a really open, really dynamic market economy with lots of different people without fear of political favor or retribution and just make the best products and compete with one another.”"
+  ],
+  "translation": [],
+  "analysis": {
+    "outline": [
+      {
+        "at": 1,
+        "h": "竞赛现状",
+        "note": "介绍中美AI竞赛中中国模型进步"
+      },
+      {
+        "at": 7,
+        "h": "排名逻辑",
+        "note": "解释排名方法和能力测试"
+      },
+      {
+        "at": 10,
+        "h": "企业采用",
+        "note": "中国企业AI模型受欢迎及政策争议"
+      },
+      {
+        "at": 18,
+        "h": "模型测试",
+        "note": "不同模型在任务中的表现对比"
+      },
+      {
+        "at": 33,
+        "h": "使用占比",
+        "note": "中国模型使用量超美国"
+      },
+      {
+        "at": 44,
+        "h": "发展策略",
+        "note": "中国建设数据中心等支撑AI发展"
+      }
+    ],
+    "sentences": [
+      {
+        "en": "The latest blockbuster was Moonshot’s Kimi K3, which nearly matched the capabilities of Anthropic’s most advanced model at a fraction of the cost.",
+        "zh": "最新亮点是Moonshot公司的Kimi K3，其能力几乎与美国最先进的模型相当，但成本仅为后者的一小部分。",
+        "gram": "<b>Moonshot</b>’s <b>Kimi K3</b> is a recent model that performs almost as well as Anthropic's top model but costs much less."
+      },
+      {
+        "en": "With aggressive pricing, Chinese AI offerings are proving irresistible to developers and businesses. Chinese releases account for the single biggest share of generative model downloads on Hugging Face Inc., the go-to hosting platform for AI models. US companies are among those piling in. Airbnb Inc., food-delivery giant DoorDash Inc. and top crypto exchange Coinbase Global Inc. have all adopted Chinese models hosted on local servers.",
+        "zh": "中国企业推出的AI服务因低价极具吸引力，在中国公司发布的模型占Hugging Face下载量最大份额，包括Airbnb、DoorDash、Coinbase等美国企业也采用了中国本地服务器上的模型。",
+        "gram": "本句为复合句，主语为Chinese AI offerings，谓语为are proving irresistible，并列分句说明具体情况，包含多个定语从句和列举成分，体现中国模型的市场影响力。"
+      }
+    ],
+    "vocab": [
+      {
+        "w": "curbs",
+        "pos": "n.",
+        "zh": "限制措施（针对芯片销售等）",
+        "ex": "Washington imposed curbs on the sale of US chips to China."
+      },
+      {
+        "w": "frontier",
+        "pos": "n.",
+        "zh": "前沿（技术领域的前沿系统）",
+        "ex": "The article discusses frontier models in the AI race."
+      },
+      {
+        "w": "benchmarking",
+        "pos": "n.",
+        "zh": "基准测试（用于比较模型能力）",
+        "ex": "Bloomberg uses benchmarking to compare AI models."
+      },
+      {
+        "w": "distillation",
+        "pos": "n.",
+        "zh": "蒸馏（模仿其他模型行为的技术）",
+        "ex": "Anthropic accuses Chinese labs of using distillation techniques."
+      },
+      {
+        "w": "involution",
+        "pos": "n.",
+        "zh": "内卷（行业内的恶性竞争）",
+        "ex": "Price wars in China lead to involution in some industries."
+      },
+      {
+        "w": "agentic",
+        "pos": "adj.",
+        "zh": "自主代理的（能自主运行的模型）",
+        "ex": "The test involves agentic models running without human intervention."
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "With + 形容词 + 原因状语，表示原因",
+        "zh": "用这种方式表示某事的原因或状态",
+        "ex": "With aggressive pricing, Chinese AI offerings are proving irresistible."
+      },
+      {
+        "pattern": "account for...share of...",
+        "zh": "占据……份额（常用于市场数据）",
+        "ex": "Chinese releases account for the single biggest share of downloads."
+      },
+      {
+        "pattern": "be + 形容词 + to do sth., 表示倾向",
+        "zh": "表示做某事的倾向或容易程度",
+        "ex": "Chinese AI offerings are proving irresistible to developers."
+      }
+    ],
+    "questions": [
+      "中美在AI领域的竞争未来会如何发展？",
+      "中国AI模型低成本策略是否可持续？",
+      "美国如何平衡技术竞争与商业利益？"
+    ]
+  },
+  "analysis_version": 2,
+  "no_analysis": false,
+  "generated_at": "2026-12-10T16:42:00.920Z"
+}

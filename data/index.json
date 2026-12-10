@@ -1,12 +1,41 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "counts": {
-    "articles": 18,
+    "articles": 19,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-12-11",
+      "title": "US Lead in the AI Race With China Is Rapidly Narrowing",
+      "title_zh": "美国与中国在人工智能竞赛中的领先差距正迅速缩小",
+      "author": "",
+      "source": "bloomberg.com",
+      "link": "https://www.bloomberg.com/graphics/2026-us-china-ai-race/",
+      "words": 2317,
+      "minutes": 10,
+      "published": "",
+      "genre": "深度报道",
+      "cefr": "B2（长句多、专业词汇多）",
+      "themes": [
+        "中美AI竞赛",
+        "技术竞争",
+        "成本安全",
+        "产业格局"
+      ],
+      "tldr": "中美AI竞赛中，中国在技术与成本上缩小领先差距。",
+      "digest": "这篇围绕中美人工智能竞赛展开，通过排名、测试等等数据展现中国在AI技术上逐渐缩小与美国差距，同时中国AI模型凭借低成本吸引企业和开发者，引发美国政策层面的担忧与企业界的反对，还分析了背后技术、经济等因素，对理解全球AI格局具有重要参考价值。",
+      "points": [
+        "中国AI模型在编码、推理等领域性能提升，部分型号接近美国顶尖水平且成本更低。",
+        "中国企业推出的AI服务因低价吸引大量下载和使用，甚至在海外平台上超越美国同行。",
+        "中美AI竞争引发政策争议，美国企业反对限制中国AI模型，认为这会损害其国际竞争力。"
+      ],
+      "snippet": "The latest blockbuster was Moonshot’s Kimi K3, which nearly matched the capabilities of Anthropic’s most advanced model at a fraction of the cost.",
+      "has_analysis": true,
+      "has_translation": false
+    },
     {
       "date": "2026-12-10",
       "title": "Technology - Bloomberg",
