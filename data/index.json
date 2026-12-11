@@ -1,12 +1,32 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "counts": {
-    "articles": 19,
+    "articles": 20,
     "books": 0,
     "series": 0,
     "films": 0
   },
   "issues": [
+    {
+      "date": "2026-12-12",
+      "title": "Why Serious LLM Use Needs a North Star Prompt",
+      "title_zh": "",
+      "author": "",
+      "source": "lixiaolai.com",
+      "link": "https://lixiaolai.com/articles/2026-04-26/why-serious-llm-use-needs-a-north-star-prompt",
+      "words": 2233,
+      "minutes": 10,
+      "published": "",
+      "genre": "",
+      "cefr": "",
+      "themes": [],
+      "tldr": "",
+      "digest": "",
+      "points": [],
+      "snippet": "Those three presumptions are not obvious. They appear in no product changelog, no safety report. They are properties that emerge from how these models are built — from the reward signal that shaped their conversational b",
+      "has_analysis": false,
+      "has_translation": false
+    },
     {
       "date": "2026-12-11",
       "title": "US Lead in the AI Race With China Is Rapidly Narrowing",
