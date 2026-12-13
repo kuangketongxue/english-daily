@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    全量数据同步：浏览器 → GitHub 仓库 data/user-state.json
-   同步内容：评分 / 收藏 / 阅读进度 / 错句本复习状态 / 阅读偏好
+   同步内容：评分 / 收藏 / 阅读进度 / 阅读偏好
    · 令牌只存本机（localStorage 或 sessionStorage）
    · 冲突自动重取 sha 后重试，最多 3 次
    · 按时间戳逐条合并，不整块覆盖
@@ -94,7 +94,7 @@ CR.repo = (function () {
     try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
     if (fromLegacy) {
       data = { ratings: data.ratings || {}, favs: data.favs || [],
-               ratings_ts: data.ratings_ts || {}, progress: {}, errors: {} };
+               ratings_ts: data.ratings_ts || {}, progress: {} };
       return { ok: true, data: data, sha: null, legacy: true };   // sha 置空 = 写新文件
     }
     return { ok: true, data: data, sha: j.sha, legacy: false };
@@ -133,20 +133,11 @@ CR.repo = (function () {
       if (pick && typeof pick.p !== 'undefined') prog[d] = { p: Number(pick.p) || 0, at: Number(pick.at) || 0 };
     });
 
-    // 错句本：{id: {stage,due,right,wrong,at}}，逐条比 at
-    const le = CR.get(CR.K.errors, {});
-    const re = remote.errors || {};
-    const errs = {};
-    new Set(Object.keys(le).concat(Object.keys(re))).forEach(function (id) {
-      const a = le[id] || {}, b = re[id] || {};
-      const pick = Number(a.at || 0) >= Number(b.at || 0) ? a : b;
-      if (pick && Object.keys(pick).length) errs[id] = pick;
-    });
 
     return {
       updated: new Date().toISOString().slice(0, 10),
       ratings: out, ratings_ts: ts, favs: favs,
-      progress: prog, errors: errs,
+      progress: prog,
     };
   }
 
@@ -187,7 +178,6 @@ CR.repo = (function () {
     CR.set(CR.K.ratingsTs, merged.ratings_ts);
     CR.set(CR.K.favs, merged.favs);
     CR.set(CR.K.progress, merged.progress);
-    CR.set(CR.K.errors, merged.errors);
     document.dispatchEvent(new CustomEvent('cr:synced'));
   }
 
@@ -211,17 +201,15 @@ CR.repo = (function () {
         CR.set(CR.K.ratingsTs, merged.ratings_ts);
         CR.set(CR.K.favs, merged.favs);
         CR.set(CR.K.progress, merged.progress);
-        CR.set(CR.K.errors, merged.errors);
-        const stamp = new Date().toISOString();
+            const stamp = new Date().toISOString();
         const nr = Object.keys(merged.ratings).length;
         const np = Object.keys(merged.progress).length;
-        const ne = Object.keys(merged.errors).length;
-        CR.set(CR.K.lastSync, { at: stamp, ok: true, count: nr, progress: np, errors: ne });
-        paint('ok', '已同步 ' + nr + ' 条评分 · ' + np + ' 篇进度 · ' + ne + ' 条错句 · ' + CR.fmt.pubTime(stamp).slice(5));
-        if (!opts.quiet) CR.toast('评分、阅读进度、错句本已写回仓库');
+        CR.set(CR.K.lastSync, { at: stamp, ok: true, count: nr, progress: np });
+        paint('ok', '已同步 ' + nr + ' 条评分 · ' + np + ' 篇进度 · ' + CR.fmt.pubTime(stamp).slice(5));
+        if (!opts.quiet) CR.toast('评分、阅读进度已写回仓库');
         document.dispatchEvent(new CustomEvent('cr:synced'));
         busy = false;
-        return { ok: true, count: nr, progress: np, errors: ne };
+        return { ok: true, count: nr, progress: np };
       }
       lastErr = res.error;
       if (res.status !== 409 && res.status !== 422) break;

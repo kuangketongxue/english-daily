@@ -9,7 +9,6 @@
 ```
 index.html            资料库首页（文章 / 书籍 / 剧集 / 电影 / 收藏）
 read.html             阅读页，?d=YYYY-MM-DD
-errors.html           错句本（每日英文演讲纠错，读 data/errors.json）
 assets/css/base.css   设计令牌、双主题、按钮、抽屉
 assets/css/home.css   应用壳：侧栏 + 列表
 assets/css/read.css   阅读页：版式、目录、精读
@@ -20,7 +19,6 @@ assets/js/read.js     阅读页逻辑
 data/index.json       首页目录（只有摘要级字段，正文不进这里）
 data/posts/*.json     每期全文 + 导读 + 精读
 data/ratings.json     评分与收藏（浏览器写回）
-data/errors.json      错句本数据（每条含 zh / wrong / correct / points / words，按日期编号）
 scripts/daily.mjs     每日选品与写稿
 scripts/sources.json  主流媒体 RSS 信源
 scripts/leaders.json  大佬本人/官方一手长文源（豁免 72h 新鲜度窗口）
