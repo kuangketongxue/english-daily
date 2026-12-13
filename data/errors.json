@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-13",
   "items": [
     {
       "id": "2026-11-29-01",
@@ -678,6 +678,325 @@
           "wrong": "decrease first",
           "correct": "drop sharply",
           "note": "first 是'首先'，sharp/rapid 才是'急速'"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-01",
+      "date": "2026-12-13",
+      "zh": "每个人都有这个机会，至少有一次机会可以活成这条曲线，可最终人们各自活成了各自的样子。",
+      "wrong": "Everyone has a chance, only a chance to live the one light. Finally, people can live themselves everything.",
+      "correct": "Everyone has this chance — at least one chance — to live out that curve, yet in the end people each end up living out their own shape.",
+      "points": [
+        "【单词没掌握好】想说「至少有一次」说成 only a chance，only 是「仅仅」，意思正好相反 → at least one chance",
+        "【单词没掌握好】「曲线」三次都没出来，说成 the one light → the curve",
+        "【用词/拼写】想说「可最终」用 Finally，Finally 是顺序上的「最后一步」→ in the end（结果还是）",
+        "【语法】people can live themselves everything 结构崩，live 不能接双宾语 → each end up living out their own shape"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "用词/拼写",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "至少",
+          "wrong": "only",
+          "correct": "at least",
+          "note": "only = 仅仅，与「至少」相反"
+        },
+        {
+          "zh": "曲线",
+          "wrong": "light",
+          "correct": "the curve",
+          "note": "curve 是曲线，light 是光"
+        },
+        {
+          "zh": "最终（结果还是）",
+          "wrong": "Finally",
+          "correct": "in the end",
+          "note": "finally 指顺序的最后一步，in the end 指最终结果"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-02",
+      "date": "2026-12-13",
+      "zh": "有些人曲线上沿的时间回落，以至于终身没超过那条成本线。",
+      "wrong": "Someone's the captain will have ups and downs, so that have the light which lift up all the life.",
+      "correct": "Some people's curves fall back along the way, so much so that they never get above the cost line in their whole life.",
+      "points": [
+        "【单词没掌握好】「成本线」说成 the light / the calling top → the cost line",
+        "【单词没掌握好】「回落」用了 ups and downs（起伏），只说到波动，没说到「掉回去」→ fall back",
+        "【语法】so that 表目的（为了），「以至于」要用 so much so that / to the point that",
+        "【语法】Someone's the captain 所有格后面接名词短语错位，应为 Some people's curves"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "成本线",
+          "wrong": "the light / the calling top",
+          "correct": "the cost line",
+          "note": "同一个核心概念，全程说法要统一"
+        },
+        {
+          "zh": "回落",
+          "wrong": "ups and downs",
+          "correct": "fall back",
+          "note": "ups and downs 只是「有起伏」，没表达出「退回去」"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-03",
+      "date": "2026-12-13",
+      "zh": "成长这样的东西，只有突破成本线才开始有意义；在那之前都是在挣扎。",
+      "wrong": "Only grow up the grow up life can have a really meaningful before then.",
+      "correct": "Growth only becomes meaningful once you break through the cost line; before that you are just struggling.",
+      "points": [
+        "【单词没掌握好】「成长」是名词，说成 grow up（动词短语，长大）→ growth",
+        "【单词没掌握好】「突破」直接丢了 → break through / get above",
+        "【用词/拼写】really meaningful 想当名词用，meaningful 是形容词 → becomes meaningful",
+        "【语法】before then 想说「在那之前」→ before that"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "用词/拼写",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "成长（名词）",
+          "wrong": "grow up",
+          "correct": "growth",
+          "note": "grow up 是动词「长大」，名词位置必须用 growth"
+        },
+        {
+          "zh": "突破",
+          "wrong": "（没说）",
+          "correct": "break through",
+          "note": "「突破某条线」固定用 break through / get above"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-04",
+      "date": "2026-12-13",
+      "zh": "我遇到的一切逆境、感受到的一切委屈、正在经历的一切不开心，都是因为我尚在成本线之下。",
+      "wrong": "The nations relation will began to down, and ... all the expenses, and was expressing any unhappy. All I was down the light is because...",
+      "correct": "All the adversity I meet, all the grievances I feel and all the unhappiness I am going through right now are simply because I am still below the cost line.",
+      "points": [
+        "【单词没掌握好】「委屈」说成 expense（花销）→ grievance / being wronged",
+        "【单词没掌握好】「不开心」说成 unhappy（形容词）→ unhappiness（名词）",
+        "【单词没掌握好】「逆境」整句没出来 → adversity / setbacks",
+        "【语法】was expressing any unhappy：any 后接不可数/复数，且形容词不能作宾语 → the unhappiness I am going through",
+        "【用词/拼写】down the light 想说「在成本线之下」→ below the cost line"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "用词/拼写",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "委屈",
+          "wrong": "expense",
+          "correct": "grievance / being wronged",
+          "note": "expense 是钱上的开销，与「委屈」无关"
+        },
+        {
+          "zh": "不开心（名词）",
+          "wrong": "unhappy",
+          "correct": "unhappiness",
+          "note": "形容词不能顶名词用"
+        },
+        {
+          "zh": "逆境",
+          "wrong": "（没说）",
+          "correct": "adversity / setbacks",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-05",
+      "date": "2026-12-13",
+      "zh": "孙正义创办软银之后，招了三个员工。",
+      "wrong": "孙正义 was open the SoftBank, and which three was three animals.",
+      "correct": "Masayoshi Son founded SoftBank and hired three employees.",
+      "points": [
+        "【单词没掌握好】「创办」说成 open，open 是开门/开业 → found（从零创办）/ start",
+        "【单词没掌握好】「员工」说成 animals（动物）→ employees / staff",
+        "【语法】was open 是形容词「开着」，不能带宾语；「招人」是 hire"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "创办",
+          "wrong": "open",
+          "correct": "found / start",
+          "note": "open 是开门营业，从零创办一家公司用 found"
+        },
+        {
+          "zh": "员工",
+          "wrong": "animal",
+          "correct": "employee / staff",
+          "note": "animal 是动物"
+        },
+        {
+          "zh": "招（人）",
+          "wrong": "（没说清）",
+          "correct": "hire",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-06",
+      "date": "2026-12-13",
+      "zh": "他站在纸箱上对员工说：它将是世界上最伟大的公司，以后我是世界首富，你们分别是第二、第三、第四。",
+      "wrong": "he sit upside the up, and said today the SoftBank fund is the best famous expanded in the world. Later, I was the best athlete in the world, and you were the second, the third and fourth.",
+      "correct": "Standing on a cardboard box, he said, \"SoftBank will be the greatest company in the world. I will be the richest man in the world, and you will be second, third and fourth.\"",
+      "points": [
+        "【单词没掌握好】「世界首富」说成 the best athlete（最好的运动员）→ the richest man in the world",
+        "【单词没掌握好】「伟大」说成 famous expanded（有名且扩张）→ the greatest",
+        "【单词没掌握好】「纸箱」整句没出来 → a cardboard box",
+        "【语法】he sit 时态与人称错 → he stood；「站在…上」是 stand on",
+        "【语法】Later, I was… 想说「以后我就是」，将来时 → I will be；首富不能用 athlete 替代"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "世界首富",
+          "wrong": "the best athlete",
+          "correct": "the richest man in the world",
+          "note": "athlete 是运动员"
+        },
+        {
+          "zh": "最伟大的",
+          "wrong": "best famous expanded",
+          "correct": "the greatest",
+          "note": "famous 是有名，great 才是伟大"
+        },
+        {
+          "zh": "纸箱",
+          "wrong": "（没说）",
+          "correct": "a cardboard box",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-07",
+      "date": "2026-12-13",
+      "zh": "员工们吓坏了，当场就有两个员工辞职。",
+      "wrong": "they were scattered and 232",
+      "correct": "The employees were terrified; two of them quit on the spot.",
+      "points": [
+        "【单词没掌握好】「吓坏了」说成 scattered（四散）→ terrified / scared stiff",
+        "【单词没掌握好】「当场辞职」没说出来 → quit on the spot / resign right there",
+        "【语法】and 232 是断裂残片，整句要重建"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "吓坏了",
+          "wrong": "scattered",
+          "correct": "terrified",
+          "note": "scattered 是「散开」，不是害怕"
+        },
+        {
+          "zh": "当场辞职",
+          "wrong": "（没说）",
+          "correct": "quit on the spot",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-08",
+      "date": "2026-12-13",
+      "zh": "我今天成就远远不及孙正义，有没有可能是因为当初处在起点时就远不及他狂妄？",
+      "wrong": "The achievement was down. 孙正义 is only because he is never the crazy in the study light.",
+      "correct": "My achievements today are nowhere near his — could it be because, at the starting line, I was nowhere near as arrogant as he was?",
+      "points": [
+        "【单词没掌握好】「远远不及」说成 was down（下滑了）→ nowhere near / far below",
+        "【单词没掌握好】「狂妄」说成 crazy（发疯）→ arrogant / reckless",
+        "【语法】achievement 单数指一项成就，此处说「我今天的一切成就」→ my achievements；对比要说 are nowhere near his"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "远远不及",
+          "wrong": "was down",
+          "correct": "nowhere near / far below",
+          "note": "down 是「下降」，不是「比不上」"
+        },
+        {
+          "zh": "狂妄",
+          "wrong": "crazy",
+          "correct": "arrogant / reckless",
+          "note": "crazy 是疯，arrogant 是狂妄自大"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-09",
+      "date": "2026-12-13",
+      "zh": "想到才能做到；没想到又如何确定能做到？做到当初没想到的，多半是运气。要对美好未来 120% 相信，被泼冷水打掉 20% 仍是 100%，掉到 100% 就主动养回 120%。",
+      "wrong": "Think how to be sure to do before and after doing. Before doing, I didn't think it was fun. Is it to believe your mother and father 120%? Although being beaten by others is better, the 20% and 100% to believe, ... inviting thinking to improve to 120%.",
+      "correct": "You can only achieve what you first pictured. If you never pictured it, how can you be sure you can get there? Landing something you never imagined is mostly luck. Believe 120% in your own bright future; if others pour cold water and knock off 20%, you still hold 100%, and once it drops to 100%, actively rebuild it to 120%.",
+      "points": [
+        "【单词没掌握好】「做到」说成 do → achieve；「想到」= picture / imagine",
+        "【单词没掌握好】「被人泼冷水」说成 being beaten by others is better → have cold water poured on you / get discouraged",
+        "【单词没掌握好】「主动想办法」说成 inviting thinking → actively work on it / rebuild it",
+        "【用词/拼写】believe your mother and father 完全跑偏，原意是 believe in your own future",
+        "【语法】the 20% and 100% to believe 无谓语，整句要重建；Before doing, I didn't think it was fun 把「没想到」说成 fun（有意思）"
+      ],
+      "tags": [
+        "单词没掌握好",
+        "用词/拼写",
+        "语法"
+      ],
+      "words": [
+        {
+          "zh": "做到",
+          "wrong": "do",
+          "correct": "achieve",
+          "note": ""
+        },
+        {
+          "zh": "想到／想象",
+          "wrong": "think (it was fun)",
+          "correct": "picture / imagine",
+          "note": "fun 是「好玩」，不是「想到」"
+        },
+        {
+          "zh": "泼冷水",
+          "wrong": "being beaten by others",
+          "correct": "pour cold water on / discourage",
+          "note": ""
+        },
+        {
+          "zh": "主动想办法",
+          "wrong": "inviting thinking",
+          "correct": "actively work on it / rebuild",
+          "note": ""
         }
       ]
     }
