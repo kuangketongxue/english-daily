@@ -322,18 +322,6 @@
   color: var(--ink);
   font-weight: 600;
 }
-.text > p.zh {
-  counter-increment: none;
-  font-family: var(--font-cjk);
-  font-size: 15px;
-  line-height: 1.95;
-  color: var(--muted);
-  margin-top: -0.7em;
-  padding-left: 14px;
-  border-left: 1px solid var(--rule-soft);
-}
-.text > p.zh::before { display: none; }
-.text > p.zh::first-letter { float: none; font-size: inherit; padding: 0; }
 
 /* 生词点选 */
 .text .w { cursor: pointer; border-radius: 2px; transition: background-color 0.16s ease; }

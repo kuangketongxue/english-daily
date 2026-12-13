@@ -60,7 +60,7 @@ window.CR = (function () {
 
   /* ── 主题 ───────────────────────────────────────────── */
   const prefs = Object.assign(
-    { theme: '', size: 100, lead: 1, measure: 1, font: 'serif', trans: false },
+    { theme: '', size: 100, lead: 1, measure: 1, font: 'serif' },
     get(K.prefs, {})
   );
   if (typeof prefs.lead !== 'number' || prefs.lead > 2) prefs.lead = 1;

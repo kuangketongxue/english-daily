@@ -10,7 +10,7 @@
  * 定时：GitHub 的 schedule 会迟到也会整段丢失，所以既有多个 cron，也有 pickTarget 补缺期。
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -441,12 +441,8 @@ async function genGlossary(date, bodyParas, vocab) {
 }
 
 // ── 导读 + 精读：一次产出完整结构，校验不过就带着问题重问一次 ──
-// 只有「够短」的文章才做逐段中译：长文全译既贵又慢，而且对学习没什么增益。
-function analysisPrompt(chosen, wantTrans) {
+function analysisPrompt(chosen) {
   const numbered = (chosen.paras || []).map((p, i) => `[${i + 1}] ${p}`).join('\n\n').slice(0, 16000);
-  const transRule = wantTrans
-    ? '- translation：与段落一一对应的中文翻译，数组长度必须等于段落数，逐段翻译，不要合并。'
-    : '- translation：这篇太长，返回空数组 []。';
   return `文章标题：${chosen.title}
 来源：${chosen.source}
 总词数：${chosen.words}
@@ -470,8 +466,7 @@ ${numbered}
     "vocab": [{"w": "词或短语", "pos": "词性缩写", "zh": "在这篇里的准确释义", "ex": "原文中的完整句子"}],
     "patterns": [{"pattern": "可直接套用的句式", "zh": "什么场合用，30 字内", "ex": "自己造一个不同的例句"}],
     "questions": ["3 个能引出思考或讨论的问题，中文，不要问「你学到了什么」这类空话"]
-  },
-  "translation": ["逐段中文"]
+  }
 }
 
 硬性要求：
@@ -479,12 +474,11 @@ ${numbered}
 - analysis.sentences 2~4 条，必须从原文逐字摘录，不许改写。
 - analysis.vocab 6~10 个，优先选「认识但用不出来」的词，不要选 the / of 这类。
 - analysis.patterns 3~5 条，必须能迁移到写作。
-${transRule}
 - 所有中文都用简体，不要出现英文标点的全角混排问题。
 - 不确定的字段宁可留空字符串，也不要编造作者、日期或事实。`;
 }
 
-function validateAnalysis(j, chosen, wantTrans) {
+function validateAnalysis(j, chosen) {
   const p = [];
   if (!j.title_zh || String(j.title_zh).length < 4) p.push('title_zh 缺失');
   if (!j.digest || String(j.digest).length < 80) p.push('digest 少于 80 字');
@@ -498,21 +492,17 @@ function validateAnalysis(j, chosen, wantTrans) {
   if (!Array.isArray(a.vocab) || a.vocab.length < 5) p.push('vocab 少于 5 词');
   if (!Array.isArray(a.patterns) || a.patterns.length < 2) p.push('patterns 少于 2 条');
   if (!Array.isArray(a.questions) || a.questions.length < 2) p.push('questions 少于 2 条');
-  if (wantTrans && (!Array.isArray(j.translation) || j.translation.length < Math.max(2, Math.floor(n * 0.8)))) {
-    p.push('translation 段数不足');
-  }
   return p;
 }
 
 async function analyze(chosen) {
-  const wantTrans = chosen.words <= 800;
-  const base = analysisPrompt(chosen, wantTrans);
+  const base = analysisPrompt(chosen);
   let lastErr = '';
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       const out = await ask(attempt === 1 ? base : `${base}\n\n上一次输出不合格：${lastErr}。请严格按上面的字段重写，不要省略任何字段。`);
       const j = parseJSONLoose(out);
-      const problems = validateAnalysis(j, chosen, wantTrans);
+      const problems = validateAnalysis(j, chosen);
       if (!problems.length) return j;
       lastErr = problems.join('；');
       log(`  ⚠️ 第 ${attempt} 次导读不合格：${lastErr}`);
@@ -554,7 +544,6 @@ function slimIssue(p) {
     points: Array.isArray(p.points) ? p.points.slice(0, 3) : [],
     snippet: p.snippet || (Array.isArray(p.body) ? (p.body[1] || p.body[0] || '').slice(0, 220) : ''),
     has_analysis: !!p.analysis,
-    has_translation: !!(Array.isArray(p.translation) && p.translation.length),
   };
 }
 
@@ -757,8 +746,6 @@ async function reanalyzeOne() {
       post.tldr = meta.tldr || post.tldr || '';
       post.digest = meta.digest || post.digest || '';
       post.points = Array.isArray(meta.points) && meta.points.length ? meta.points.slice(0, 3) : (post.points || []);
-      post.translation = Array.isArray(meta.translation) && meta.translation.length
-        ? meta.translation.slice(0, bodyLen) : (post.translation || []);
       post.analysis = meta.analysis || post.analysis;
       post.analysis_version = 2;
       post.no_analysis = false;
@@ -789,6 +776,59 @@ function pickTarget() {
   return null;
 }
 
+async function writePost(date, chosen) {
+  // 导读与精读：拿到就完整写入，拿不到就如实标记，不假装有
+  let meta = {};
+  let ok = false;
+  try {
+    meta = await analyze(chosen);
+    ok = true;
+    log(`  导读 + 精读 OK：${meta.title_zh || '(无标题中译)'}｜${(meta.analysis?.outline || []).length} 段结构｜${(meta.analysis?.vocab || []).length} 个词`);
+  } catch (e) {
+    log(`  ⚠️ 导读生成失败（${e.message}）：本条只留原文，站点会隐藏精读区`);
+  }
+
+  const bodyParas = chosen.paras || [];
+
+  const post = {
+    date,
+    title: chosen.title || chosen.source || '未命名文章',
+    title_zh: meta.title_zh || '',
+    author: meta.author || '',
+    source: chosen.source,
+    link: chosen.link,
+    words: chosen.words,
+    minutes: chosen.minutes,
+    published: chosen.ts ? new Date(chosen.ts).toISOString() : '',
+    genre: meta.genre || '',
+    cefr: meta.cefr || '',
+    themes: Array.isArray(meta.themes) ? meta.themes.slice(0, 4) : [],
+    tldr: meta.tldr || '',
+    excerpt: chosen.excerpt,
+    snippet: (bodyParas[1] || bodyParas[0] || '').slice(0, 220),
+    digest: meta.digest || '',
+    points: Array.isArray(meta.points) ? meta.points.slice(0, 3) : [],
+    body: bodyParas,
+    analysis: meta.analysis || null,
+    analysis_version: 2,
+    no_analysis: !ok,
+    generated_at: new Date().toISOString(),
+  };
+
+  if (DRY) { log(`DRY_RUN：${post.title}`); log(JSON.stringify(meta).slice(0, 300)); return; }
+
+  mkdirSync(POSTS, { recursive: true });
+  writeFileSync(join(POSTS, `${date}.json`), JSON.stringify(post, null, 2) + '\n');
+  try { await genGlossary(date, bodyParas, (meta.analysis && meta.analysis.vocab) || []); }
+  catch (e) { log(`  ⚠️ 词表生成失败（${e.message}），该期点词暂无释义`); }
+  if (chosen.link) {
+    history.add(chosen.link);
+    writeFileSync(HIST, JSON.stringify([...history].slice(-2000), null, 2) + '\n');
+  }
+  const n = rebuildIndex();
+  log(`完成：data/posts/${date}.json（索引共 ${n} 期）`);
+}
+
 async function main() {
   // 只重建索引：手改过 data/posts/*.json 之后用它同步首页目录
   if (process.argv.includes('--reindex')) {
@@ -796,6 +836,33 @@ async function main() {
     log(`索引重建完成：共 ${n} 期`);
     return;
   }
+
+  // ── 手动导入（唯一入口）：node scripts/daily.mjs --import <file.json> ──
+  // 站点已停自动抓取，正文由用户提供，脚本只负责 AI 处理与写库/索引。
+  const impArg = process.argv.indexOf('--import');
+  if (impArg !== -1) {
+    const file = process.argv[impArg + 1];
+    if (!file) throw new Error('--import 需要一个 JSON 文件路径');
+    const raw = JSON.parse(readFileSync(resolve(file), 'utf8'));
+    const date = raw.date || today();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`日期不合法：${date}`);
+    const paras = (raw.body || []).map(s => String(s).trim()).filter(Boolean);
+    if (!paras.length) throw new Error('导入文件缺少 body（英文正文段落数组）');
+    const words = (paras.join(' ').match(/\b[A-Za-z][A-Za-z'-]*\b/g) || []).length;
+    const chosen = {
+      title: raw.title || '',
+      source: raw.source || hostOf(raw.link) || 'manual',
+      link: raw.link || '',
+      words,
+      minutes: Math.max(1, Math.round(words / 230)),
+      paras,
+      ts: raw.published ? Date.parse(raw.published) : 0,
+      excerpt: raw.excerpt || paras[0].slice(0, 400),
+    };
+    log(`导入：${chosen.title || '(无标题)'}｜${words} 词｜${paras.length} 段`);
+    return await writePost(date, chosen);
+  }
+
   const date = DRY ? today() : pickTarget();
   if (!date) {
     log(`今日 ${today()} 已有文章，近 3 天无缺期`);
@@ -930,56 +997,7 @@ async function main() {
   const realParas = (chosen.paras || []).filter(p => !isJsArtifact(p));
   if (!realParas.length) throw new Error('抓到的正文全是脚本/反爬产物，无可读长文，放弃本篇');
 
-  // 导读与精读：拿到就完整写入，拿不到就如实标记，不假装有
-  let meta = {};
-  let ok = false;
-  try {
-    meta = await analyze(chosen);
-    ok = true;
-    log(`  导读 + 精读 OK：${meta.title_zh || '(无标题中译)'}｜${(meta.analysis?.outline || []).length} 段结构｜${(meta.analysis?.vocab || []).length} 个词`);
-  } catch (e) {
-    log(`  ⚠️ 导读生成失败（${e.message}）：本期只发原文信息，站点会隐藏精读区`);
-  }
-
-  const bodyParas = chosen.paras || [];
-  const trans = Array.isArray(meta.translation) ? meta.translation.slice(0, bodyParas.length) : [];
-
-  const post = {
-    date,
-    title: chosen.title || chosen.source || '未命名文章',
-    title_zh: meta.title_zh || '',
-    author: meta.author || '',
-    source: chosen.source,
-    link: chosen.link,
-    words: chosen.words,
-    minutes: chosen.minutes,
-    published: chosen.ts ? new Date(chosen.ts).toISOString() : '',
-    genre: meta.genre || '',
-    cefr: meta.cefr || '',
-    themes: Array.isArray(meta.themes) ? meta.themes.slice(0, 4) : [],
-    tldr: meta.tldr || '',
-    excerpt: chosen.excerpt,
-    snippet: (bodyParas[1] || bodyParas[0] || '').slice(0, 220),
-    digest: meta.digest || '',
-    points: Array.isArray(meta.points) ? meta.points.slice(0, 3) : [],
-    body: bodyParas,
-    translation: trans,
-    analysis: meta.analysis || null,
-    analysis_version: 2,
-    no_analysis: !ok,
-    generated_at: new Date().toISOString(),
-  };
-
-  if (DRY) { log(`DRY_RUN：${post.title}`); log(JSON.stringify(meta).slice(0, 300)); return; }
-
-  mkdirSync(POSTS, { recursive: true });
-  writeFileSync(join(POSTS, `${date}.json`), JSON.stringify(post, null, 2) + '\n');
-  try { await genGlossary(date, bodyParas, (meta.analysis && meta.analysis.vocab) || []); }
-  catch (e) { log(`  ⚠️ 词表生成失败（${e.message}），该期点词暂无释义`); }
-  history.add(chosen.link);
-  writeFileSync(HIST, JSON.stringify([...history].slice(-2000), null, 2) + '\n');
-  const n = rebuildIndex();
-  log(`完成：data/posts/${date}.json（索引共 ${n} 期）`);
+  return await writePost(date, chosen);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

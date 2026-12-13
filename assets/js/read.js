@@ -36,7 +36,6 @@
     seg('#leadSeg', p.lead, 'lead');
     seg('#measureSeg', p.measure, 'measure');
     seg('#fontSeg', p.font, 'font');
-    seg('#transSeg', p.trans ? 1 : 0, 'trans');
     seg('#themeSeg', CR.theme(), 'themeSet');
   }
 
@@ -58,14 +57,6 @@
     $$('#fontSeg button').forEach(function (b) {
       b.addEventListener('click', function () { CR.prefs.font = b.dataset.font; CR.savePrefs(); applyPrefs(); });
     });
-    $$('#transSeg button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        CR.prefs.trans = b.dataset.trans === '1';
-        CR.savePrefs();
-        applyPrefs();
-        renderText();
-      });
-    });
     $$('#themeSeg button').forEach(function (b) {
       b.addEventListener('click', function () {
         CR.applyTheme(b.dataset.themeSet);
@@ -74,12 +65,11 @@
     });
   }
 
-  /* ── 正文渲染（含逐段中文） ─────────────────────────── */
+  /* ── 正文渲染 ───────────────────────────────────────── */
   function renderText() {
     const box = $('#text');
     if (!box || !post) return;
     const body = post.body || [];
-    const tr = post.translation || [];
     // v2：把正文按「词 + 其后的标点/空格」切成 span.w，供划词查义与点击计数。
     // data-i = 全局词序（从 1 开始），只在词上标号；标点不单独计数。
     let seq = 0;
@@ -95,7 +85,6 @@
         }
       });
       h += '</p>';
-      if (CR.prefs.trans && tr[i]) h += '<p class="zh">' + esc(tr[i]) + '</p>';
       return h;
     }).join('');
     box.dataset.totalWords = String(seq);
@@ -509,9 +498,6 @@
     CR.bindStars($('#railStars'));
     CR.bindStars(doc);
     $('#rbarTitle').textContent = titleOf(post);
-
-    const tp = $('#transPref');
-    if (tp) tp.hidden = !(post.translation && post.translation.length);
 
     const bt = $('#briefToggle');
     if (bt) {
